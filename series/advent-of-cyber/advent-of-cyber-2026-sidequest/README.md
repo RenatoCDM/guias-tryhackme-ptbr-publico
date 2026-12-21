@@ -12,6 +12,7 @@ As Side Quests são desafios opcionais do [Advent of Cyber 2026](https://tryhack
 | Side Quest 6 | [The Matryoshka](side-quest-06-the-matryoshka.md) | SSTI, FTP e travessia de caminho, desserialização YAML, shell restrito, pivotagem por SSH e escape do perfil AppArmor |
 | Side Quest 7 | [Peak 404](side-quest-07-peak-404.md) | Normalização Unicode, extensão de comprimento MD5, SQLi em GPX, protocolo MST1, corrida de PID, symlink e UAF no Key Lock |
 | Side Quest 8 | [The Stream](side-quest-08-the-stream.md) | Injeção de prompt, OIDC federado, histórico do Azure, Azure DevOps, confiança entre nuvens, perícia em EBS e AES-256-CBC |
+| Side Quest 10 | [The Scaling of Mt. Ransummit](side-quest-10-the-scaling-of-mt-ransummit.md) | ViewState assinado, pivôs SMB, RBCD, trusts de Active Directory, AD CS, KMS, GPO e reconstrução Shamir |
 
 As demais missões serão adicionadas conforme forem liberadas e resolvidas.
 
