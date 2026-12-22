@@ -39,10 +39,10 @@ O poema diz para alterar os primeiros bytes da gravação e menciona um **ELF**.
 xxd -s OFFSET -l 256 mensagem.mp4
 ```
 
-Após o poema há uma linha hexadecimal iniciada por `7f454c46`, a assinatura de um ELF. Ela contém **128 caracteres hexadecimais**, que codificam os 64 bytes do cabeçalho. O [script de reconstrução](scripts/reconstruir_elf.py) localiza essa linha no átomo `free`, converte o hexadecimal em bytes e substitui os primeiros 64 bytes de uma **cópia** do vídeo:
+Após o poema há uma linha hexadecimal iniciada por `7f454c46`, a assinatura de um ELF. Ela contém **128 caracteres hexadecimais**, que codificam os 64 bytes do cabeçalho. O [script de reconstrução](scripts/sq2_reconstruir_elf.py) localiza essa linha no átomo `free`, converte o hexadecimal em bytes e substitui os primeiros 64 bytes de uma **cópia** do vídeo:
 
 ```bash
-python3 scripts/reconstruir_elf.py mensagem.mp4 video-recuperado.elf
+python3 scripts/sq2_reconstruir_elf.py mensagem.mp4 video-recuperado.elf
 file video-recuperado.elf
 readelf -h -l video-recuperado.elf
 ```
@@ -60,17 +60,17 @@ chmod +x video-recuperado.elf
 
 O programa abre um Sokoban. Use `W`, `A`, `S`, `D` para mover `@`; `U` ou `Z` para desfazer; `R` para reiniciar; `Q` para sair. O objetivo é colocar as caixas `A`, `B`, `C`, `D` sobre quatro casas com letras, deixando as **posições finais das caixas em ordem A, B, C, D da esquerda para a direita**. As letras visíveis na linha superior, depois dos movimentos, compõem o código: as três primeiras, um hífen, e as cinco seguintes.
 
-O tabuleiro tem passagens estreitas. A caixa à direita e as duas casas separadas por paredes tornam tentativas aleatórias trabalhosas. Para calcular uma sequência reproduzível, use o [resolvedor Sokoban](scripts/resolver_sokoban.py). Ele faz uma busca em largura nos estados formados pela posição do jogador e pelas quatro caixas identificadas, evita empurrá-las para cantos sem objetivo e grava os movimentos em `movimentos.txt`:
+O tabuleiro tem passagens estreitas. A caixa à direita e as duas casas separadas por paredes tornam tentativas aleatórias trabalhosas. Para calcular uma sequência reproduzível, use o [resolvedor Sokoban](scripts/sq2_resolver_sokoban.py). Ele faz uma busca em largura nos estados formados pela posição do jogador e pelas quatro caixas identificadas, evita empurrá-las para cantos sem objetivo e grava os movimentos em `movimentos.txt`:
 
 ```bash
-python3 scripts/resolver_sokoban.py
+python3 scripts/sq2_resolver_sokoban.py
 wc -c movimentos.txt
 ```
 
-O [auxiliar de execução](scripts/jogar_sokoban.py) envia os movimentos **um a um** por um pseudo terminal. Isso é necessário porque enviar toda a sequência em uma única operação de entrada faz o programa consumir o bloco de uma vez. O auxiliar lê a última linha de letras desenhada pelo jogo e imprime o código com hífen:
+O [auxiliar de execução](scripts/sq2_jogar_sokoban.py) envia os movimentos **um a um** por um pseudo terminal. Isso é necessário porque enviar toda a sequência em uma única operação de entrada faz o programa consumir o bloco de uma vez. O auxiliar lê a última linha de letras desenhada pelo jogo e imprime o código com hífen:
 
 ```bash
-python3 scripts/jogar_sokoban.py video-recuperado.elf movimentos.txt
+python3 scripts/sq2_jogar_sokoban.py video-recuperado.elf movimentos.txt
 ```
 
 Confira se a saída mostra o código de oito letras no padrão pedido. A sala aceita esse código na primeira pergunta. Na segunda pergunta, que é informativa, basta clicar em **Check**. A confirmação da plataforma aparece ao concluir a sala.
@@ -79,8 +79,8 @@ Resposta: `BCA-...`
 
 ## Arquivos auxiliares
 
-- [reconstruir_elf.py](scripts/reconstruir_elf.py) - recupera o cabeçalho ELF guardado no átomo `free` do MP4 e gera uma cópia executável.
-- [resolver_sokoban.py](scripts/resolver_sokoban.py) - calcula a sequência de movimentos para o tabuleiro Sokoban.
-- [jogar_sokoban.py](scripts/jogar_sokoban.py) - envia os movimentos pelo pseudo terminal e lê o código mostrado pelo jogo.
+- [sq2_reconstruir_elf.py](scripts/sq2_reconstruir_elf.py) - recupera o cabeçalho ELF guardado no átomo `free` do MP4 e gera uma cópia executável.
+- [sq2_resolver_sokoban.py](scripts/sq2_resolver_sokoban.py) - calcula a sequência de movimentos para o tabuleiro Sokoban.
+- [sq2_jogar_sokoban.py](scripts/sq2_jogar_sokoban.py) - envia os movimentos pelo pseudo terminal e lê o código mostrado pelo jogo.
 
 [Voltar às Side Quests de 2026](README.md)
