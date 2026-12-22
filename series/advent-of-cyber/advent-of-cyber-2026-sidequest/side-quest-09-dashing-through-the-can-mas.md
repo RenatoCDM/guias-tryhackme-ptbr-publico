@@ -10,9 +10,11 @@ export TARGET='IP_DA_LAB_MACHINE'
 
 O portal em `http://${TARGET}/` usa PHP e SQLite. No login, o campo `username` aceita a sequência `admin'-- -`, que comenta a verificação da senha e cria uma sessão administrativa. Confirme o redirecionamento a `/dashboard.php` e o cookie `PHPSESSID` antes de analisar o segundo mecanismo de sessão.
 
+Antes de gerar o cookie, obtenha `APP_SECRET` pela função de download em `/documents.php`. Ela remove a sequência `../` do parâmetro `download` somente uma vez. Ao receber `....//includes/config.php`, a remoção deixa `../includes/config.php`, e `readfile` devolve o código PHP como texto. Use a sessão administrativa criada no login: a resposta deve começar com `<?php` e conter a definição de `APP_SECRET`. O script abaixo faz essa leitura e extrai o valor automaticamente, sem imprimi-lo nem armazená-lo no guia. Uma tentativa direta com `../includes/config.php` foi rejeitada; a sequência sobreposta foi confirmada na nova Lab Machine.
+
 O login **não precisa emitir** um cookie `pb_prefs` para a falha existir. O código de autenticação também processa esse cookie quando o cliente o envia: ele decodifica Base64, separa um HMAC-SHA256 dos bytes compactados, descompacta e chama `unserialize`. A verificação posterior exige apenas que o valor principal seja um array; objetos dentro dele ainda são construídos. Um `BatchProcessor` com `pending` não vazio chama `process` do seu `handler` no destrutor. Se o handler for `CacheWarmer`, o método grava `pending` em `storePath/entryKey`.
 
-Na instância analisada, `APP_SECRET` é a parte fixa da assinatura; seu valor foi **confirmado depois do acesso** em `/var/www/html/includes/config.php`. A obtenção dessa parte fixa antes do acesso não foi reproduzida nesta análise, portanto esta etapa exige que você a identifique no código ou nos artefatos da sua instância. O script [sq9_cookie_shell.py](scripts/sq9_cookie_shell.py) pede a chave sem exibi-la, testa os 256 valores possíveis de `RUNTIME_KEY`, assina um array que contém os dois objetos e verifica se o arquivo PHP temporário foi criado. Ele confirma a execução com o marcador `SQ9_EXEC_OK`:
+`APP_SECRET` é a parte fixa da assinatura. O script [sq9_cookie_shell.py](scripts/sq9_cookie_shell.py) obtém essa parte pelo download vulnerável, testa os 256 valores possíveis de `RUNTIME_KEY`, assina um array que contém os dois objetos e verifica se o arquivo PHP temporário foi criado. Ele confirma a execução com o marcador `SQ9_EXEC_OK`:
 
 ```bash
 python3 scripts/sq9_cookie_shell.py "$TARGET"
@@ -98,7 +100,7 @@ Resposta: `THM{d14...}`
 
 ## Arquivos auxiliares
 
-- [sq9_cookie_shell.py](scripts/sq9_cookie_shell.py) - estabelece a sessão, testa o nonce e instala o helper PHP temporário.
+- [sq9_cookie_shell.py](scripts/sq9_cookie_shell.py) - estabelece a sessão, lê `APP_SECRET` pelo download vulnerável, testa o nonce e instala o helper PHP temporário.
 - [sq9_php_exec.py](scripts/sq9_php_exec.py) - envia um trecho PHP local ao helper.
 - [sq9_ldexec.c](scripts/sq9_ldexec.c) - executa um comando ao carregar a biblioteca pelo constructor.
 - [sq9_ldexec.py](scripts/sq9_ldexec.py) - transfere a biblioteca e captura a saída do comando.
