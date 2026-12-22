@@ -145,4 +145,8 @@ Se o arquivo ainda não existir, aguarde alguns segundos e repita somente a leit
 
 Resposta: `THM{...}`
 
+## Arquivos auxiliares
+
+- [recuperar.py](scripts/recuperar.py) - envia comandos pelo formulário de recuperação, reutilizando o cookie e codificando os dados da requisição.
+
 [Voltar às Side Quests de 2026](README.md)

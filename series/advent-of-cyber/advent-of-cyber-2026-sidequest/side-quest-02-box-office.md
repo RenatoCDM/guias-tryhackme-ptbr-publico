@@ -77,4 +77,10 @@ Confira se a saída mostra o código de oito letras no padrão pedido. A sala ac
 
 Resposta: `BCA-...`
 
+## Arquivos auxiliares
+
+- [reconstruir_elf.py](scripts/reconstruir_elf.py) - recupera o cabeçalho ELF guardado no átomo `free` do MP4 e gera uma cópia executável.
+- [resolver_sokoban.py](scripts/resolver_sokoban.py) - calcula a sequência de movimentos para o tabuleiro Sokoban.
+- [jogar_sokoban.py](scripts/jogar_sokoban.py) - envia os movimentos pelo pseudo terminal e lê o código mostrado pelo jogo.
+
 [Voltar às Side Quests de 2026](README.md)

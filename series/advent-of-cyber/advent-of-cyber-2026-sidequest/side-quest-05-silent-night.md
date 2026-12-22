@@ -100,4 +100,8 @@ Depois da decifração TLS, a requisição é `GET /manifest/latest`. A resposta
 
 Resposta: `THM{Th3...}`
 
+## Arquivos auxiliares
+
+- [sq5_recover.py](scripts/sq5_recover.py) - reconstrói a DLL do dump, decifra o fluxo TLS da captura e recupera a prova a partir dos artefatos da sala.
+
 [Voltar ao índice das Side Quests](README.md)

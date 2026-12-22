@@ -184,4 +184,8 @@ EOF
 
 Envie uma última imagem com o comando DICOM da seção 3. Encerre os servidores locais e a Lab Machine quando não precisar mais deles.
 
+## Arquivos auxiliares
+
+- [sq3_dicom_store.py](scripts/sq3_dicom_store.py) - cria e envia uma imagem DICOM mínima por C-STORE com o campo `InstitutionName` definido para o teste.
+
 [Voltar às Side Quests de 2026](README.md)

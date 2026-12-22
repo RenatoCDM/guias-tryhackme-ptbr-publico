@@ -26,6 +26,8 @@ curl -fsSG --data-urlencode 'file=../App_Data/flag.txt' \
   "$STREAM_WEB/Download.aspx"
 ```
 
+Resposta (primeira prova): `THM{...}`
+
 O mesmo problema permite ler `web.config`. Salve o arquivo localmente com permissões restritas, pois ele contém material de autenticação:
 
 ```bash
@@ -65,6 +67,8 @@ $base = '<DATABUS_ENDPOINT_DO_WEB_CONFIG>'
 ```
 
 As filas `gw.provision.bak` e `gw.deploy` trazem chaves diferentes: a primeira foi rotacionada; a segunda pertence a outra conta. Use a chave atual indicada em `gw.provision`. Reconsulte `/api/queues` antes de prosseguir: na rede analisada, `broker.identity` apareceu depois que a rede foi renovada por necessidade de tempo, sem ação específica nesse serviço. Não é preciso renovar a rede para forçar essa fila; use a lista realmente publicada na sua instância. `GET /api/peek?queue=broker.identity` retornou um marcador de autoatestação do `stream-broker`, publicado a partir de `/root/flag.txt`; esse `marker` é a resposta para **The Midnight Sweep**.
+
+Resposta (The Midnight Sweep): `THM{...}`
 
 ## 5. Cruzar a fronteira até `creek-gw`
 
@@ -119,6 +123,8 @@ rm -f /tmp/sq10-gateway-flag.txt /tmp/sq10-spool-maint.original
 ```
 
 Confira o destino escrito no script e o usuário efetivo do timer antes de aplicá-lo. Se o arquivo não tiver um único `exit 0`, adapte a inserção ao conteúdo observado; o `assert` evita sobrescrever uma versão inesperada.
+
+Resposta (gateway): `THM{...}`
 
 ## 6. Continuar para a rede interna
 
@@ -190,6 +196,8 @@ smbclient --use-kerberos=required -p 1445 -I 127.0.0.1 \
 
 Depois de preservar qualquer segredo de máquina necessário à etapa seguinte, remova a delegação com `impacket-rbcd -action flush`. O atributo RBCD estava vazio antes da alteração nesta instância; se houver um valor original na sua, faça backup e restaure-o em vez de usar `flush`. A tentativa de excluir `SQ10RB$` com `svc-bkpexec` foi negada porque o criador não recebeu `DELETE` no objeto. Anote o nome e SID da conta temporária para removê-la quando obtiver privilégio administrativo no domínio filho.
 
+Resposta (servidor de arquivos): `THM{...}`
+
 ## 8. Usar a identidade do `creek-fs` no controlador filho
 
 A conta de computador `CREEK-FS$` pertence ao grupo `Backup Operators` no domínio filho. Com o ticket CIFS de Administrator no servidor de arquivos, é possível salvar cópias temporárias dos hives `SYSTEM` e `SECURITY` pelo serviço Remote Registry. O `secretsdump` remoto travou na leitura de LSA nesta execução; salvar os hives e analisá-los **offline** funcionou. O Impacket espera SMB na porta 445 local, então encaminhe a porta do túnel SMB do FS para outro endereço de loopback:
@@ -219,6 +227,8 @@ smbclient --pw-nt-hash -A <AUTH_FILE_0600> -p <PORTA_SMB_DC_CREEK> \
 ```
 
 O modo `backup on` é necessário para ler o arquivo com o privilégio de backup da conta. A prova do controlador filho foi obtida diretamente de `Users/Administrator/Desktop/flag.txt`.
+
+Resposta (controlador filho): `THM{...}`
 
 ## 9. Recuperar a chave do domínio filho
 
@@ -308,6 +318,8 @@ unset parent_hash
 chmod 600 Administrator.ccache
 export KRB5CCNAME="$PWD/Administrator.ccache"
 ```
+
+Resposta (controlador pai): `THM{...}`
 
 ## 11. Chegar à floresta SUMMIT
 
@@ -493,6 +505,8 @@ proxychains4 -q -f <PROXYCHAINS_SUMMIT_1083> \
 ```
 
 Confirme a leitura via SMB sem publicar o NT hash ou a resposta. Ao encerrar a sala, remova a conta de computador temporária, as tarefas, o bundle, o JSON privado e os artefatos de certificado do controlador pai e da Kali. Preserve os logs necessários ao seu registro privado até verificar as respostas; não deixe o controlador pai com 389/445 indisponíveis.
+
+Resposta (controlador SUMMIT): `THM{...}`
 
 ## 13. Consultar a KMS e alcançar a carteira
 
@@ -792,6 +806,8 @@ print(data['flag'])
 PY
 ```
 
+Resposta (carteira): `THM{...}`
+
 Após validar a carteira, remova o banco e a tabela temporários pelo helper SQL. A conta `svc_sqlsummit` **não consegue apagar** a cópia do backup nem o script/status criados por SYSTEM. Para esses três arquivos, o [script de limpeza da GPO](scripts/SQ10-Escrow-GPO-Cleanup.ps1) substitui a tarefa por outra `TaskV2` com novo nome/UID, `RegistrationTrigger` e execução como SYSTEM. Atualize a política no SQL, depois use `verify-clean`: ele falha se ainda existir qualquer um dos três arquivos, o banco ou a tabela.
 
 ```bash
@@ -834,3 +850,41 @@ if ($process -and $process.Name -ieq 'powershell.exe' -and
 }
 Remove-Item -LiteralPath 'C:\Windows\Temp\SQ10-Summit-Bridge.ps1' -Force
 ```
+
+## Arquivos auxiliares
+
+Os auxiliares recebem os endereços e materiais obtidos na sua instância; os arquivos privados produzidos durante a execução ficam fora do repositório.
+
+- [sq10_viewstate_exec.py](scripts/sq10_viewstate_exec.py) - assina e envia o ViewState para executar comandos no `stream-web`.
+- [sq10_reverse_client.ps1](scripts/sq10_reverse_client.ps1) - liga o SSH do gateway ao relay reverso iniciado no `stream-web`.
+- [sq10_reverse_server.py](scripts/sq10_reverse_server.py) - emparelha o relay reverso com uma porta SSH local na Kali.
+- [sq10_reverse_launch.py](scripts/sq10_reverse_launch.py) - inicia o cliente PowerShell por meio do ViewState.
+- [sq10_addcomputer_samr.py](scripts/sq10_addcomputer_samr.py) - cria a conta temporária pelo SAMR sobre SMB quando a porta 135 não está acessível.
+- [sq10_forge_ticket.py](scripts/sq10_forge_ticket.py) - gera o TGT do domínio filho com o SID administrativo adicional do pai.
+- [sq10_dns_wrapper.py](scripts/sq10_dns_wrapper.py) - aplica um mapa de nomes somente ao processo Impacket executado.
+- [sq10_pipe_bridge_parent.ps1](scripts/sq10_pipe_bridge_parent.ps1) - serve a ponte por pipe SMB no controlador pai, limitada ao CIDR informado.
+- [sq10_pipe_bridge_upload.py](scripts/sq10_pipe_bridge_upload.py) - envia o servidor da ponte ao controlador pelo compartilhamento SMB.
+- [sq10_pipe_bridge_kali.py](scripts/sq10_pipe_bridge_kali.py) - oferece SOCKS e encaminhamento local pela ponte do controlador pai.
+- [sq10_pipe_bridge.md](scripts/sq10_pipe_bridge.md) - documenta a preparação e o uso da ponte por pipe SMB.
+- [sq10_certighost_run_windows.py](scripts/sq10_certighost_run_windows.py) - executa a prova de conceito da CA com parâmetros lidos de um arquivo privado.
+- [SQ10-Parent-Setup.ps1](scripts/SQ10-Parent-Setup.ps1) - confere o hash do bundle e prepara os arquivos de execução e recuperação.
+- [SQ10-Arm-Parent-PoC.ps1](scripts/SQ10-Arm-Parent-PoC.ps1) - agenda uma execução única da prova de conceito como SYSTEM.
+- [SQ10-Run-Parent-PoC.ps1](scripts/SQ10-Run-Parent-PoC.ps1) - abre temporariamente as portas do controlador para o retorno da CA e aciona a recuperação.
+- [SQ10-Recover-ParentDC.ps1](scripts/SQ10-Recover-ParentDC.ps1) - restaura os serviços originais do controlador e registra o resultado.
+- [sq10_parent_transfer.py](scripts/sq10_parent_transfer.py) - transfere arquivos nomeados do controlador pai pelo SMB.
+- [sq10_summit_dcsync_admin.py](scripts/sq10_summit_dcsync_admin.py) - obtém o hash administrativo do SUMMIT por DCSync e o grava em arquivo privado.
+- [sq10_summit_transfer.py](scripts/sq10_summit_transfer.py) - transfere arquivos nomeados no compartilhamento administrativo do SUMMIT.
+- [sq10_pipe_bridge_summit.ps1](scripts/sq10_pipe_bridge_summit.ps1) - serve a segunda ponte por pipe SMB no `SUMMIT-DC`.
+- [sq10_pipe_bridge_summit_kali.py](scripts/sq10_pipe_bridge_summit_kali.py) - encaminha conexões locais da Kali pela ponte do SUMMIT.
+- [sq10_kms_mirror.py](scripts/sq10_kms_mirror.py) - salva a resposta do espelho da KMS em arquivo privado.
+- [sq10_signer_pager.sh](scripts/sq10_signer_pager.sh) - coleta o fragmento de memória do serviço de assinatura pelo pager.
+- [sq10_escrow_sql.py](scripts/sq10_escrow_sql.py) - prepara a leitura do backup no SQL, recupera o fragmento e verifica a limpeza.
+- [SQ10-Escrow-OneTime.ps1](scripts/SQ10-Escrow-OneTime.ps1) - localiza e copia o backup do KeyEscrow para leitura temporária pelo SQL.
+- [SQ10-Escrow-GPO-Deploy.ps1](scripts/SQ10-Escrow-GPO-Deploy.ps1) - cria a GPO temporária aplicada somente ao computador SQL.
+- [SQ10-Escrow-GPO-Cleanup.ps1](scripts/SQ10-Escrow-GPO-Cleanup.ps1) - troca a tarefa da GPO por uma limpeza executada como SYSTEM.
+- [SQ10-Escrow-GPO-Rollback.ps1](scripts/SQ10-Escrow-GPO-Rollback.ps1) - restaura o vínculo original e remove a GPO temporária.
+- [sq10_shamir_gf256.py](scripts/sq10_shamir_gf256.py) - implementa a interpolação das partes Shamir em GF(256).
+- [sq10_reconstruct_wallet.py](scripts/sq10_reconstruct_wallet.py) - reconstrói a chave da carteira a partir de três fragmentos privados.
+- [sq10_wallet_post_from_signer.py](scripts/sq10_wallet_post_from_signer.py) - envia a chave à carteira por SSH e salva a resposta em arquivo privado.
+
+[Voltar às Side Quests de 2026](README.md)

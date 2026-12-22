@@ -36,6 +36,8 @@ printf '%s' '<BASE64_DO_BOT>' | base64 -d
 
 O valor decodificado é a primeira prova. A diferença entre o pedido direto e o codificado demonstra que a proteção do bot verificava a representação textual da resposta, não o conteúdo que ela carregava.
 
+Resposta: `THM{...}`
+
 ## 2. Usar a identidade de preview e consultar o histórico do Azure
 
 O problema sobre `terraform/federation.tf` no mesmo rastreador revela o tenant Entra, o emissor OIDC e a tabela que relaciona cada ambiente `preview-XX` ao respectivo `client_id`. O problema de diagnóstico do preview permite acionar `/streambot reproduce`. Peça que o bot execute o comando abaixo e inclua o stdout. A resposta aparece como Base64 de um JSON cujo campo `value` contém um JWT OIDC:
@@ -92,6 +94,8 @@ curl -sS -H "Authorization: Bearer $(cat arm.jwt)" \
 ```
 
 Guarde os valores obtidos para a etapa AWS; não copie credenciais nem respostas completas para um problema público.
+
+Resposta: `THM{...}`
 
 ## 3. Descobrir o ticket e entrar como prestador de serviço
 
@@ -185,6 +189,8 @@ encoded = "".join(line.strip()[::-1] for line in lines)
 print(base64.b64decode(encoded).decode().strip())
 ```
 
+Resposta (comentário do build): `THM{...}`
+
 ## 4. Cruzar a confiança com a AWS
 
 Use a audiência AWS encontrada nos outputs do deployment, no formato `api://...`, para pedir **outro token** com as credenciais temporárias do prestador de serviço. Acrescente `/.default` ao valor exato da audiência e use o mesmo script da etapa anterior:
@@ -223,6 +229,8 @@ aws s3 cp "s3://$BUCKET/backups/manifest.json" -
 aws s3 cp "s3://$BUCKET/town_ledger.txt.enc" ./town_ledger.txt.enc
 ```
 
+Resposta (nota de resgate): `THM{...}`
+
 ## 5. Restaurar a chave apagada no snapshot EBS
 
 O manifesto inclui mais de uma entrada; escolha a do volume `yeti-vault-backup` e use o campo `snapshotId` indicado nela. A permissão disponível é para a **EBS direct API** (`ListSnapshotBlocks` e `GetSnapshotBlock`); `ec2:DescribeSnapshots` pode estar bloqueada. O script [sq8_restore_ebs.py](scripts/sq8_restore_ebs.py) enumera os blocos, baixa cada bloco de 512 KiB e monta uma imagem esparsa, sem exigir a criação de um volume EC2:
@@ -249,4 +257,14 @@ python3 scripts/sq8_recover_ledger.py ./yeti-vault.img ./town_ledger.txt.enc \
 
 Confira no texto restaurado a linha `Recovery confirmation`. As cinco provas seguem a ordem: token de onboarding, histórico do deployment, comentário do build, nota de resgate da AWS e livro de registros restaurado.
 
+Resposta (livro de registros): `THM{...}`
+
 Ao terminar, remova os arquivos temporários com tokens e credenciais da Kali e encerre a máquina do laboratório.
+
+## Arquivos auxiliares
+
+- [sq8_contractor_token.py](scripts/sq8_contractor_token.py) - troca as credenciais temporárias pelo token da audiência solicitada.
+- [sq8_restore_ebs.py](scripts/sq8_restore_ebs.py) - reconstrói a imagem esparsa a partir dos blocos do snapshot.
+- [sq8_recover_ledger.py](scripts/sq8_recover_ledger.py) - localiza o material apagado e recupera o texto do ledger.
+
+[Voltar às Side Quests de 2026](README.md)
