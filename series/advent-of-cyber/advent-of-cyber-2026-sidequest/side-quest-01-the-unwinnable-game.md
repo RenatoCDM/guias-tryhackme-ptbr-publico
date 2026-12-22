@@ -47,7 +47,7 @@ curl -s -b cookies.txt "http://$IP:31337/vault"
 
 A resposta de `/api/score` deve indicar `"won":true`. Na página do cofre, procure o elemento HTML com a classe `flag` e anote a primeira prova.
 
-Resposta: `THM{...}`
+Resposta: `THM{nev...}`
 
 ## 3. Explorar o formulário de recuperação
 
@@ -77,7 +77,7 @@ python3 scripts/recuperar.py "$IP" 'cat /home/relay/user.txt'
 
 O segundo comando lê a prova da conta usada pelo processo Web. A falha está no servidor: `app.py` concatena o valor de `household` a um comando de shell e o executa com `shell=True`.
 
-Resposta: `THM{...}`
+Resposta: `THM{the...}`
 
 ## 4. Examinar as anotações do relay
 
@@ -94,7 +94,7 @@ python3 scripts/recuperar.py "$IP" \
 
 `recover.sh` confirma como o nome de domicílio é usado. A anotação `flag_enum.txt` fornece a terceira prova.
 
-Resposta: `THM{...}`
+Resposta: `THM{the...}`
 
 ## 5. Derivar a senha da conta de manutenção
 
@@ -123,7 +123,7 @@ python3 scripts/recuperar.py "$IP" \
 
 O SSH desta VM aceita chave pública; para a transição de conta, o exemplo usa `su` dentro do comando já executado pelo serviço. O arquivo `operator.txt` contém a quarta prova. O `README` da conta explica o diretório de manutenção.
 
-Resposta: `THM{...}`
+Resposta: `THM{sam...}`
 
 ## 6. Investigar quem controla o relay
 
@@ -143,7 +143,7 @@ python3 scripts/recuperar.py "$IP" \
 
 Se o arquivo ainda não existir, aguarde alguns segundos e repita somente a leitura. A quinta prova confirma que o processo privilegiado executou a tarefa gravada pela conta de menor privilégio. Depois de enviar as cinco respostas ao TryHackMe, encerre a Lab Machine.
 
-Resposta: `THM{...}`
+Resposta: `THM{the...}`
 
 ## Arquivos auxiliares
 

@@ -50,7 +50,7 @@ else:
 
 Salve o trecho como `extrair_cauda_png.py` e execute `python3 extrair_cauda_png.py <PNG_DO_RELATORIO>`. Confira o valor `THM{...}` ou o permit correspondente no texto extraído, sem se basear apenas na imagem renderizada.
 
-Resposta (permit base RED): `THM{...}`
+Resposta: `THM{pea...}`
 
 ## BLUE: extensão de comprimento no cookie
 
@@ -80,7 +80,7 @@ Use a nova sequência **binária** produzida pela ferramenta, inclusive os bytes
 
 Baixe o PNG do permit BLUE e extraia os bytes após `IEND` com o mesmo procedimento usado no RED. Guarde o permit junto da identificação do lado a que pertence. O texto integral das provas não aparece neste guia.
 
-Resposta (permit base BLUE): `THM{...}`
+Resposta: `THM{pea...}`
 
 ## Camp Blue: SQLi e referência do permit
 
@@ -116,7 +116,7 @@ print(solution, mac)
 
 Envie `solution` e `mac` por formulário a `POST /aim/publish`; siga a URL do boletim retornado e baixe `/reference`. Extraia a cauda do PNG após `IEND` para obter o permit do Camp Blue. Resgate-o no Permit Office a partir do **IP BLUE**.
 
-Resposta (Camp Blue): `THM{...}`
+Resposta: `THM{pea...}`
 
 ## Camp Red: protocolo MST1 e matrícula
 
@@ -138,7 +138,7 @@ print(f"ENROLL {serial} {token}")
 
 Envie `ENROLL` por uma conexão TCP a `:9101`, aguarde `OK` e envie `DIAG` na mesma conexão. O diagnóstico entrega um PNG em Base64. Decodifique-o e extraia a cauda após `IEND` para obter o permit do Camp Red. Resgate-o no Permit Office a partir do **IP RED**.
 
-Resposta (Camp Red): `THM{...}`
+Resposta: `THM{pea...}`
 
 ## High Camp Blue: chave de assinatura e manutenção
 
@@ -155,7 +155,7 @@ cc -O2 -Wall -Wextra -o /tmp/sq7_maint_pid_race sq7_maint_pid_race.c -lcrypto
 
 Inicie o programa antes da próxima criação do helper e confirme no retorno `MATCH` que `MAINT-RUN` foi aceito. Então acesse `engineer-blue` com a chave privada correspondente à pública instalada e procure o PNG da prova. A flag completa permanece fora deste guia.
 
-Resposta (High Camp Blue): `THM{...}`
+Resposta: `THM{pea...}`
 
 ## High Camp Red: cache de template por symlink
 
@@ -169,7 +169,7 @@ Para chegar a `engineer-red`, use a chave `cfg-sign/v2` recebida do BLUE. O dire
 
 Rode `sensorctl --import /tmp/<bundle>` na conta inicial. O binário SUID escreve o cache `.norm` seguindo o symlink, o que instala sua chave pública no `authorized_keys` de `engineer-red`. Entre via SSH com sua chave privada, leia o PNG no diretório pessoal da conta e extraia a cauda depois de `IEND` para obter a flag de High Camp RED. Remova o template e o symlink temporários após a leitura.
 
-Resposta (High Camp Red): `THM{...}`
+Resposta: `THM{pea...}`
 
 ## Cume
 
@@ -262,9 +262,9 @@ printf 'id\ntail -c 120 /root/flag5.png | strings\n' | \
   engineer-red@<HOST_HIGH_CAMP> '/usr/local/bin/beacon-release'
 ```
 
-Resposta (cume): `THM{...}`
-
 Na sala, as perguntas aparecem na ordem: base RED, base BLUE, Camp Red, Camp Blue, High Camp Red, High Camp Blue e cume.
+
+Resposta: `THM{pea...}`
 
 ## Arquivos auxiliares
 

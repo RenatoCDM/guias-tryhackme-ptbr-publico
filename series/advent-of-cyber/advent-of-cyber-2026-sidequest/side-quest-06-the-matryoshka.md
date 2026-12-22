@@ -19,7 +19,7 @@ curl -G \
 
 O mesmo acesso permite ler `/etc/relay/pipeline.conf`. Ele aponta o FTP anônimo `dropbox:21`, o `collector`, que normaliza registros em `/ingest/normalized`, e o `builder`, que compila manifestos em `normalized/manifests`.
 
-Resposta: `THM{...}`
+Resposta: `THM{the...}`
 
 ## 2. Alimentar o pipeline
 
@@ -43,7 +43,7 @@ ftp.quit()
 
 O recibo aparecerá em `processed/prova.log.receipt`. Depois de confirmar a execução, procure a segunda flag em `/opt/build/flag.txt`. Para trazer o resultado à Kali, o comando executado no `builder` pode enviá-lo ao FTP interno `dropbox:21`, que também é legível pela porta externa. Em `/app/deploy/relay.env`, há a configuração necessária para o próximo acesso.
 
-Resposta: `THM{...}`
+Resposta: `THM{the...}`
 
 ## 3. Sair do shell restrito
 
@@ -58,7 +58,7 @@ O editor `vi` está entre os comandos permitidos. Dentro dele, configure `/bin/s
 
 O binário lê `/opt/gate/flag.txt` e revela a terceira flag. Examine seu comportamento antes de tentar usá-lo para outras etapas: ele serve para entregar essa flag, não para escapar ao host.
 
-Resposta: `THM{...}`
+Resposta: `THM{a_s...}`
 
 ## 4. Alcançar a rede administrativa
 
@@ -78,7 +78,7 @@ curl --socks5-hostname 127.0.0.1:10808 \
 
 A quarta flag fica em `/host/root/host_root.flag`.
 
-Resposta: `THM{...}`
+Resposta: `THM{the...}`
 
 ## 5. A última parede
 
@@ -86,7 +86,7 @@ O processo de implantação tem UID 0 e monta o disco do host em `/host`, mas o 
 
 Como a montagem do host é gravável, uma tarefa temporária em `/host/etc/cron.d` pode executar um script **pelo cron do host**, fora desse perfil. Antes de ler o cofre, faça o script registrar `id` e `/proc/self/attr/current`; o resultado esperado é `uid=0(root)` e `unconfined`. Então leia `/opt/relay/vault/flag.txt` para um arquivo de resultado acessível por `/host`. Remova a tarefa, o script e o resultado após obter a quinta flag.
 
-Resposta: `THM{...}`
+Resposta: `THM{roo...}`
 
 ## 6. Serviço isolado
 
@@ -97,7 +97,7 @@ redis-cli -h "$TARGET" -p 2341 KEYS '*'
 redis-cli -h "$TARGET" -p 2341 GET cypher:side_flag
 ```
 
-Resposta: `THM{...}`
+Resposta: `THM{not...}`
 
 ## Conferência
 
