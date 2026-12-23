@@ -55,5 +55,6 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Lunizz CTF](lunizz-ctf.md) | MySQL, executor web, Base64 e bcrypt, pista OSINT e serviço local privilegiado. |
 | [Uranium CTF](uranium-ctf.md) | Phishing por SMTP, análise de PCAP, chat, sudo, `dd` SUID e monitoramento web. |
 | [Bandit](bandit.md) | ATS request smuggling, XSS, upload PHP, SSH, WinRM restrito e injeção em PowerShell. |
+| [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |
 
 [Voltar aos guias](../../README.md)
