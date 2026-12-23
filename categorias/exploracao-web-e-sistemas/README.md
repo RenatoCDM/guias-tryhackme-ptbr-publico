@@ -56,5 +56,6 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Uranium CTF](uranium-ctf.md) | Phishing por SMTP, análise de PCAP, chat, sudo, `dd` SUID e monitoramento web. |
 | [Bandit](bandit.md) | ATS request smuggling, XSS, upload PHP, SSH, WinRM restrito e injeção em PowerShell. |
 | [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |
+| [Kernel Blackout](kernel-blackout.md) | Driver Windows, `_EPROCESS`, WinDbg, DKOM e ocultação de processo no laboratório. |
 
 [Voltar aos guias](../../README.md)
