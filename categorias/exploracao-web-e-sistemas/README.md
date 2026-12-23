@@ -54,5 +54,6 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Ninja Skills](ninja-skills.md) | Busca de arquivos, metadados, regex IPv4, SHA-1 e permissões Linux. |
 | [Lunizz CTF](lunizz-ctf.md) | MySQL, executor web, Base64 e bcrypt, pista OSINT e serviço local privilegiado. |
 | [Uranium CTF](uranium-ctf.md) | Phishing por SMTP, análise de PCAP, chat, sudo, `dd` SUID e monitoramento web. |
+| [Bandit](bandit.md) | ATS request smuggling, XSS, upload PHP, SSH, WinRM restrito e injeção em PowerShell. |
 
 [Voltar aos guias](../../README.md)
