@@ -4,6 +4,7 @@ Esta página lista as salas do [Advent of Cyber 2025](https://tryhackme.com/adve
 
 | Dia | Sala | Assuntos principais |
 | --- | --- | --- |
+| Prep Track | [Advent of Cyber Prep Track](https://tryhackme.com/room/adventofcyberpreptrack) | Fundamentos de senhas, phishing, terminal, Wi-Fi, aplicativos e navegador. As instruções da própria sala são autossuficientes para encontrar as respostas. |
 | 1 | [Linux CLI - Shells Bells](dia-01-linux-cli-shells-bells.md) | Comandos básicos do Linux e desafio opcional da primeira Side Quest |
 | 2 | [Phishing - Merry Clickmas](dia-02-phishing-merry-clickmas.md) | Página de treinamento, SET, SMTP e reutilização de senha no Roundcube |
 | 3 | [Splunk Basics - Did you SIEM?](https://tryhackme.com/room/splunkforloganalysis-aoc2025-x8fj2k4rqp) | Análise de logs com SPL. As instruções da própria sala são autossuficientes para encontrar as respostas. |
