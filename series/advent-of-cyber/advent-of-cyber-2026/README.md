@@ -26,6 +26,7 @@ Este índice reúne os guias em português do Brasil para as salas do [Advent of
 | 20 | [Casing the Joint](https://tryhackme.com/room/nmap-aoc2026-qd4d569xun) | Varredura de portas TCP e UDP com Nmap, identificação de versões, leitura de banners com Netcat e port knocking para liberar um serviço oculto. As instruções da própria sala são autossuficientes para encontrar as respostas. |
 | 21 | [Top of the Stairs](https://tryhackme.com/room/privilegeescalation-aoc2026-2owxuuuvpt) | Escalada de privilégios Linux, SUID, enumeração de `sudo`, CVE-2025-32463 e verificação de acesso root. As instruções e os arquivos fornecidos pela própria sala são autossuficientes para encontrar a resposta. |
 | 22 | [Booby-Trapped Invite](https://tryhackme.com/room/indirectpromptinjection-aoc2026-rcp8m3ps4g) | Injeção indireta de prompt por descrição de calendário, separação entre dados e instruções e validação em agente e caixa postal simulados. As instruções e o agente da própria sala são autossuficientes para encontrar a resposta. |
+| 23 | [IAM Home Alone](https://tryhackme.com/room/awssecurity-aoc2026-qajqc5u42z) | Enumeração de usuários e políticas AWS IAM, troca de papéis com STS, leitura de objetos no S3 e teste de uma função Lambda. As instruções da própria sala são autossuficientes para encontrar as respostas. |
 
 Os próximos dias serão acrescentados após a resolução e a verificação das respectivas salas. As missões extras com exploração têm [uma página própria de Side Quests](../advent-of-cyber-2026-sidequest/README.md).
 
