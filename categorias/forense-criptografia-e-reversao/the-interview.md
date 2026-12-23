@@ -17,13 +17,26 @@ Get-ChildItem -Recurse -File |
   Select-String -Pattern 'ThreatTrackingSha256' -Encoding Unicode
 ```
 
-Confirme que o campo pertence ao arquivo indicado pela URL e copie somente os 64 caracteres hexadecimais do SHA-256. A saída pode conter bytes não textuais e quebrar a linha no console. Não é necessário restaurar ou executar o malware.
+Confirme que o campo pertence ao arquivo indicado pela URL e copie somente os 64 caracteres hexadecimais do SHA-256. A saída pode conter bytes não textuais e quebrar a linha no console.
+
+Para analisar a conta e a chave, recupere o executável em quarentena **sem executá-lo**. No PowerShell administrativo da estação forense, copie os metadados e os dados da imagem montada para a estrutura de quarentena do Defender local e restaure a amostra em uma pasta temporária:
+
+```powershell
+$origem = 'D:\ProgramData\Microsoft\Windows Defender\Quarantine'
+$destino = 'C:\ProgramData\Microsoft\Windows Defender\Quarantine'
+Copy-Item "$origem\Entries\*" "$destino\Entries" -Force
+Copy-Item "$origem\ResourceData\*" "$destino\ResourceData" -Recurse -Force
+New-Item -ItemType Directory -Path 'C:\restore' -Force | Out-Null
+& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Restore -All -Path 'C:\restore'
+```
+
+Adapte a letra da unidade se a montagem não aparecer como `D:`. Mantenha a proteção do Defender ativa e abra o arquivo restaurado apenas no descompilador.
 
 ## 3. Análise estática do comportamento
 
-Examine o executável em um descompilador .NET, como dnSpy, e acompanhe a rotina que cria usuários e altera o grupo local `Administrators`. O nome da conta aparece como argumento da operação, não como nome do processo. Em seguida, localize a rotina de criptografia do relatório. Inspecione o material usado para derivar a chave e a transformação aplicada aos dados; decodifique apenas o necessário para responder, em ambiente isolado.
+Examine o executável em um descompilador .NET, como o dnSpy disponível em `Desktop\tools`. A rotina principal tenta criar uma conta com `net user` e adicioná-la ao grupo `Administrators`. O nome da conta aparece no argumento do comando. Na rotina de criptografia, localize as duas constantes convertidas com `Encoding.UTF8.GetBytes`: a chave de 32 bytes e o vetor de inicialização de 16 bytes. O programa usa AES de 256 bits; na decifração, use modo CBC e preenchimento PKCS7.
 
-Por fim, recupere o texto protegido do relatório com a chave identificada e procure a flag. Confira o formato `THM{...}` antes de enviá-la à sala. As respostas completas, inclusive hash, conta, chave e flag, ficam fora deste guia.
+O relatório `.csv.enc` fica em `Users\<usuario>\Documents` da imagem montada. Decifre seus bytes com a chave e o IV extraídos do binário. No CSV em texto claro, localize o campo `Access_Token` da última linha e aplique **From Hex** no CyberChef, ou converta os pares hexadecimais em bytes e decodifique como UTF-8. Confira o formato `THM{...}` antes de enviá-lo à sala. As respostas completas, inclusive hash, conta, chave e flag, ficam fora deste guia.
 
 ## 4. Conferência
 
