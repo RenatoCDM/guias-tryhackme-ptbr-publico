@@ -130,7 +130,7 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [KoTH Food CTF](https://tryhackme.com/room/kothfoodctf) | Pendente |
 | [KoTH Hackers](https://tryhackme.com/room/kothhackers) | Pendente |
 | [Kubernetes for Everyone](https://tryhackme.com/room/kubernetesforyouly) | Pendente |
-| [LazyAdmin](https://tryhackme.com/room/lazyadmin) | Pendente |
+| [LazyAdmin](https://tryhackme.com/room/lazyadmin) | Sala bloqueada |
 | [Letter](https://tryhackme.com/room/letter) | Pendente |
 | [Library](https://tryhackme.com/room/bsidesgtlibrary) | Pendente |
 | [Light](https://tryhackme.com/room/lightroom) | Pendente |
