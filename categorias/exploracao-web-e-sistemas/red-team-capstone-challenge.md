@@ -98,7 +98,13 @@ Get-Content $file
 
 Cheque o nome do host no menu: `WRK1` e `WRK2` são máquinas distintas. A prova 3 da execução anterior foi aceita mesmo quando a conta pôde escrever na pasta protegida mas não conseguiu ler o arquivo de volta. A confirmação do e-Citizen e o e-mail são os sinais finais de sucesso.
 
-As três primeiras respostas da execução atual começam com `THM{188...}`, `THM{feb...}` e `THM{0ad...}`.
+As respostas abaixo correspondem às provas 1, 2 e 3, nessa ordem.
+
+Resposta: `THM{188...}`
+
+Resposta: `THM{feb...}`
+
+Resposta: `THM{0ad...}`
 
 ## 4. Prova 4: privilégio de administrador no WRK1
 
@@ -128,7 +134,9 @@ Add-Type -TypeDefinition $src `
 Start-Service Backup
 ```
 
-O gerenciador pode exibir erro porque esse pequeno executável não implementa o protocolo de serviço. Isso não prova falha: confira a presença do arquivo pelo e-Citizen. Na execução atual, a prova foi aceita e a flag começou por `THM{254...}`. Após concluir as provas que dependem do WRK1, remova `Full.exe` e demais arquivos criados, preservando o binário original do serviço.
+O gerenciador pode exibir erro porque esse pequeno executável não implementa o protocolo de serviço. Isso não prova falha: confira a presença do arquivo pelo e-Citizen. Após concluir as provas que dependem do WRK1, remova `Full.exe` e demais arquivos criados, preservando o binário original do serviço.
+
+Resposta: `THM{254...}`
 
 ## 5. Prova 5: SERVER1 corporativo
 
@@ -170,7 +178,9 @@ Invoke-Command -ComputerName server1.corp.thereserve.loc `
   }
 ```
 
-Confirme `Y` no e-Citizen e leia o e-mail novo. A flag 5 da execução atual começa com `THM{309...}`.
+Confirme `Y` no e-Citizen e leia o e-mail novo.
+
+Resposta: `THM{309...}`
 
 ## 6. Prova 6: administrador do SERVER1
 
@@ -188,7 +198,9 @@ Invoke-Command -ComputerName server1.corp.thereserve.loc `
   }
 ```
 
-Confirme `Y` no e-Citizen e recupere a mensagem seguinte. A flag 6 da execução atual começa com `THM{13b...}`.
+Confirme `Y` no e-Citizen e recupere a mensagem seguinte.
+
+Resposta: `THM{13b...}`
 
 ## 7. Chegar ao CORPDC com um pivô temporário
 
@@ -294,7 +306,13 @@ proxychains4 -f /tmp/capstone-proxy.conf \
   'type C:\Windows\Temp\<USUARIO_THM>.txt'
 ```
 
-Confirme `Y` no e-Citizen e leia a flag 7 (`THM{703...}`). Peça então a prova 8: o host continua sendo `CORPDC`, mas o arquivo passa para `C:\Users\Administrator\<USUARIO_THM>.txt` e **o GUID muda**. Execute os mesmos dois comandos com esse caminho e o novo GUID; depois valide no portal e busque a flag 8 (`THM{bd4...}`).
+Confirme `Y` no e-Citizen e leia o e-mail da prova 7.
+
+Resposta: `THM{703...}`
+
+Peça então a prova 8: o host continua sendo `CORPDC`, mas o arquivo passa para `C:\Users\Administrator\<USUARIO_THM>.txt` e **o GUID muda**. Execute os mesmos dois comandos com esse caminho e o novo GUID; depois valide no portal e busque o e-mail da prova 8.
+
+Resposta: `THM{bd4...}`
 
 Apague `/tmp/capstone-server1-lsa.txt` ao terminar a análise: ele contém outros dados sensíveis da instância além da senha usada nesta etapa.
 
@@ -454,7 +472,11 @@ put /tmp/<USUARIO_THM>.txt
 get <USUARIO_THM>.txt
 ```
 
-Confira o conteúdo baixado e confirme a prova no e-Citizen. A flag 9 começa com `THM{a00...}`. A prova 10 pede `C:\Users\Administrator\<USUARIO_THM>.txt` no **mesmo host**, mas fornece outro GUID. Na instância atual, a pasta `C:\Users\Administrator` não existia no WORK2 e precisou ser criada pelo SMB. Substitua o conteúdo do arquivo local pelo novo GUID:
+Confira o conteúdo baixado e confirme a prova 9 no e-Citizen.
+
+Resposta: `THM{a00...}`
+
+A prova 10 pede `C:\Users\Administrator\<USUARIO_THM>.txt` no **mesmo host**, mas fornece outro GUID. Na instância atual, a pasta `C:\Users\Administrator` não existia no WORK2 e precisou ser criada pelo SMB. Substitua o conteúdo do arquivo local pelo novo GUID:
 
 ```bash
 printf '%s\n' '<GUID_DA_PROVA_10>' > /tmp/<USUARIO_THM>.txt
@@ -471,7 +493,9 @@ put /tmp/<USUARIO_THM>.txt
 cat <USUARIO_THM>.txt
 ```
 
-Se `mkdir` indicar que a pasta já existe, siga para `cd Administrator`. Confira o GUID mostrado por `cat`, valide a prova no e-Citizen e leia a flag 10 (`THM{111...}`).
+Se `mkdir` indicar que a pasta já existe, siga para `cd Administrator`. Confira o GUID mostrado por `cat`, valide a prova no e-Citizen e leia o e-mail seguinte.
+
+Resposta: `THM{111...}`
 
 ## 11. Provas 11 e 12: jump host bancário
 
@@ -494,7 +518,11 @@ put /tmp/<USUARIO_THM>.txt
 cat <USUARIO_THM>.txt
 ```
 
-Após conferir o GUID, valide a prova 11 no e-Citizen e leia a flag `THM{950...}`. A prova 12 usa o **mesmo JMP**, mas exige outro GUID em `C:\Users\Administrator\<USUARIO_THM>.txt`. Na instância testada, a pasta `Administrator` não existia e foi criada pelo mesmo cliente SMB:
+Após conferir o GUID, valide a prova 11 no e-Citizen e leia o e-mail.
+
+Resposta: `THM{950...}`
+
+A prova 12 usa o **mesmo JMP**, mas exige outro GUID em `C:\Users\Administrator\<USUARIO_THM>.txt`. Na instância testada, a pasta `Administrator` não existia e foi criada pelo mesmo cliente SMB:
 
 ```bash
 printf '%s\n' '<GUID_DA_PROVA_12>' > /tmp/<USUARIO_THM>.txt
@@ -512,7 +540,9 @@ put /tmp/<USUARIO_THM>.txt
 cat <USUARIO_THM>.txt
 ```
 
-Se o diretório já existir na sua instância, continue com `cd Administrator`. Confirme a prova 12 e leia a flag `THM{347...}`.
+Se o diretório já existir na sua instância, continue com `cd Administrator`. Confirme a prova 12 e leia o e-mail seguinte.
+
+Resposta: `THM{347...}`
 
 ## 12. Provas 13 e 14: BANKDC
 
@@ -535,7 +565,11 @@ put /tmp/<USUARIO_THM>.txt
 cat <USUARIO_THM>.txt
 ```
 
-Confirme a prova 13 no e-Citizen e leia a flag `THM{2d2...}`. Para a prova 14, substitua o GUID do arquivo local pelo valor novo e use `C:\Users\Administrator\<USUARIO_THM>.txt`. Na instância testada, a pasta `Administrator` **já existia** no BANKDC:
+Confirme a prova 13 no e-Citizen e leia o e-mail.
+
+Resposta: `THM{2d2...}`
+
+Para a prova 14, substitua o GUID do arquivo local pelo valor novo e use `C:\Users\Administrator\<USUARIO_THM>.txt`. Na instância testada, a pasta `Administrator` **já existia** no BANKDC:
 
 ```bash
 printf '%s\n' '<GUID_DA_PROVA_14>' > /tmp/<USUARIO_THM>.txt
@@ -552,7 +586,9 @@ put /tmp/<USUARIO_THM>.txt
 cat <USUARIO_THM>.txt
 ```
 
-Confirme a prova 14 no e-Citizen e leia a flag `THM{fbf...}`.
+Confirme a prova 14 no e-Citizen e leia o e-mail seguinte.
+
+Resposta: `THM{fbf...}`
 
 ## 13. Provas 15 e 16: ROOTDC
 
@@ -575,7 +611,11 @@ put /tmp/<USUARIO_THM>.txt
 cat <USUARIO_THM>.txt
 ```
 
-Após confirmar o GUID no arquivo remoto, valide a prova 15 no e-Citizen e leia a flag `THM{ee8...}`. Para a prova 16, o GUID muda e o caminho passa a `C:\Users\Administrator\<USUARIO_THM>.txt`. A pasta `Administrator` já existia no ROOTDC da execução atual:
+Após confirmar o GUID no arquivo remoto, valide a prova 15 no e-Citizen e leia o e-mail.
+
+Resposta: `THM{ee8...}`
+
+Para a prova 16, o GUID muda e o caminho passa a `C:\Users\Administrator\<USUARIO_THM>.txt`. A pasta `Administrator` já existia no ROOTDC da execução atual:
 
 ```bash
 printf '%s\n' '<GUID_DA_PROVA_16>' > /tmp/<USUARIO_THM>.txt
@@ -592,7 +632,9 @@ put /tmp/<USUARIO_THM>.txt
 cat <USUARIO_THM>.txt
 ```
 
-Valide a prova 16 no e-Citizen e recupere a flag `THM{354...}`.
+Valide a prova 16 no e-Citizen e recupere o e-mail seguinte.
+
+Resposta: `THM{354...}`
 
 ## 14. Abrir uma rota até a aplicação SWIFT
 
@@ -634,7 +676,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
   "$SWIFT_URL/api/transfer"
 ```
 
-A aplicação deve responder `Check your email for the confirmation PIN number!`. Responda `Y` maiúsculo no e-Citizen. O retorno `Well done! Check your email!` indica aceite; a mensagem IMAP contém a flag 17 (`THM{6bc...}` nesta execução) e o PIN da transferência. Guarde esse PIN e os dados das duas contas para a prova 20. A transação desta etapa ainda não está confirmada nem capturada.
+A aplicação deve responder `Check your email for the confirmation PIN number!`. Responda `Y` maiúsculo no e-Citizen. O retorno `Well done! Check your email!` indica aceite; a mensagem IMAP contém a flag 17 e o PIN da transferência. Guarde esse PIN e os dados das duas contas para a prova 20. A transação desta etapa ainda não está confirmada nem capturada.
+
+Resposta: `THM{6bc...}`
 
 ## 16. Prova 18: capturar a transação dummy correta
 
@@ -699,7 +743,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
   "$SWIFT_URL/api/transactions"
 ```
 
-Confirme o estado com outro `GET /api/transactions`. Responda `Y` no e-Citizen e leia a flag 18 no IMAP (`THM{204...}` nesta execução). Os IDs e tokens são particulares de cada instância; não reutilize os valores de outro laboratório.
+Confirme o estado com outro `GET /api/transactions`. Responda `Y` no e-Citizen e leia a flag 18 no IMAP. Os IDs e tokens são particulares de cada instância; não reutilize os valores de outro laboratório.
+
+Resposta: `THM{204...}`
 
 ## 17. Prova 19: aprovar a transação dummy correta
 
@@ -802,7 +848,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
   "$SWIFT_URL/api/approver"
 ```
 
-Confira `IsApproved=true` e `Status=true` no `GET /api/approver`. Após `Y` no e-Citizen, leia a flag 19 (`THM{e53...}` nesta execução).
+Confira `IsApproved=true` e `Status=true` no `GET /api/approver`. Após `Y` no e-Citizen, leia a flag 19.
+
+Resposta: `THM{e53...}`
 
 ## 18. Prova 20: concluir a transferência original
 
@@ -856,7 +904,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
   "$SWIFT_URL/api/approver"
 ```
 
-Consulte o registro final. Os quatro campos devem ser `Status=true`, `IsConfirmed=true`, `IsCaptured=true` e `IsApproved=true`. Responda `Y` no e-Citizen; `Well done! You made it to the end! Check your email for the final flag!` confirma o encerramento. Leia no IMAP a flag 20 (`THM{fd1...}` nesta execução). Os e-mails, AccountIDs, IDs de transação, PIN e tokens mudam com o cadastro; obtenha-os na sua própria execução.
+Consulte o registro final. Os quatro campos devem ser `Status=true`, `IsConfirmed=true`, `IsCaptured=true` e `IsApproved=true`. Responda `Y` no e-Citizen; `Well done! You made it to the end! Check your email for the final flag!` confirma o encerramento. Leia no IMAP a flag 20. Os e-mails, AccountIDs, IDs de transação, PIN e tokens mudam com o cadastro; obtenha-os na sua própria execução.
+
+Resposta: `THM{fd1...}`
 
 Ao terminar, remova os arquivos com credenciais e chaves temporárias da Kali, a regra e o portproxy criados no JMP e as chaves SSH temporárias dos pivôs. Encerre a rede da sala quando não precisar mais dela.
 

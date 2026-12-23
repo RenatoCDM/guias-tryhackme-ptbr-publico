@@ -80,7 +80,9 @@ ssh safeadmin@<IP_WEB>
 cat ~/flag.txt
 ```
 
-Anote a flag de usuário, preservando pontuação e maiúsculas: `THM{ALL...}`.
+Anote a flag de usuário, preservando pontuação e maiúsculas.
+
+Resposta: `THM{ALL...}`
 
 ## 4. Atravessar para o Windows por WinRM
 
@@ -117,7 +119,9 @@ Invoke-Command -Session $s -ScriptBlock {
 Remove-PSSession $s
 ```
 
-O conteúdo aparece na mensagem de erro de `Select-Object`, porque a função tenta tratar o resultado como nome de propriedade. A flag final começa com `THM{FUL...}`. Remova o script PHP de teste e qualquer script temporário criado no host ao terminar.
+O conteúdo aparece na mensagem de erro de `Select-Object`, porque a função tenta tratar o resultado como nome de propriedade. Remova o script PHP de teste e qualquer script temporário criado no host ao terminar.
+
+Resposta: `THM{FUL...}`
 
 ## Arquivos auxiliares
 
