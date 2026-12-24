@@ -27,7 +27,7 @@ Este índice reúne os guias em português do Brasil para as salas do [Advent of
 | 21 | [Top of the Stairs](https://tryhackme.com/room/privilegeescalation-aoc2026-2owxuuuvpt) | Escalada de privilégios Linux, SUID, enumeração de `sudo`, CVE-2025-32463 e verificação de acesso root. As instruções e os arquivos fornecidos pela própria sala são autossuficientes para encontrar a resposta. |
 | 22 | [Booby-Trapped Invite](https://tryhackme.com/room/indirectpromptinjection-aoc2026-rcp8m3ps4g) | Injeção indireta de prompt por descrição de calendário, separação entre dados e instruções e validação em agente e caixa postal simulados. As instruções e o agente da própria sala são autossuficientes para encontrar a resposta. |
 | 23 | [IAM Home Alone](https://tryhackme.com/room/awssecurity-aoc2026-qajqc5u42z) | Enumeração de usuários e políticas AWS IAM, troca de papéis com STS, leitura de objetos no S3 e teste de uma função Lambda. As instruções da própria sala são autossuficientes para encontrar as respostas. |
-| 24 | [Merry Christmas, Ya Filthy Animal](https://tryhackme.com/room/finalstand-aoc2026-3bt1fjyqaz) | Revisão das quatro semanas do evento em um jogo de pinos: responder a perguntas aleatórias e bloquear quatro rotas de fuga para revelar a flag final. As instruções e o jogo da própria sala são autossuficientes para encontrar a resposta. |
+| 24 | [Merry Christmas, Ya Filthy Animal](https://tryhackme.com/room/finalstand-aoc2026-3bt1fjyqaz) | Revisão das quatro semanas em um jogo de pinos que precisa ser jogado para revelar a flag final. [Guia do dia 24](dia-24-merry-christmas-ya-filthy-animal.md) com mecânica e perguntas observadas. |
 
 As missões extras com exploração têm [uma página própria de Side Quests](../advent-of-cyber-2026-sidequest/README.md).
 
