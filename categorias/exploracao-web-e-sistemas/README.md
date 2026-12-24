@@ -25,6 +25,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [dogcat](dogcat.md) | LFI, log poisoning, sudo/env e escape de contêiner via backup. |
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |
+| [El Bandito](el-bandito.md) | Normalização de caminho entre Nginx e Spring Boot, H2.CL, captura de requisição de bot e cookie. |
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |

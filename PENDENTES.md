@@ -281,7 +281,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Domino](https://tryhackme.com/room/domino) | Pendente |
 | [DX1: Liberty Island](https://tryhackme.com/room/dx1libertyislandplde) | Pendente |
 | [DX2: Hell's Kitchen](https://tryhackme.com/room/dx2hellskitchen) | Pendente |
-| [El Bandito](https://tryhackme.com/room/elbandito) | Pendente |
 | [Epoch](https://tryhackme.com/room/epoch) | Pendente |
 | [Evil-GPT](https://tryhackme.com/room/hfb1evilgpt) | Pendente |
 | [Evil-GPT v2](https://tryhackme.com/room/hfb1evilgptv2) | Pendente |
