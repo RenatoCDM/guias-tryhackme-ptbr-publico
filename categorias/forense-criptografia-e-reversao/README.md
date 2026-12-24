@@ -4,44 +4,44 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 
 | Sala | Assuntos principais |
 | --- | --- |
-| [PWN101](pwn101.md) | Buffer overflow, format string, canário, PIE, GOT, libc e ROP. |
-| [JVM Reverse Engineering](jvm-reverse-engineering.md) | Bytecode Java, pilha JVM, javap, ASM e ofuscação. |
-| [Dunkle Materie](dunkle-materie.md) | ProcDOT, Procmon, PCAP, IOCs e atribuição de ransomware. |
-| [Conti](conti.md) | Splunk, Sysmon, IIS, web shell Exchange e ransomware. |
-| [Break it](break-it.md) | Bases 32/58/64/85/91, ROT13/47, Vigenère e deslocamentos de bits. |
-| [Forensics](forensics.md) | Dump de memória Windows, Volatility, ShellBags, VADs e IOCs. |
-| [Juicy Details](juicy-details.md) | Correlação de logs HTTP, FTP e SSH, brute force e SQL injection. |
-| [Sakura Room](sakura-room.md) | OSINT em SVG, PGP, histórico Git, blockchain, Wi-Fi e geolocalização. |
-| [h4cked](h4cked.md) | PCAP, FTP, shell reverso PHP e escalada Linux. |
-| [Crack The Hash Level 2](crack-the-hash-level-2.md) | Identificação de hashes, wordlists temáticas, regras de mutação, John e Hashcat. |
-| [Carnage](carnage.md) | Análise de PCAP, HTTP, TLS, DNS, SMTP e identificação de infraestrutura Cobalt Strike. |
-| [Disk Analysis & Autopsy](disk-analysis-autopsy.md) | Imagem E01, Autopsy, artefatos Windows, registro, histórico PowerShell e YARA. |
-| [REvil Corp](revil-corp.md) | Redline, histórico de downloads, ransomware, timeline e indicadores de comprometimento. |
-| [Volt Typhoon](volt-typhoon.md) | Splunk, ADSelfService Plus, WMIC, PowerShell, persistência, coleta e C2. |
-| [c4ptur3-th3-fl4g](c4ptur3-th3-fl4g.md) | Base32/64, ROT13/47, Morse, espectrograma, steghide e arquivos embutidos. |
-| [CTF collection Vol.1](ctf-collection-vol-1.md) | Base64 e Base58, EXIF, esteganografia, cifras, QR, OSINT, reparo de PNG e análise de PCAP. |
-| [Searchlight – IMINT](searchlight-imint.md) | Investigação de imagens e vídeo, busca reversa, mapas e validação de fontes. |
-| [Masterminds](masterminds.md) | Análise de PCAPs em Brim, DNS, HTTP, Suricata e inteligência de ameaças. |
-| [CCT2019](cct2019.md) | Captura USB e TCP, cryptcat, engenharia reversa .NET, esteganografia, Enigma e cifras clássicas. |
-| [The Silverline Disclosure](the-silverline-disclosure.md) | Artefatos KAPE, ShellBags, Jump Lists, histórico e cookies do Chrome, USN e recuperação na Lixeira. |
-| [The Interview](the-interview.md) | Imagem E01, análise de projeto .NET, histórico do Defender, hash SHA-256 e engenharia reversa de payload. |
-| [The Impossible Challenge](the-impossible-challenge.md) | ROT13/47, Hex, Base64, texto Unicode de largura zero e ZIP com senha. |
-| [The Hollow Process](the-hollow-process.md) | Coleta Kansa, correlação de processos, rede, tarefas, WMI, registro e recuperação de serviço. |
-| [Microsoft ADCS Abuse Detection Challenge](microsoft-adcs-abuse-detection-challenge.md) | EVTX, Sysmon, Kerberoasting, templates AD CS, emissão, PKINIT e certificados forjados. |
-| [Squid Game](squid-game.md) | Análise estática de documentos OLE, macros VBA, PowerShell codificado, Gzip, XOR e shellcode Cobalt Strike. |
-| [Investigating Windows 2.0](investigating-windows-2.md) | Persistência no registro, tarefas e WMI, Procmon, Loki e criação de regra YARA. |
-| [Investigating Windows](investigating-windows.md) | Análise de contas, tarefas, eventos de segurança, webshell, firewall e arquivo hosts. |
-| [Investigating Windows 3.x](investigating-windows-3.md) | Autoruns, Sysmon, payload PowerShell, Procmon, cadeia de impressão e injeção de processo. |
-| [Crack the hash](crack-the-hash.md) | Identificação de hashes, Rockyou, regras, bcrypt e sal. |
-| [Reversing ELF](reversing-elf.md) | Oito binários, strings, Base64, GDB, LD_PRELOAD e comparações. |
-| [Recovery](recovery.md) | Resposta a incidente Linux, cron, persistência, biblioteca alterada e reversão de XOR. |
-| [OhSINT](ohsint.md) | EXIF, correlação de perfis, WiGLE e código-fonte web. |
-| [Breaking RSA](breaking-rsa.md) | Chave RSA pública, fatoração de Fermat e reconstrução da chave privada. |
-| [Profiles](profiles.md) | Volatility 3, histórico Bash, page cache, sockets e cron. |
-| [Directory](directory.md) | PCAP de Active Directory, AS-REP roast e WinRM selado por NTLM. |
-| [Mayhem](mayhem.md) | PCAP, agente Havoc Demon, AES-CTR e reconstrução de comandos C2. |
-| [REloaded](reloaded.md) | PE, strings, Ghidra, salto condicional, XOR e análise de memória. |
-| [Event Horizon](event-horizon.md) | PCAP, POP3/SMTP, dump de PowerShell e decifração de tráfego Covenant. |
 | [Block](block.md) | PCAP SMB3, dump LSASS, NTLMv2 e decifração AES-GCM. |
+| [Break it](break-it.md) | Bases 32/58/64/85/91, ROT13/47, Vigenère e deslocamentos de bits. |
+| [Breaking RSA](breaking-rsa.md) | Chave RSA pública, fatoração de Fermat e reconstrução da chave privada. |
+| [c4ptur3-th3-fl4g](c4ptur3-th3-fl4g.md) | Base32/64, ROT13/47, Morse, espectrograma, steghide e arquivos embutidos. |
+| [Carnage](carnage.md) | Análise de PCAP, HTTP, TLS, DNS, SMTP e identificação de infraestrutura Cobalt Strike. |
+| [CCT2019](cct2019.md) | Captura USB e TCP, cryptcat, engenharia reversa .NET, esteganografia, Enigma e cifras clássicas. |
+| [Conti](conti.md) | Splunk, Sysmon, IIS, web shell Exchange e ransomware. |
+| [Crack the hash](crack-the-hash.md) | Identificação de hashes, Rockyou, regras, bcrypt e sal. |
+| [Crack The Hash Level 2](crack-the-hash-level-2.md) | Identificação de hashes, wordlists temáticas, regras de mutação, John e Hashcat. |
+| [CTF collection Vol.1](ctf-collection-vol-1.md) | Base64 e Base58, EXIF, esteganografia, cifras, QR, OSINT, reparo de PNG e análise de PCAP. |
+| [Directory](directory.md) | PCAP de Active Directory, AS-REP roast e WinRM selado por NTLM. |
+| [Disk Analysis & Autopsy](disk-analysis-autopsy.md) | Imagem E01, Autopsy, artefatos Windows, registro, histórico PowerShell e YARA. |
+| [Dunkle Materie](dunkle-materie.md) | ProcDOT, Procmon, PCAP, IOCs e atribuição de ransomware. |
+| [Event Horizon](event-horizon.md) | PCAP, POP3/SMTP, dump de PowerShell e decifração de tráfego Covenant. |
+| [Forensics](forensics.md) | Dump de memória Windows, Volatility, ShellBags, VADs e IOCs. |
+| [h4cked](h4cked.md) | PCAP, FTP, shell reverso PHP e escalada Linux. |
+| [Investigating Windows](investigating-windows.md) | Análise de contas, tarefas, eventos de segurança, webshell, firewall e arquivo hosts. |
+| [Investigating Windows 2.0](investigating-windows-2.md) | Persistência no registro, tarefas e WMI, Procmon, Loki e criação de regra YARA. |
+| [Investigating Windows 3.x](investigating-windows-3.md) | Autoruns, Sysmon, payload PowerShell, Procmon, cadeia de impressão e injeção de processo. |
+| [Juicy Details](juicy-details.md) | Correlação de logs HTTP, FTP e SSH, brute force e SQL injection. |
+| [JVM Reverse Engineering](jvm-reverse-engineering.md) | Bytecode Java, pilha JVM, javap, ASM e ofuscação. |
+| [Masterminds](masterminds.md) | Análise de PCAPs em Brim, DNS, HTTP, Suricata e inteligência de ameaças. |
+| [Mayhem](mayhem.md) | PCAP, agente Havoc Demon, AES-CTR e reconstrução de comandos C2. |
+| [Microsoft ADCS Abuse Detection Challenge](microsoft-adcs-abuse-detection-challenge.md) | EVTX, Sysmon, Kerberoasting, templates AD CS, emissão, PKINIT e certificados forjados. |
+| [OhSINT](ohsint.md) | EXIF, correlação de perfis, WiGLE e código-fonte web. |
+| [Profiles](profiles.md) | Volatility 3, histórico Bash, page cache, sockets e cron. |
+| [PWN101](pwn101.md) | Buffer overflow, format string, canário, PIE, GOT, libc e ROP. |
+| [Recovery](recovery.md) | Resposta a incidente Linux, cron, persistência, biblioteca alterada e reversão de XOR. |
+| [REloaded](reloaded.md) | PE, strings, Ghidra, salto condicional, XOR e análise de memória. |
+| [Reversing ELF](reversing-elf.md) | Oito binários, strings, Base64, GDB, LD_PRELOAD e comparações. |
+| [REvil Corp](revil-corp.md) | Redline, histórico de downloads, ransomware, timeline e indicadores de comprometimento. |
+| [Sakura Room](sakura-room.md) | OSINT em SVG, PGP, histórico Git, blockchain, Wi-Fi e geolocalização. |
+| [Searchlight – IMINT](searchlight-imint.md) | Investigação de imagens e vídeo, busca reversa, mapas e validação de fontes. |
+| [Squid Game](squid-game.md) | Análise estática de documentos OLE, macros VBA, PowerShell codificado, Gzip, XOR e shellcode Cobalt Strike. |
+| [The Hollow Process](the-hollow-process.md) | Coleta Kansa, correlação de processos, rede, tarefas, WMI, registro e recuperação de serviço. |
+| [The Impossible Challenge](the-impossible-challenge.md) | ROT13/47, Hex, Base64, texto Unicode de largura zero e ZIP com senha. |
+| [The Interview](the-interview.md) | Imagem E01, análise de projeto .NET, histórico do Defender, hash SHA-256 e engenharia reversa de payload. |
+| [The Silverline Disclosure](the-silverline-disclosure.md) | Artefatos KAPE, ShellBags, Jump Lists, histórico e cookies do Chrome, USN e recuperação na Lixeira. |
+| [Volt Typhoon](volt-typhoon.md) | Splunk, ADSelfService Plus, WMIC, PowerShell, persistência, coleta e C2. |
 
 [Voltar aos guias](../../README.md)
