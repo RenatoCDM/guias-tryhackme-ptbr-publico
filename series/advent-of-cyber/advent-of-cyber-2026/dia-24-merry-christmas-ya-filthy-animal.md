@@ -24,7 +24,7 @@ As perguntas são selecionadas pelo jogo. A tabela abaixo reúne **31 perguntas 
 | Which attack reuses stolen username/password pairs across multiple services? | `Cre...` |
 | Phishing tricks people rather than breaking software. What category of attack is it? | `Soc...` |
 | On a desktop, how do you check a link's real destination without clicking it? | `Hov...` |
-| An email comes from @wareviIle.thm (capital I instead of l). What is this? | `A lo...` |
+| An email comes from @wareviIle.thm (capital I instead of l). What is this? | `A l...` |
 | Which public file asks search engines not to index certain pages? | `rob...` |
 | What is it called when an LLM produces something that sounds correct but is wrong? | `Hal...` |
 | Which command prints the whole contents of a short file to the terminal? | `c...` |
@@ -47,11 +47,11 @@ As perguntas são selecionadas pelo jogo. A tabela abaixo reúne **31 perguntas 
 | Pergunta exibida | Início da resposta |
 | --- | --- |
 | Which log entry shows a successful SSH password login? | `Acc...` |
-| What is a single "envelope" of data sent across a network called? | `A pa...` |
+| What is a single "envelope" of data sent across a network called? | `A p...` |
 | What is the fake-CAPTCHA "copy, paste and run" social-engineering technique called? | `Cli...` |
 | What are the first few bytes that identify a file's real type called? | `Mag...` |
-| What is a saved recording of network traffic called? | `A PC...` |
-| Where is it safer to store your passwords instead of the browser? | `A pa...` |
+| What is a saved recording of network traffic called? | `A P...` |
+| Where is it safer to store your passwords instead of the browser? | `A p...` |
 
 ### Semana 4 - The Cloud Uplink
 
@@ -61,12 +61,14 @@ As perguntas são selecionadas pelo jogo. A tabela abaixo reúne **31 perguntas 
 | Which AWS service stores files as objects inside buckets? | `S...` |
 | Which Nmap flag detects service names and version numbers? | `-...` |
 | Moving from an ordinary account straight up to the admin account is called what? | `Ver...` |
-| How is an IAM role different from a user? | `It h...` |
+| How is an IAM role different from a user? | `It ...` |
 | Which of these helps defend against indirect prompt injection? | `Tre...` |
 | Which Nmap flag scans all 65535 TCP ports? | `-...` |
-| In AWS, what is an IAM user? | `An i...` |
+| In AWS, what is an IAM user? | `An ...` |
 | Which attack was prompt injection deliberately named after? | `SQL...` |
 
 ## Resposta da sala
 
 A flag final aparece somente após jogar e bloquear as quatro rotas. Copie o valor revelado pelo próprio jogo e envie na pergunta da sala.
+
+Resposta: `THM{A0C...}`
