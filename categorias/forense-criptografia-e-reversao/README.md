@@ -25,6 +25,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [CCT2019](cct2019.md) | Captura USB e TCP, cryptcat, engenharia reversa .NET, esteganografia, Enigma e cifras clássicas. |
 | [The Silverline Disclosure](the-silverline-disclosure.md) | Artefatos KAPE, ShellBags, Jump Lists, histórico e cookies do Chrome, USN e recuperação na Lixeira. |
 | [The Interview](the-interview.md) | Imagem E01, análise de projeto .NET, histórico do Defender, hash SHA-256 e engenharia reversa de payload. |
+| [The Impossible Challenge](the-impossible-challenge.md) | ROT13/47, Hex, Base64, texto Unicode de largura zero e ZIP com senha. |
 | [The Hollow Process](the-hollow-process.md) | Coleta Kansa, correlação de processos, rede, tarefas, WMI, registro e recuperação de serviço. |
 | [Microsoft ADCS Abuse Detection Challenge](microsoft-adcs-abuse-detection-challenge.md) | EVTX, Sysmon, Kerberoasting, templates AD CS, emissão, PKINIT e certificados forjados. |
 | [Squid Game](squid-game.md) | Análise estática de documentos OLE, macros VBA, PowerShell codificado, Gzip, XOR e shellcode Cobalt Strike. |

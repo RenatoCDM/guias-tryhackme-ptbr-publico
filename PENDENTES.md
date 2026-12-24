@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**394 challenges pendentes**: 236 gratuitos, 136 Premium e 22 MAX.
+**393 challenges pendentes**: 235 gratuitos, 136 Premium e 22 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -214,7 +214,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [That's The Ticket](https://tryhackme.com/room/thatstheticket) | Pendente |
 | [The Blob Blog](https://tryhackme.com/room/theblobblog) | Pendente |
 | [The Case: Seven Minutes on the Seine](https://tryhackme.com/room/thecasesevenminutesontheseine) | Pendente |
-| [The Impossible Challenge](https://tryhackme.com/room/theimpossiblechallenge) | Pendente |
 | [The London Bridge](https://tryhackme.com/room/thelondonbridge) | Pendente |
 | [The Marketplace](https://tryhackme.com/room/marketplace) | Pendente |
 | [The Phishing Pond](https://tryhackme.com/room/phishingpond) | Pendente |
