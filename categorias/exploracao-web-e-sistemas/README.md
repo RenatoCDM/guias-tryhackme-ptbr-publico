@@ -39,6 +39,8 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [M4tr1x: Exit Denied](m4tr1x-exit-denied.md) | MyBB, GPG, MySQL, SSH-TOTP, SUID Pandoc e provas locais. |
 | [Misguided Ghosts](misguided-ghosts.md) | Port knocking, XSS, injeção de comando, RSA, SMB e socket tmux. |
 | [Mnemonic](mnemonic.md) | FTP, ZIP e SSH, Base64, senha em imagem e execução privilegiada em Python. |
+| [Moebius](moebius.md) | SQL injection aninhada, HMAC, filtros PHP, escape de contêiner e MariaDB. |
+| [Motunui](motunui.md) | SMB, PCAP, API de tarefas agendadas, Packet Tracer e segredos de sessão TLS. |
 | [NahamStore](nahamstore.md) | XSS, redirecionamento, CSRF, IDOR, LFI, SSRF, XXE, RCE e SQLi. |
 | [Nax](nax.md) | Elementos químicos, Piet, Nagios XI e execução remota autenticada. |
 | [Ninja Skills](ninja-skills.md) | Busca de arquivos, metadados, regex IPv4, SHA-1 e permissões Linux. |

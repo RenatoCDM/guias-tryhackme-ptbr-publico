@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**382 challenges pendentes**: 230 gratuitos, 132 Premium e 20 MAX.
+**380 challenges pendentes**: 228 gratuitos, 132 Premium e 20 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -146,8 +146,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Minotaur's Labyrinth](https://tryhackme.com/room/labyrinth8llv) | Pendente |
 | [Missing Person](https://tryhackme.com/room/missingperson) | Pendente |
 | [mKingdom](https://tryhackme.com/room/mkingdom) | Pendente |
-| [Moebius](https://tryhackme.com/room/moebius) | Pendente |
-| [Motunui](https://tryhackme.com/room/motunui) | Pendente |
 | [Mountaineer](https://tryhackme.com/room/mountaineerlinux) | Pendente |
 | [Mr Robot CTF](https://tryhackme.com/room/mrrobot) | Pendente |
 | [Mustacchio](https://tryhackme.com/room/mustacchio) | Pendente |
