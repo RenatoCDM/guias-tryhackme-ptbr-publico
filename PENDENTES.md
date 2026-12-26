@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**371 challenges pendentes**: 223 gratuitos, 128 Premium e 20 MAX.
+**368 challenges pendentes**: 221 gratuitos, 127 Premium e 20 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -43,7 +43,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Bugged](https://tryhackme.com/room/bugged) | Pendente |
 | [Bypass Disable Functions](https://tryhackme.com/room/bypassdisablefunctions) | Pendente |
 | [Cache Me Outside](https://tryhackme.com/room/cachemeoutside) | Pendente |
-| [Capture Returns](https://tryhackme.com/room/capturereturns) | Pendente |
 | [Capture!](https://tryhackme.com/room/capture) | Pendente |
 | [Carpe Diem 1](https://tryhackme.com/room/carpediem1) | Pendente |
 | [Cat Pictures](https://tryhackme.com/room/catpictures) | Pendente |
@@ -87,7 +86,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Flip](https://tryhackme.com/room/flip) | Pendente |
 | [Fools Mate](https://tryhackme.com/room/foolsmate) | Pendente |
 | [Fools Mate, Revenge](https://tryhackme.com/room/foolsm8v2) | Pendente |
-| [For Business Reasons](https://tryhackme.com/room/forbusinessreasons) | Pendente |
 | [Forgotten Implant](https://tryhackme.com/room/forgottenimplant) | Pendente |
 | [Fortress](https://tryhackme.com/room/fortress) | Pendente |
 | [Fowsniff CTF](https://tryhackme.com/room/ctf) | Pendente |
@@ -296,7 +294,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [K2](https://tryhackme.com/room/k2room) | Pendente |
 | [Kaboom](https://tryhackme.com/room/kaboom) | Pendente |
 | [Keldagrim](https://tryhackme.com/room/keldagrim) | Pendente |
-| [Ledger](https://tryhackme.com/room/ledger) | Pendente |
 | [LLMborghini](https://tryhackme.com/room/llmborghini) | Pendente |
 | [Lockdown](https://tryhackme.com/room/lockdownai) | Pendente |
 | [Lookback](https://tryhackme.com/room/lookback) | Pendente |

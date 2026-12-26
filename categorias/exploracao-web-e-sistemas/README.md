@@ -15,6 +15,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Boiler CTF](boiler-ctf.md) | FTP anônimo, Joomla, credenciais em backup, SSH e SUID find. |
 | [Borderlands](borderlands.md) | Git exposto, APK e Vigenère, SQLi, pivô por vsftpd e sequestro de rotas BGP. |
 | [Brute It](brute-it.md) | Login web, Hydra, chave SSH, John e leitura privilegiada com sudo. |
+| [Capture Returns](capture-returns.md) | Automação de CAPTCHAs, enumeração de credenciais e sessão autenticada. |
 | [Clocky](clocky.md) | Token de reset por horário, SSRF, MySQL e hashes de senha. |
 | [CMSpit](cmspit.md) | Cockpit CMS, injeção NoSQL, MongoDB, ExifTool e DJVU. |
 | [ConvertMyVideo](convertmyvideo.md) | Injeção de comando em `yt_url`, Basic Auth e cron gravável. |
@@ -28,12 +29,14 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |
 | [El Bandito](el-bandito.md) | Normalização de caminho entre Nginx e Spring Boot, H2.CL, captura de requisição de bot e cookie. |
+| [For Business Reasons](for-business-reasons.md) | WordPress, pivô entre contêiner e host, túnel Chisel e LXD. |
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
 | [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
 | [Kernel Blackout](kernel-blackout.md) | Driver Windows, `_EPROCESS`, WinDbg, DKOM e ocultação de processo no laboratório. |
 | [kiba](kiba.md) | Kibana, prototype pollution, CVE-2019-7609 e capabilities. |
+| [Ledger](ledger.md) | LDAP anônimo, senha em descrição, RDP, AD CS ESC1 e Kerberos. |
 | [Lian_Yu](lian-yu.md) | Diretórios web, Base58, FTP, esteganografia, SSH e pkexec. |
 | [Looking Glass](looking-glass.md) | Busca binária espelhada, Vigenère, cron no reboot, pivô entre usuários e sudo por host. |
 | [Lunizz CTF](lunizz-ctf.md) | MySQL, executor web, Base64 e bcrypt, pista OSINT e serviço local privilegiado. |
