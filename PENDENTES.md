@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**368 challenges pendentes**: 221 gratuitos, 127 Premium e 20 MAX.
+**364 challenges pendentes**: 217 gratuitos, 127 Premium e 20 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -19,7 +19,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [All in One](https://tryhackme.com/room/allinonemj) | Pendente |
 | [Annie](https://tryhackme.com/room/annie) | Pendente |
 | [Anonforce](https://tryhackme.com/room/bsidesgtanonforce) | Pendente |
-| [Anonymous Playground](https://tryhackme.com/room/anonymousplayground) | Pendente |
 | [Aster](https://tryhackme.com/room/aster) | Pendente |
 | [Athena](https://tryhackme.com/room/4th3n4) | Pendente |
 | [Attacking ICS Plant #2](https://tryhackme.com/room/attackingics2) | Pendente |
@@ -94,7 +93,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Friday Overtime](https://tryhackme.com/room/fridayovertime) | Pendente |
 | [Fusion Corp](https://tryhackme.com/room/fusioncorp) | Pendente |
 | [Gallery](https://tryhackme.com/room/gallery666) | Pendente |
-| [GameBuzz](https://tryhackme.com/room/gamebuzz) | Pendente |
 | [GamingServer](https://tryhackme.com/room/gamingserver) | Pendente |
 | [Gatekeeper](https://tryhackme.com/room/gatekeeper) | Pendente |
 | [Ghizer](https://tryhackme.com/room/ghizerctf) | Pendente |
@@ -114,7 +112,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Ignite](https://tryhackme.com/room/ignite) | Pendente |
 | [Inferno](https://tryhackme.com/room/inferno) | Pendente |
 | [Internal](https://tryhackme.com/room/internal) | Pendente |
-| [Iron Corp](https://tryhackme.com/room/ironcorp) | Pendente |
 | [Jack-of-All-Trades](https://tryhackme.com/room/jackofalltrades) | Pendente |
 | [Jackpot](https://tryhackme.com/room/jackpot) | Pendente |
 | [Jacob the Boss](https://tryhackme.com/room/jacobtheboss) | Pendente |
@@ -142,7 +139,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Minotaur's Labyrinth](https://tryhackme.com/room/labyrinth8llv) | Pendente |
 | [Missing Person](https://tryhackme.com/room/missingperson) | Pendente |
 | [mKingdom](https://tryhackme.com/room/mkingdom) | Pendente |
-| [Mountaineer](https://tryhackme.com/room/mountaineerlinux) | Pendente |
 | [Mr Robot CTF](https://tryhackme.com/room/mrrobot) | Pendente |
 | [Mustacchio](https://tryhackme.com/room/mustacchio) | Pendente |
 | [Neighbour](https://tryhackme.com/room/neighbour) | Pendente |

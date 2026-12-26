@@ -7,6 +7,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Adventure Time](adventure-time.md) | FTP, EXIF, cifras, Spoon, steghide, SSH e Exim. |
 | [Agent Sudo](agent-sudo.md) | User-Agent, FTP, ZIP em PNG, steghide, SSH e sudo. |
 | [Anonymous](anonymous.md) | FTP anônimo, script agendado, SMB e elevação via SUID/env. |
+| [Anonymous Playground](anonymous-playground.md) | Cookie, cifra de pares de letras, overflow SUID e tar em cron. |
 | [Anthem](anthem.md) | Umbraco, pistas em HTML, RDP e permissões NTFS. |
 | [Archangel](archangel.md) | Hospedagem virtual, LFI, log poisoning, cron e PATH hijacking. |
 | [Bandit](bandit.md) | ATS request smuggling, XSS, upload PHP, SSH, WinRM restrito e injeção em PowerShell. |
@@ -33,6 +34,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
+| [Iron Corp](iron-corp.md) | DNS, autenticação HTTP, SSRF, injeção de comando e token Windows. |
 | [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
 | [Kernel Blackout](kernel-blackout.md) | Driver Windows, `_EPROCESS`, WinDbg, DKOM e ocultação de processo no laboratório. |
 | [kiba](kiba.md) | Kibana, prototype pollution, CVE-2019-7609 e capabilities. |
@@ -45,6 +47,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Mnemonic](mnemonic.md) | FTP, ZIP e SSH, Base64, senha em imagem e execução privilegiada em Python. |
 | [Moebius](moebius.md) | SQL injection aninhada, HMAC, filtros PHP, escape de contêiner e MariaDB. |
 | [Motunui](motunui.md) | SMB, PCAP, API de tarefas agendadas, Packet Tracer e segredos de sessão TLS. |
+| [Mountaineer](mountaineer.md) | Travessia em alias nginx, Roundcube, plugin WordPress, KeePass e histórico. |
 | [NahamStore](nahamstore.md) | XSS, redirecionamento, CSRF, IDOR, LFI, SSRF, XXE, RCE e SQLi. |
 | [Nax](nax.md) | Elementos químicos, Piet, Nagios XI e execução remota autenticada. |
 | [Ninja Skills](ninja-skills.md) | Busca de arquivos, metadados, regex IPv4, SHA-1 e permissões Linux. |
