@@ -22,6 +22,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Crocc Crew](crocc-crew.md) | SMB, LDAP, Kerberoasting, delegação Kerberos, DCSync e WinRM. |
 | [CTF collection Vol.2](ctf-collection-vol-2.md) | Enumeração web, SQL injection, cabeçalhos HTTP, cookies, JavaScript e decodificação de dados. |
 | [CyberCrafted](cybercrafted.md) | Virtual hosts, SQLi, hash SHA-1, plugin Minecraft, SSH e GNU Screen. |
+| [Daily Bugle](daily-bugle.md) | Joomla, SQL injection, hash bcrypt, edição de template e plugin sudo do yum. |
 | [Dave's Blog](daves-blog.md) | NoSQL injection, JWT, execução no Node.js, MongoDB e overflow em binário sudo. |
 | [dogcat](dogcat.md) | LFI, log poisoning, sudo/env e escape de contêiner via backup. |
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
@@ -49,12 +50,14 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Operation Reroute](operation-reroute.md) | BGP, prefixo mais específico, roteamento e captura de consultas DNS. |
 | [Plant Photographer](plant-photographer.md) | Traceback Flask, SSRF, leitura de arquivo local, PDF interno e console Werkzeug. |
 | [Poster](poster.md) | PostgreSQL exposto, módulos Metasploit, leitura de arquivos e sudo. |
+| [Racetrack Bank](racetrack-bank.md) | Condição de corrida em transferências, calculadora Node.js e cron de limpeza. |
 | [RazorBlack](razorblack.md) | NFS, Kerberos, WinRM, SeBackupPrivilege e extração de hives. |
 | [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |
 | [Retro](retro.md) | IIS, WordPress, RDP, credencial em comentário e elevação no Windows. |
 | [Rocket](rocket.md) | Rocket.Chat, mongo-express, Bolt CMS, AppArmor e Ruby com `cap_setuid`. |
 | [RootMe](rootme.md) | Enumeração HTTP, bypass de extensão no upload e Python SUID. |
 | [Rubber Stamp](rubber-stamp.md) | IIS, exposição de machineKey, ViewState, AD CS e ESC1. |
+| [Sea Surfer](sea-surfer.md) | Geração de PDF, leitura local via redirecionamento, WordPress, tar e agente SSH. |
 | [Second](second.md) | SQL injection de segunda ordem, SSTI em Jinja2, `/etc/hosts` e captura de login HTTP. |
 | [Simple CTF](simple-ctf.md) | CMS Made Simple, SQL injection, quebra de hash, SSH e sudo/Vim. |
 | [Sweettooth Inc.](sweettooth-inc.md) | InfluxDB, JWT com segredo vazio, Docker API e acesso ao disco do host. |

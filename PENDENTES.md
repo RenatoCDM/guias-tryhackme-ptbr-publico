@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**375 challenges pendentes**: 226 gratuitos, 129 Premium e 20 MAX.
+**371 challenges pendentes**: 223 gratuitos, 128 Premium e 20 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -49,7 +49,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Cat Pictures](https://tryhackme.com/room/catpictures) | Pendente |
 | [Cat Pictures 2](https://tryhackme.com/room/catpictures2) | Pendente |
 | [Cheese CTF](https://tryhackme.com/room/cheesectfv10) | Pendente |
-| [CherryBlossom](https://tryhackme.com/room/cherryblossom) | Pendente |
 | [Chill Hack](https://tryhackme.com/room/chillhack) | Pendente |
 | [Chocolate Factory](https://tryhackme.com/room/chocolatefactory) | Pendente |
 | [Chronicle](https://tryhackme.com/room/chronicle) | Pendente |
@@ -176,7 +175,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Rabbit Hole](https://tryhackme.com/room/rabbitholeqq) | Pendente |
 | [Rabbit Store](https://tryhackme.com/room/rabbitstore) | Pendente |
 | [Race Conditions Challenge](https://tryhackme.com/room/raceconditions) | Pendente |
-| [Racetrack Bank](https://tryhackme.com/room/racetrackbank) | Pendente |
 | [Red](https://tryhackme.com/room/redisl33t) | Pendente |
 | [Red Stone One Carat](https://tryhackme.com/room/redstoneonecarat) | Pendente |
 | [Relevant](https://tryhackme.com/room/relevant) | Pendente |
@@ -184,7 +182,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Road](https://tryhackme.com/room/road) | Pendente |
 | [Robots](https://tryhackme.com/room/robots) | Pendente |
 | [SafeZone](https://tryhackme.com/room/safezone) | Pendente |
-| [Sea Surfer](https://tryhackme.com/room/seasurfer) | Pendente |
 | [Security Footage](https://tryhackme.com/room/securityfootage) | Pendente |
 | [Silver Platter](https://tryhackme.com/room/silverplatter) | Pendente |
 | [Smag Grotto](https://tryhackme.com/room/smaggrotto) | Pendente |
@@ -261,7 +258,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Confidential](https://tryhackme.com/room/confidential) | Pendente |
 | [Critical Condition](https://tryhackme.com/room/criticalcondition) | Pendente |
 | [Cryptosystem](https://tryhackme.com/room/hfb1cryptosystem) | Pendente |
-| [Daily Bugle](https://tryhackme.com/room/dailybugle) | Pendente |
 | [DarkMatter](https://tryhackme.com/room/hfb1darkmatter) | Pendente |
 | [Dead End?](https://tryhackme.com/room/deadend) | Pendente |
 | [Decryptify](https://tryhackme.com/room/decryptify) | Pendente |
