@@ -32,3 +32,18 @@ Path('index.html.restored').write_bytes(
 ## Validação desta execução
 
 As seis respostas foram aceitas e a sala marcou 100%. A restauração do servidor não foi reexecutada nesta sessão; o roteiro técnico foi conferido com a [análise de BITFRAGMENT](https://bitfragment.com/posts/tryhackme-recovery-room/). Por isso, confirme cada caminho e permissão no seu laboratório antes de alterar arquivos. As flags não estão reproduzidas aqui.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag 0 | Pendente |
+| 1 | 2 | Flag 1 | Pendente |
+| 1 | 3 | Flag 2 | Pendente |
+| 1 | 4 | Flag 3 | Pendente |
+| 1 | 5 | Flag 4 | Pendente |
+| 1 | 6 | Flag 5 | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

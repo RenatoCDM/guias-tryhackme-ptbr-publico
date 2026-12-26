@@ -16,6 +16,27 @@ Na terceira tarefa, `javap -c -v -p` expõe a comparação com uma constante. Na
 
 Valide cada candidato executando o programa original em ambiente isolado. Envie as senhas à sala sem registrá-las neste guia.
 
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Read the above text | Pendente |
+| 1 | 2 | Consider the following bytecode: LDC 0 LDC 3 SWAP POP INEG Which value is now at the top of the stack? | Pendente |
+| 1 | 3 | Which opcode is used to get the XOR of two longs? (answer in lowercase) | Pendente |
+| 1 | 4 | What does the -v flag on javap stand for? (answer in lowercase) | Pendente |
+| 2 | 1 | Find the name of the file that this class was compiled from (AKA Source File) | Pendente |
+| 2 | 2 | What is the super class of the Main class? (Using internal name format, i.e. /) | Pendente |
+| 2 | 3 | What is the value of the local variable in slot 1 when the method returns? (In decimal format) | Pendente |
+| 3 | 1 | What is the correct password | Pendente |
+| 4 | 1 | What is the correct password? | Pendente |
+| 5 | 1 | Read the above | Pendente |
+| 6 | 1 | Find the correct password | Pendente |
+| 7 | 1 | What is the correct password? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+
 ## Referências complementares
 
 - [Especificação dos opcodes JVM](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html).

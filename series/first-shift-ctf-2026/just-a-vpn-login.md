@@ -16,6 +16,23 @@ Em **Detections and Reports**, abra a regra YARA atribuída a `kevoreilly` no Gi
 
 Envie as dez respostas na sala e confirme a indicação de conclusão.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | ASN do IP | `212...` |
+| 1 | 2 | Serviço oferecido pelo IP | `v...` |
+| 1 | 3 | Nome do arquivo associado ao hash | `zY9...` |
+| 1 | 4 | Assinatura atribuída pela Microsoft | `Tro...` |
+| 1 | 5 | Número de domínios no certificado HTTPS | `1...` |
+| 1 | 6 | Condição da regra YARA de kevoreilly | `uin...` |
+| 1 | 7 | Título do relatório de inteligência | `Beh...` |
+| 1 | 8 | Equipe que colaborou com o autor do malware | `Gho...` |
+| 1 | 9 | Infostealer para Android usado pelo afiliado mexicano | `Cra...` |
+| 1 | 10 | Subtécnica MITRE ATT&CK associada ao AnonRDP | `T15...` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice First Shift](README.md)

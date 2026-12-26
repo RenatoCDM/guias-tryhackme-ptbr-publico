@@ -72,8 +72,6 @@ su kangchenjunga
 cat /home/kangchenjunga/local.txt
 ```
 
-Resposta: `97a...`
-
 ## 4. Examinar o histórico e obter a segunda flag
 
 Na pasta de `kangchenjunga`, leia `mynotes.txt` e `.bash_history`. A nota indica que `root` usava essa conta; o histórico contém uma tentativa de `su root` digitada incorretamente e, na linha seguinte, o texto que deveria ter sido fornecido como senha. Use esse valor somente na instância do laboratório:
@@ -88,14 +86,12 @@ cat /root/root.txt
 
 Se o nome do arquivo final diferir, use o resultado de `find` para localizá-lo. Após verificar as respostas, encerre a Lab Machine e remova a cópia local do cofre.
 
-Resposta: `a41...`
-
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What is the local.txt flag? | `97a...` |
-| 2 | What is the root.txt flag? | `a41...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What is the local.txt flag? | `97a...` |
+| - | 2 | What is the root.txt flag? | `a41...` |
 
 ## Arquivos auxiliares
 

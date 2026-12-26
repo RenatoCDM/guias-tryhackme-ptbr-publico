@@ -19,3 +19,22 @@ Sala: [Sweettooth Inc.](https://tryhackme.com/room/sweettoothinc) · Categoria: 
 ## Validação desta execução
 
 As consultas e as três flags foram obtidas diretamente da VM e aceitas pelo TryHackMe. A sala marcou 100%; o modal informou **0 pontos ganhos**. A Kali local foi usada, sem AttackBox. Os passos também podem ser comparados com as análises de [MarCorei7](https://marcorei7.wordpress.com/2021/08/04/172-sweettooth-inc/) e [Online Blog Zone](https://onlineblogzone.com/tryhackme-sweettooth-inc-writeup/). Este guia omite flags, usuários e senhas completos.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Start the machine and wait 5 minutes for it to startup. | Pendente |
+| 2 | 1 | Do a TCP portscan. What is the name of the database software running on one of these ports? | Pendente |
+| 3 | 1 | What is the database user you find? | Pendente |
+| 3 | 2 | What was the temperature of the water tank at 1621346400 (UTC Unix Timestamp)? | Pendente |
+| 3 | 3 | What is the highest rpm the motor of the mixer reached? | Pendente |
+| 3 | 4 | What username do you find in one of the databases? | Pendente |
+| 3 | 5 | user.txt | Pendente |
+| 4 | 1 | /root/root.txt | Pendente |
+| 5 | 1 | The second /root/root.txt | Pendente |
+| 6 | 1 | This is a room by ripcurlz and ms.geeky. We hope you enjoyed it :) | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

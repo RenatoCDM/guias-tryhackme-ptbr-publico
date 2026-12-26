@@ -24,8 +24,6 @@ smbclient //<IP>/Shared -U 'windcorp/lilyle%<SENHA_REDEFINIDA>'
 
 No compartilhamento `Shared`, leia `Flag 1.txt`. Os instaladores `spark_2_8_3` no mesmo diretório indicam o serviço a investigar em seguida.
 
-Resposta: `THM{466...}` (flag hexadecimal)
-
 ## 2. Capturar a autenticação do chat e obter a segunda flag
 
 A porta 5222 oferece XMPP. O cliente Spark 2.8.3 processa uma imagem externa enviada numa conversa e pode autenticar automaticamente no servidor HTTP da imagem. Prepare o Responder na interface **da sua própria VPN**. Se a VPN estiver somente no Windows e a Kali estiver em WSL, o retorno HTTP precisa alcançar a Kali; uma conexão OpenVPN temporária diretamente na Kali resolveu essa etapa no nosso ambiente. Evite manter duas conexões com o mesmo perfil ativas depois da captura, pois elas podem disputar o mesmo IP.
@@ -58,8 +56,6 @@ smbclient //<IP>/Users -U 'windcorp/buse%<SENHA_ENCONTRADA>'
 ```
 
 Leia `buse/Desktop/Flag 2.txt` no compartilhamento.
-
-Resposta: `THM{6f6...}` (flag hexadecimal)
 
 ## 3. Explorar a tarefa agendada e obter a última flag
 
@@ -101,4 +97,14 @@ smbclient //<IP>/Users -U 'windcorp/brittanycr%<SENHA_TEMPORARIA>' \
   -c 'cd brittanycr; get ra-flag3.txt; put hosts-original.txt hosts.txt; del ra-flag3.txt'
 ```
 
-Resposta: `THM{ba3...}` (flag hexadecimal)
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag 1 | `THM{466...}` |
+| 1 | 2 | Flag 2 | `THM{6f6...}` |
+| 1 | 3 | Flag 3 | `THM{ba3...}` |
+
+## Arquivos auxiliares
+
+- [ra_xmpp.py](scripts/ra_xmpp.py) - Interage com o serviço XMPP da sala Ra.

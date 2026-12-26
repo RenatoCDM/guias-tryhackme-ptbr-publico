@@ -17,3 +17,17 @@ Sala: [Adventure Time](https://tryhackme.com/room/adventuretime) · Categoria: C
 
 6. Enumere arquivos SUID e versões. O Exim 4.90_1 é a pista de elevação; confira sua configuração local e o serviço SMTP vinculado a `127.0.0.1:60000`. Estude a CVE-2019-10149 e adapte a prova de conceito à porta observada antes de executá-la no laboratório.
 7. Com privilégio de root, procure o arquivo referente ao projeto BMO e leia o código de reinicialização pedido na quinta pergunta. Encerre a máquina e elimine os arquivos temporários de esteganografia e listas de senha.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Content of flag1 | `try...` |
+| - | 2 | Content of flag2 | `try...` |
+| - | 3 | Content of flag3 | `try...` |
+| - | 4 | Content of flag4 | `try...` |
+| - | 5 | Content of flag5 | `try...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

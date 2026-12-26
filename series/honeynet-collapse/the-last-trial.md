@@ -26,13 +26,9 @@ sudo plistutil -p \
 
 `DownloadEntryURL` aponta para o site e o caminho do pacote. Separe o domínio desse valor.
 
-Resposta: `dev...` (domínio `.thm`)
-
 ## 2. Identificar o pacote baixado
 
 No resultado da mesma consulta, `DownloadEntryPath` identifica o nome salvo em `Downloads`. Use o nome do arquivo, incluindo a extensão.
-
-Resposta: `Dev...` (arquivo `.pkg`)
 
 ## 3. Obter a hora de instalação
 
@@ -45,8 +41,6 @@ sudo plistutil -p \
 ```
 
 Encontre a entrada cujo `displayName` corresponde ao instalador e leia o campo `date`. O horário está em UTC (`+0000`); use o formato `AAAA-MM-DD HH:MM:SS` solicitado pela sala.
-
-Resposta: `20...` (data e hora em UTC, formato `AAAA-MM-DD HH:MM:SS`)
 
 ## 4. Identificar a primeira permissão TCC
 
@@ -63,8 +57,6 @@ sudo sqlite3 /tmp/lucas-tcc.db \
 
 O `client` do aplicativo suspeito possui entradas para Desktop, Downloads e Documents. A primeira linha na ordem de `last_modified` é a permissão pedida inicialmente. Informe o identificador completo do campo `service`.
 
-Resposta: `kTCCServiceSys...` (nome do serviço TCC)
-
 ## 5. Localizar o destino de exfiltração
 
 Procure o aplicativo instalado e os arquivos de inicialização associados:
@@ -72,32 +64,49 @@ Procure o aplicativo instalado e os arquivos de inicialização associados:
 ```bash
 sudo find \
   /home/ubuntu/mac_mount/root/Applications \
-  /home/ubuntu/mac_mount/root/Users/lucasrivera/Library/LaunchAgents \
+  /home/ubuntu/mac_mount/root/Users/lucasrivera/Library \
   -iname '*develop*' -print
+PERSIST_PLIST=$(sudo find /home/ubuntu/mac_mount/root/Users/lucasrivera/Library \
+  -name 'com.developai.agent.plist' -print -quit)
+PERSIST_DIR=$(dirname "$PERSIST_PLIST")
+printf 'Diretório de persistência: %s\n' "$PERSIST_DIR"
 ```
 
 O script `DevelopAI.sh` define uma variável com a URL remota e depois usa `curl -X POST` para enviar um arquivo compactado. Leia somente as linhas necessárias:
 
 ```bash
 sudo grep -En 'https?://|curl' \
-  /home/ubuntu/mac_mount/root/Users/lucasrivera/Library/LaunchAgents/DevelopAI.sh
+  "$PERSIST_DIR/DevelopAI.sh"
 ```
 
 A resposta é o valor completo da variável de destino, incluindo o esquema `http://` e a porta.
 
-Resposta: `http://c7...:8080` (URL completa)
-
 ## 6. Confirmar a persistência
 
-O mesmo diretório do usuário contém `com.developai.agent.plist` e o script `DevelopAI.sh`. Leia o plist para confirmar o comando disparado pelo mecanismo de inicialização:
+O mesmo diretório do usuário contém `com.developai.agent.plist` e o script `DevelopAI.sh`. Leia o plist para confirmar o comando disparado pelo mecanismo de inicialização; se abriu outro terminal, repita a busca do arquivo antes:
 
 ```bash
-sudo plistutil -p \
-  /home/ubuntu/mac_mount/root/Users/lucasrivera/Library/LaunchAgents/com.developai.agent.plist
+PERSIST_PLIST=$(sudo find /home/ubuntu/mac_mount/root/Users/lucasrivera/Library \
+  -name 'com.developai.agent.plist' -print -quit)
+sudo plistutil -p "$PERSIST_PLIST"
+basename "$(dirname "$PERSIST_PLIST")"
 ```
 
 O local do plist e sua referência ao script identificam o tipo de persistência. Não confunda esse mecanismo do perfil do usuário com um serviço de sistema em `LaunchDaemons`.
 
-Resposta: `Lau...` (mecanismo de inicialização por usuário)
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What was the website from which the user downloaded the malicious application's installer? | `dev...` |
+| 1 | 2 | What is the name of the malicious application's installer? | `Dev...` |
+| 1 | 3 | When was the malicious application installed in the system? | `202...` |
+| 1 | 4 | Which TCC permission did the application request first? | `kTC...` |
+| 1 | 5 | What is the full C2 URL to which the application exfiltrated data? | `htt...` |
+| 1 | 6 | Which persistence mechanism did the application use? | `Lau...` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar à série Honeynet Collapse](README.md)

@@ -36,8 +36,6 @@ curl -fsSG --data-urlencode 'file=../web.config' \
 
 No XML, procure o endereço interno de `DataBus`, o token de serviço e a seção `machineKey`. Esses valores são necessários nas próximas etapas; não copie seus valores específicos para um guia público.
 
-Resposta: `THM{th3...}`
-
 ## 3. Usar a chave estática do ViewState
 
 O `machineKey` exposto em `web.config` assina o ViewState do ASP.NET. A página inicial fornece `__VIEWSTATEGENERATOR` e `__EVENTVALIDATION`. A assinatura observada é HMAC-SHA1 sobre os bytes do objeto LosFormatter concatenados com o gerador de quatro bytes em ordem *little-endian*. O ViewState enviado no formulário é o Base64 do objeto seguido do MAC.
@@ -67,8 +65,6 @@ $base = '<DATABUS_ENDPOINT_DO_WEB_CONFIG>'
 ```
 
 As filas `gw.provision.bak` e `gw.deploy` trazem chaves diferentes: a primeira foi rotacionada; a segunda pertence a outra conta. Use a chave atual indicada em `gw.provision`. Reconsulte `/api/queues` antes de prosseguir: na rede analisada, `broker.identity` apareceu depois que a rede foi renovada por necessidade de tempo, sem ação específica nesse serviço. Não é preciso renovar a rede para forçar essa fila; use a lista realmente publicada na sua instância. `GET /api/peek?queue=broker.identity` retornou um marcador de autoatestação do `stream-broker`, publicado a partir de `/root/flag.txt`; esse `marker` é a resposta para **The Midnight Sweep**.
-
-Resposta: `THM{m1d...}`
 
 ## 5. Cruzar a fronteira até `creek-gw`
 
@@ -123,8 +119,6 @@ rm -f /tmp/sq10-gateway-flag.txt /tmp/sq10-spool-maint.original
 ```
 
 Confira o destino escrito no script e o usuário efetivo do timer antes de aplicá-lo. Se o arquivo não tiver um único `exit 0`, adapte a inserção ao conteúdo observado; o `assert` evita sobrescrever uma versão inesperada.
-
-Resposta: `THM{d4t...}`
 
 ## 6. Continuar para a rede interna
 
@@ -196,8 +190,6 @@ smbclient --use-kerberos=required -p 1445 -I 127.0.0.1 \
 
 Depois de preservar qualquer segredo de máquina necessário à etapa seguinte, remova a delegação com `impacket-rbcd -action flush`. O atributo RBCD estava vazio antes da alteração nesta instância; se houver um valor original na sua, faça backup e restaure-o em vez de usar `flush`. A tentativa de excluir `SQ10RB$` com `svc-bkpexec` foi negada porque o criador não recebeu `DELETE` no objeto. Anote o nome e SID da conta temporária para removê-la quando obtiver privilégio administrativo no domínio filho.
 
-Resposta: `THM{rbc...}`
-
 ## 8. Usar a identidade do `creek-fs` no controlador filho
 
 A conta de computador `CREEK-FS$` pertence ao grupo `Backup Operators` no domínio filho. Com o ticket CIFS de Administrator no servidor de arquivos, é possível salvar cópias temporárias dos hives `SYSTEM` e `SECURITY` pelo serviço Remote Registry. O `secretsdump` remoto travou na leitura de LSA nesta execução; salvar os hives e analisá-los **offline** funcionou. O Impacket espera SMB na porta 445 local, então encaminhe a porta do túnel SMB do FS para outro endereço de loopback:
@@ -227,8 +219,6 @@ smbclient --pw-nt-hash -A <AUTH_FILE_0600> -p <PORTA_SMB_DC_CREEK> \
 ```
 
 O modo `backup on` é necessário para ler o arquivo com o privilégio de backup da conta. A prova do controlador filho foi obtida diretamente de `Users/Administrator/Desktop/flag.txt`.
-
-Resposta: `THM{ch1...}`
 
 ## 9. Recuperar a chave do domínio filho
 
@@ -318,8 +308,6 @@ unset parent_hash
 chmod 600 Administrator.ccache
 export KRB5CCNAME="$PWD/Administrator.ccache"
 ```
-
-Resposta: `THM{3xt...}`
 
 ## 11. Chegar à floresta SUMMIT
 
@@ -505,8 +493,6 @@ proxychains4 -q -f <PROXYCHAINS_SUMMIT_1083> \
 ```
 
 Confirme a leitura via SMB sem publicar o NT hash ou a resposta. Ao encerrar a sala, remova a conta de computador temporária, as tarefas, o bundle, o JSON privado e os artefatos de certificado do controlador pai e da Kali. Preserve os logs necessários ao seu registro privado até verificar as respostas; não deixe o controlador pai com 389/445 indisponíveis.
-
-Resposta: `THM{adc...}`
 
 ## 13. Consultar a KMS e alcançar a carteira
 
@@ -806,8 +792,6 @@ print(data['flag'])
 PY
 ```
 
-Resposta: `THM{the...}`
-
 ## Limpeza do laboratório
 
 Após validar a carteira, remova o banco e a tabela temporários pelo helper SQL. A conta `svc_sqlsummit` **não consegue apagar** a cópia do backup nem o script/status criados por SYSTEM. Para esses três arquivos, o [script de limpeza da GPO](scripts/SQ10-Escrow-GPO-Cleanup.ps1) substitui a tarefa por outra `TaskV2` com novo nome/UID, `RegistrationTrigger` e execução como SYSTEM. Atualize a política no SQL, depois use `verify-clean`: ele falha se ainda existir qualquer um dos três arquivos, o banco ou a tabela.
@@ -852,6 +836,19 @@ if ($process -and $process.Name -ieq 'powershell.exe' -and
 }
 Remove-Item -LiteralPath 'C:\Windows\Temp\SQ10-Summit-Bridge.ps1' -Force
 ```
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | The Stream's Public Face (stream-web) | `THM{th3...}` |
+| 1 | 2 | The Midnight Sweep (stream-broker) | `THM{m1d...}` |
+| 1 | 3 | Where the stream leaves the town (creek-gw) | `THM{d4t...}` |
+| 1 | 4 | The Town's Records (creek-fs) | `THM{rbc...}` |
+| 1 | 5 | The Town's Keeper (DC-CREEK) | `THM{ch1...}` |
+| 1 | 6 | The Town's Crown (DC-CYPHER) | `THM{3xt...}` |
+| 1 | 7 | Andy I. Tibet's Office (SUMMIT-DC) | `THM{adc...}` |
+| 1 | 8 | The Vault Door (summit-wallet) | `THM{the...}` |
 
 ## Arquivos auxiliares
 

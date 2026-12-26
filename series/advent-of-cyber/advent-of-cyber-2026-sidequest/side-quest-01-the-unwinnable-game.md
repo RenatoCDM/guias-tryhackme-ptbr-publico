@@ -47,8 +47,6 @@ curl -s -b cookies.txt "http://$IP:31337/vault"
 
 A resposta de `/api/score` deve indicar `"won":true`. Na página do cofre, procure o elemento HTML com a classe `flag` e anote a primeira prova.
 
-Resposta: `THM{nev...}`
-
 ## 3. Explorar o formulário de recuperação
 
 O cofre oferece recuperação de arquivos por nome de domicílio. O JavaScript da página mostra que o formulário envia `household` a `POST /api/recover`:
@@ -77,8 +75,6 @@ python3 scripts/sq1_recuperar.py "$IP" 'cat /home/relay/user.txt'
 
 O segundo comando lê a prova da conta usada pelo processo Web. A falha está no servidor: `app.py` concatena o valor de `household` a um comando de shell e o executa com `shell=True`.
 
-Resposta: `THM{the...}`
-
 ## 4. Examinar as anotações do relay
 
 Siga o diretório de trabalho informado por `pwd` e examine os arquivos da aplicação e do serviço de recuperação:
@@ -93,8 +89,6 @@ python3 scripts/sq1_recuperar.py "$IP" \
 ```
 
 `recover.sh` confirma como o nome de domicílio é usado. A anotação `flag_enum.txt` fornece a terceira prova.
-
-Resposta: `THM{the...}`
 
 ## 5. Derivar a senha da conta de manutenção
 
@@ -123,8 +117,6 @@ python3 scripts/sq1_recuperar.py "$IP" \
 
 O SSH desta VM aceita chave pública; para a transição de conta, o exemplo usa `su` dentro do comando já executado pelo serviço. O arquivo `operator.txt` contém a quarta prova. O `README` da conta explica o diretório de manutenção.
 
-Resposta: `THM{sam...}`
-
 ## 6. Investigar quem controla o relay
 
 O processo de manutenção verifica se cada arquivo de `/home/operator/maintenance` pertence a `operator` e, em seguida, executa esse arquivo com `/bin/bash`. Prepare um script curto que copie a prova protegida para uma área temporária legível. A base64 evita problemas de aspas ao passar o script pelo formulário; a criação do arquivo ocorre como `operator`:
@@ -143,7 +135,15 @@ python3 scripts/sq1_recuperar.py "$IP" \
 
 Se o arquivo ainda não existir, aguarde alguns segundos e repita somente a leitura. A quinta prova confirma que o processo privilegiado executou a tarefa gravada pela conta de menor privilégio. Depois de enviar as cinco respostas ao TryHackMe, encerre a Lab Machine.
 
-Resposta: `THM{the...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Claim the prize the game always promised | `THM{nev...}` |
+| 1 | 2 | Your first foothold on the machine | `THM{the...}` |
+| 1 | 3 | The relay left notes to itself | `THM{the...}` |
+| 1 | 4 | The same recipe, every time | `THM{sam...}` |
+| 1 | 5 | Who really runs the relay | `THM{the...}` |
 
 ## Arquivos auxiliares
 

@@ -35,10 +35,6 @@ python3 scripts/cave_action.py "$IP" 'cat /home/cave/info.txt'
 
 Use a saída para localizar o texto gravado na porta e o padrão finito da senha do usuário `door`.
 
-Resposta
-
-`^ed...$` (expressão regular gravada na porta)
-
 ## 3. Abrir a porta e usar o GPG
 
 Transforme o padrão obtido em `/home/cave/info.txt` em uma lista de candidatos. O script [cave_words.py](scripts/cave_words.py) mostra como expandir as partes variáveis. Confira o padrão no seu laboratório antes de executá-lo, pois a lista só é válida se corresponder à pista encontrada.
@@ -73,10 +69,6 @@ export INVENTORY='<ITEM_DO_OLDMAN>'
 su skeleton
 ```
 
-Resposta
-
-`bon...` (nome da arma no texto descriptografado)
-
 ## 4. Elevação dentro do contêiner
 
 Na conta `skeleton`, examine `sudo -l`, `/opt/link/startcon` e o script de inicialização referenciado pelo link. A conta pode usar `sudo /bin/kill`. Mover o link de `/opt/link` para `/tmp` permite alcançar o script de inicialização e editá-lo. Acrescente uma ação temporária que copie `/root/info.txt` para um arquivo legível:
@@ -93,10 +85,6 @@ Identifique o processo `su - cave` usado pelo script e encerre-o com o `sudo /bi
 
 Para a etapa seguinte, use a mesma execução privilegiada do script para habilitar o bit setuid de `/bin/bash` dentro do contêiner. Ao invocá-lo com `-p`, faça o UID real também virar 0 antes de montar o cgroup. O arquivo [cave_root.py](scripts/cave_root.py) mostra a chamada `os.setuid(0)` usada em nosso teste.
 
-Resposta
-
-`THM{...}` (prova do root do contêiner)
-
 ## 5. Sair do contêiner e ler a prova do host
 
 Confira `/etc/mtab`: o contêiner usa um overlay com caminho `upperdir` no host. A montagem de cgroup permite definir `release_agent`, executado pelo host quando um grupo fica vazio. O script [cave_escape.sh](scripts/cave_escape.sh) cria um agente que copia `/root/info.txt` do host para a camada gravável do contêiner. Execute-o apenas depois de obter UID real 0 na etapa anterior.
@@ -107,6 +95,21 @@ python3 /home/door/cave_root.py
 
 Leia o arquivo copiado e envie a prova correspondente na pergunta final da sala.
 
-Resposta
+## Perguntas e respostas mascaradas
 
-`THM{...}` (prova do host)
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What was the weird thing carved on the door? | `^ed...` |
+| - | 2 | What weapon you used to defeat the skeleton? | `bon...` |
+| - | 3 | What is the cave flag? | `THM{no_...}` |
+| - | 4 | What is the outside flag? | `THM{dig...}` |
+
+## Arquivos auxiliares
+
+| Arquivo | Para que serve |
+| --- | --- |
+| [cave_probe.py](scripts/cave_probe.py) | Sonda as respostas do serviço e identifica comandos úteis. |
+| [cave_action.py](scripts/cave_action.py) | Envia uma ação ao serviço da caverna para reproduzir a sequência do desafio. |
+| [cave_words.py](scripts/cave_words.py) | Organiza a lista de palavras usada na enumeração. |
+| [cave_root.py](scripts/cave_root.py) | Executa a verificação final de privilégios no laboratório. |
+| [cave_escape.sh](scripts/cave_escape.sh) | Automatiza a etapa de saída do ambiente restrito da sala. |

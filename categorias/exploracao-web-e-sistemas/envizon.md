@@ -96,11 +96,11 @@ Apague a cópia local da chave ao terminar, limpe os arquivos temporários da VM
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What password is used by the current envizon instance? | `rE8...` |
-| 2 | local.txt | `795...` |
-| 3 | root.txt | `409...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What password is used by the current envizon instance? | `rE8...` |
+| - | 2 | local.txt | `795...` |
+| - | 3 | root.txt | `409...` |
 
 ## Arquivos auxiliares
 

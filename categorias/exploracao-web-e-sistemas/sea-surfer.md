@@ -81,10 +81,10 @@ O agente com uma chave autorizada satisfaz a autenticação de `sudo`. Se `ssh-a
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What is user.txt? | `THM{SSR...}` |
-| 2 | What is root.txt? | `THM{STE...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What is user.txt? | `THM{SSR...}` |
+| - | 2 | What is root.txt? | `THM{STE...}` |
 
 ## Arquivos auxiliares
 

@@ -76,14 +76,14 @@ sudo umount /mnt/dead
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | Which application endpoint was abused to execute commands on the server? | `/ap...` |
-| 2 | What was the full path of the executable responsible for encrypting the images? | `/sr...` |
-| 3 | What is the SHA-256 hash of that executable? | `6a0...` |
-| 4 | Which encryption algorithm and mode protected the images? | `AES...` |
-| 5 | What initial seed value was used to generate the encryption key? | `179...` |
-| 6 | What flag appears in the recovered inspection checklist? | `THM{R4n...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Which application endpoint was abused to execute commands on the server? | `/ap...` |
+| - | 2 | What was the full path of the executable responsible for encrypting the images? | `/sr...` |
+| - | 3 | What is the SHA-256 hash of that executable? | `6a0...` |
+| - | 4 | Which encryption algorithm and mode protected the images? | `AES...` |
+| - | 5 | What initial seed value was used to generate the encryption key? | `179...` |
+| - | 6 | What flag appears in the recovered inspection checklist? | `THM{R4n...}` |
 
 ## Arquivos auxiliares
 

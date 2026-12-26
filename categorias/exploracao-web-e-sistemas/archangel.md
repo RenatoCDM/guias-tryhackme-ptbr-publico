@@ -14,3 +14,20 @@ Sala: [Archangel](https://tryhackme.com/room/archangel) · Categoria: Challenge
 5. Examine `/etc/crontab` e as permissões de `/opt/helloworld.sh`. O script é executado como `archangel` e pode ser editado pelo usuário web. Faça-o criar uma chave SSH autorizada ou abrir um shell para essa conta. Leia a flag da segunda conta.
 6. Em `/home/archangel/secret`, analise o binário SUID `backup` com `file` e `strings`. Ele invoca `cp` sem caminho absoluto. Crie um executável controlado chamado `cp` em diretório temporário, ajuste `PATH` para colocar esse diretório primeiro e execute `backup` para obter shell de root. Leia a flag final.
 7. Encerre a Lab Machine e limpe artefatos temporários.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Task 1 - Deploy Machine | Sem resposta; clique em **Check** |
+| - | 2 | Find a different hostname | `maf...` |
+| - | 3 | Find flag 1 | `thm...` |
+| - | 4 | Look for a page under development | `tes...` |
+| - | 5 | Find flag 2 | `thm...` |
+| - | 6 | Get a shell and find the user flag | `thm...` |
+| - | 7 | Get User 2 flag | `thm...` |
+| - | 8 | Root the machine and find the root flag | `thm...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

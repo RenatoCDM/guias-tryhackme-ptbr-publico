@@ -50,6 +50,14 @@ print(requests.get(base + '/vault', headers=headers).text)
 
 No teste, várias respostas foram `200` na mesma leva e o saldo final passou de 150 PONZI. O retorno de `/vault` trouxe a flag. Se a corrida não atingir o limite, crie outra conta e repita a tentativa; o relógio da conta usada ficará bloqueado. Envie a flag, confirme 100% na sala e encerre a Lab Machine.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{t0w...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

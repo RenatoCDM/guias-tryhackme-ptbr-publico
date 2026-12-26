@@ -24,6 +24,27 @@ Converta a entrada hexadecimal em bytes antes das operações. Na questão *Mode
 
 Confira o formato pedido pela sala e envie somente o texto final de cada cadeia. As respostas completas não estão reproduzidas aqui.
 
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Bases - Super easy | `eas...` |
+| - | 2 | Bases - Easy | `dou...` |
+| - | 3 | Bases - Moderate | `bas...` |
+| - | 4 | Bases - Hard | `tha...` |
+| - | 5 | Bases - Insane | `def...` |
+| - | 6 | Base and cipher - Easy | `mak...` |
+| - | 7 | Base and cipher - Moderate | `I l...` |
+| - | 8 | Base and cipher - Hard | `dec...` |
+| - | 9 | Base and cipher - Insane | `you...` |
+| - | 10 | Base, cipher, bit shift - Moderate | `shi...` |
+| - | 11 | Base, cipher, bit shift - Hard | `shi...` |
+| - | 12 | Base, cipher, bit shift - Insane | `God...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+
 ## Referências complementares
 
 - [Análise de Break It](https://blog.dhilipsanjay.in/ctfs/tryhackme/tryhackme/breakit) — sequências de operações por questão.

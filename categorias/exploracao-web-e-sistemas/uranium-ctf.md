@@ -18,29 +18,19 @@ Envie o anexo chamado `application` ao endereço identificado, usando `swaks --s
 
 Leia `/home/hakanbey/user_1.txt`.
 
-Resposta: `thm{2aa...}`
-
 Examine o executável `chat_with_kral4` e procure capturas em `/var/log`; o arquivo `hakanbey_network_log.pcap` contém uma conversa anterior. Transfira-o temporariamente para a Kali e use `tshark -r arquivo.pcap -q -z follow,tcp,ascii,0` ou o fluxo TCP do Wireshark para identificar a senha do aplicativo.
-
-Resposta: `MBM...`
 
 ## 5. Recuperar a senha do usuário
 
 Execute `/home/hakanbey/chat_with_kral4` com a senha encontrada. Conduza a conversa até `kral4` perguntar se o usuário esqueceu a senha; responda afirmativamente e anote a senha revelada de `hakanbey`. Use-a para uma sessão SSH estável e para `sudo -l`.
 
-Resposta: `Mys...`
-
 ## 6. Acessar a conta kral4
 
 A regra sudo permite `/bin/bash` como `kral4`. Execute `sudo -u kral4 /bin/bash`, confirme com `id` e leia `/home/kral4/user_2.txt`.
 
-Resposta: `thm{804...}`
-
 ## 7. Ler a flag do usuário web
 
 Inspecione os binários SUID com `find / -perm -4000 -type f 2>/dev/null`. O `/bin/dd` pertence a `web`, é executável pelo grupo `kral4` e preserva o UID efetivo. Leia `/var/www/html/web_flag.txt` com `/bin/dd if=/var/www/html/web_flag.txt`.
-
-Resposta: `thm{019...}`
 
 ## 8. Preparar o arquivo monitorado
 
@@ -54,4 +44,17 @@ Use o `dd` SUID para modificar a página de teste: `printf 'pagina alterada' | /
 
 Abra `/root/root.txt` com `/home/kral4/nano /root/root.txt` e leia a última flag no editor. Saia sem salvar alterações. Encerre a Lab Machine e exclua o anexo ELF e o PCAP temporário da Kali.
 
-Resposta: `thm{814...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Senha do chat | `MBM...` |
+| - | 2 | Senha de hakanbey | `Mys...` |
+| - | 3 | `user_1.txt` | `thm...` |
+| - | 4 | `user_2.txt` | `thm...` |
+| - | 5 | `web_flag.txt` | `thm...` |
+| - | 6 | `root.txt` | `thm...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

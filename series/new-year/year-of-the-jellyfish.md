@@ -58,8 +58,6 @@ curl -ksSG --resolve monitorr.robyns-petshop.thm:443:<IP> \
   https://monitorr.robyns-petshop.thm/assets/data/usrimg/jelly-probe.jpg.phtml
 ```
 
-Resposta: `THM{...}`
-
 ## 3. Verificar a falha local do snapd
 
 Use o canal de comando já confirmado para consultar a versão e o socket:
@@ -105,4 +103,13 @@ sudo cat /root/root.txt
 
 O `sudo id` deve mostrar `uid=0(root)`.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag 1 | `THM{MjB...}` |
+| 1 | 2 | Root Flag | `THM{YjM...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

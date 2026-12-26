@@ -57,8 +57,16 @@ Se estiver usando apenas o navegador e o terminal da AttackBox, você também po
 
 O resultado da exploração é uma identidade gerenciada com permissões excessivas. A resposta da primeira pergunta da tarefa 4 descreve essa configuração em inglês. A segunda é o valor do segredo `flag`. Depois de conferir as duas respostas na sala, encerre o laboratório em **Cloud Details > Leave Lab**.
 
-## Respostas da tarefa 4
+## Perguntas e respostas mascaradas
 
-Resposta: `Ove... Man... Ide...` (nome da configuração)
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | I have initiated the challenge deployment. | Pendente |
+| 2 | 1 | What type of managed identity's life cycle is independent from the resource? | Pendente |
+| 3 | 1 | Where can the attackers obtain a token of managed identity if a resource is compromised? | Pendente |
+| 4 | 1 | Which misconfiguration did you abuse? | Pendente |
+| 4 | 2 | What is the flag? | Pendente |
 
-Resposta: `THM{...}` (segredo do Key Vault)
+## Arquivos auxiliares
+
+- [eyes_wide_shut.py](scripts/eyes_wide_shut.py) - Automatiza as consultas Azure da investigação.

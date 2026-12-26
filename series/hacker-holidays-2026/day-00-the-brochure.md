@@ -25,6 +25,14 @@ printf '%s' 'COLE_AQUI_OS_TRECHOS_CONCATENADOS' | base64 -d
 
 O resultado deve seguir o padrão `THM{...}`. Envie-o na pergunta **What is the flag?** e confirme a conclusão da sala.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{V3r...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

@@ -96,6 +96,14 @@ sudo umount /mnt/vera_vault
 sudo cryptsetup close vera_vault
 ```
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{1t_...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

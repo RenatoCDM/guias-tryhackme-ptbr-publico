@@ -14,3 +14,22 @@ Sala: [Nax](https://tryhackme.com/room/nax) · Categoria: Challenge
 ## Validação desta execução
 
 A plataforma aceitou todas as dez tarefas e marcou 100% (240 pontos). As respostas foram verificadas na sala, mas o exploit não foi reexecutado nesta instância; os passos de exploração foram conferidos com as análises de [aldeid](https://www.aldeid.com/wiki/TryHackMe-Nax) e [Steflan Security](https://steflan-security.com/tryhackme-nax-walkthrough/). Nenhuma flag ou senha é reproduzida neste guia.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Arquivo oculto | `PI3...` |
+| - | 2 | Criador do arquivo | `Pie...` |
+| - | 3 | Instrução para converter a imagem em PPM | Sem resposta; clique em **Check** |
+| - | 4 | Usuário encontrado | `nag...` |
+| - | 5 | Senha encontrada | `n3p...` |
+| - | 6 | CVE | `CVE...` |
+| - | 7 | Instrução para iniciar Metasploit | Sem resposta; clique em **Check** |
+| - | 8 | Caminho do módulo de exploração | `exp...` |
+| - | 9 | user.txt | `THM{84b...}` |
+| - | 10 | root.txt | `THM{c89...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

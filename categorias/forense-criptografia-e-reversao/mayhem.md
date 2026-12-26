@@ -9,3 +9,18 @@ Sala: [Mayhem](https://tryhackme.com/room/mayhemroom) · Categoria: Challenge
 5. Nas respostas HTTP do servidor C2, pule o cabeçalho de 12 bytes e decifre o restante com a mesma chave e IV. Nos POSTs do agente, pule o cabeçalho de 20 bytes. Reinicie o contador no IV original para **cada pacote**. Reordene as mensagens pela sequência da captura.
 6. Examine os comandos enviados e suas saídas: `whoami /all` contém o SID do usuário; `ipconfig` contém o IPv6 *link-local* com o sufixo de interface; um comando `echo` imprime uma flag; `net user` revela nome e senha da conta de persistência; comandos `dir` e `type` mostram o caminho do arquivo sensível e a flag contida nele.
 7. Preserve exatamente a capitalização, o `%` final do IPv6 e as barras invertidas do caminho Windows ao responder. Elimine o ZIP, o PCAP extraído e os objetos temporários após a análise.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | SID | `S-1...` |
+| - | 2 | Endereço IPv6 | `fe8...` |
+| - | 3 | Flag 1 | `THM{Hav...}` |
+| - | 4 | Credencial | `adm...` |
+| - | 5 | Arquivo | `C:\...` |
+| - | 6 | Flag 2 | `THM{I_C...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

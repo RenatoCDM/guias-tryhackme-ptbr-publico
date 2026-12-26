@@ -34,7 +34,7 @@ Leia o arquivo extraído pelo `steghide`. Ele identifica o segundo agente e sua 
 
 ## Elevação de privilégios
 
-Na sessão SSH, execute `sudo -l` e `sudo --version`. A regra permite `/bin/bash` como usuários diferentes de root, e a versão do sudo da sala é vulnerável à **CVE-2019-14287**. Confirme os pré-requisitos antes de testar o desvio do UID excluído:
+Na sessão SSH, execute `sudo -l` e `sudo --version`. A regra permite `/bin/bash` como usuários diferentes de root. Pesquise a CVE da versão instalada que permite contornar a exclusão do UID de root; anote seu identificador para a pergunta. Confirme os pré-requisitos antes de testar o desvio:
 
 ```bash
 sudo -u#-1 /bin/bash
@@ -46,3 +46,26 @@ Leia `/root/root.txt` e o nome de Agent R na mensagem final. Envie as respostas 
 ## Referência complementar
 
 - [Análise técnica de Agent Sudo](https://medium.com/@sagedahmed077/agent-sudo-thm-walkthrough-b65ea624a3bb) — detalha a cadeia entre User-Agent, FTP, binwalk, steghide e sudo.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Iniciar máquina | Sem resposta; clique em **Check** |
+| - | 2 | Número de portas abertas | `...` |
+| - | 3 | Como acessar a página secreta | `use...` |
+| - | 4 | Nome do agente | `chr...` |
+| - | 5 | Senha FTP | `cry...` |
+| - | 6 | Senha do ZIP | `ali...` |
+| - | 7 | Senha de esteganografia | `Are...` |
+| - | 8 | Outro agente | `jam...` |
+| - | 9 | Senha SSH | `hac...` |
+| - | 10 | Flag do usuário | `b03...` |
+| - | 11 | Incidente da foto | `Ros...` |
+| - | 12 | CVE de elevação | `CVE...` |
+| - | 13 | Flag root | `b53...` |
+| - | 14 | Nome do agente R | `Des...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

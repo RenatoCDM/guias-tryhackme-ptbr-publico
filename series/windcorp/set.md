@@ -23,8 +23,6 @@ cat /tmp/set-info.txt
 
 O conteúdo de `Info.txt` fornece a primeira flag e indica que o compartilhamento aceita gravação.
 
-Resposta: `THM{...}`
-
 ## 2. Capturar uma credencial pelo compartilhamento
 
 Crie um atalho Windows com um ícone remoto que aponte para sua máquina. Quando um usuário abrir a pasta que contém o atalho, o Windows tentará buscar o ícone via SMB e enviará uma autenticação NTLMv2. O IP da URL UNC precisa ser alcançável a partir da VM.
@@ -63,8 +61,6 @@ No desktop de MichelleWat, leia `Flag2.txt`:
 Get-Content C:\Users\MichelleWat\Desktop\Flag2.txt
 ```
 
-Resposta: `THM{...}`
-
 ## 3. Explorar o Veeam ONE Agent
 
 A porta 2805 do agente está acessível pela própria VM, mas pode não responder diretamente pela VPN. Encaminhe-a por um túnel SSH reverso. Gere uma chave temporária na Kali, autorize a chave pública para o usuário Kali e transfira a privada para a sessão WinRM de MichelleWat. O comando abaixo usa o cliente OpenSSH do Windows; ajuste os caminhos conforme sua instância.
@@ -100,4 +96,14 @@ Get-Content C:\Users\MichelleWat\Desktop\set-proof.txt
 
 Depois de confirmar o contexto privilegiado, execute novamente o módulo com um comando que copie ou leia `C:\Users\Administrator\Desktop\Flag3.txt` para um caminho legível por MichelleWat. A execução desse serviço pode interromper a sessão; se a porta 2805 deixar de responder, restabeleça o túnel e aguarde o agente reiniciar antes da próxima tentativa.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag 1 | `THM{4c6...}` |
+| 1 | 2 | Flag 2 | `THM{690...}` |
+| 1 | 3 | Flag 3 | `THM{934...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

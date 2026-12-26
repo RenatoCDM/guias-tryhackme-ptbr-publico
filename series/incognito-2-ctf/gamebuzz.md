@@ -100,10 +100,10 @@ Após registrar a flag, restaure a configuração original e remova a cópia tem
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | user.txt | `d14...` |
-| 2 | root.txt | `9dc...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | user.txt | `d14...` |
+| - | 2 | root.txt | `9dc...` |
 
 ## Arquivos auxiliares
 

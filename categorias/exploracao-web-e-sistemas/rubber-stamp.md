@@ -69,6 +69,15 @@ certipy-ad auth -pfx administrator.pfx -dc-ip <IP>
 
 Envie as duas provas na sala, confirme o progresso de 100% e encerre a Lab Machine. Remova tickets, PFX e cargas temporárias após a análise.
 
-Respostas: `THM{...}`
-
 [Voltar ao índice](README.md)
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | `THM{m4c...}` |
+| 1 | 2 | What is the root flag? | `THM{3sc...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

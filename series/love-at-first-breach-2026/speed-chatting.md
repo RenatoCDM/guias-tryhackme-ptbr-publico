@@ -51,4 +51,12 @@ curl -i -s -F 'profile_pic=@/tmp/speed_probe.py' \
 
 No terminal do receptor, procure uma linha `GET /?...`. Na instância testada, ela mostrou `uid=0`, `cwd=/opt/Speed_Chat` e `flag=THM{...}`. Isso confirma que o código enviado foi executado como root e leu a flag da própria VM. Decodifique o valor de `flag` da URL, envie-o à sala e encerre o receptor com `Ctrl+C`.
 
-Resposta: `THM{R3v...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | Pendente |
+
+## Arquivos auxiliares
+
+- [speed_chatting_probe.py](scripts/speed_chatting_probe.py) - Testa as requisições da aplicação de mensagens.

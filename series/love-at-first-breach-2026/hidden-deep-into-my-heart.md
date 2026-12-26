@@ -40,4 +40,12 @@ curl -s -X POST "http://$TARGET:5000/cupids_secret_vault/administrator" \
 
 Na resposta, o painel mostra **Welcome, Cupid!** e a flag. Envie a flag no campo da tarefa da sala.
 
-Resposta: `THM{l0v...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

@@ -31,4 +31,12 @@ python3 scripts/signed_messages_forge.py "http://$TARGET:5000"
 
 O script calcula `n = p × q`, `d = 65537⁻¹ mod ((p−1)(q−1))` e os parâmetros CRT, assina a mensagem com RSA-PSS/SHA-256 e envia os três campos a `/verify`. A página deve mostrar **Signature Valid** e a confirmação de que a assinatura de `admin` foi forjada. A flag exibida nessa resposta vai no campo da tarefa da sala.
 
-Resposta: `THM{PR3...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | Pendente |
+
+## Arquivos auxiliares
+
+- [signed_messages_forge.py](scripts/signed_messages_forge.py) - Forja as mensagens assinadas do laboratório.

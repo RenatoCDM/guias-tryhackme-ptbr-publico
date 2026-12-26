@@ -19,8 +19,6 @@ curl -G \
 
 O mesmo acesso permite ler `/etc/relay/pipeline.conf`. Ele aponta o FTP anônimo `dropbox:21`, o `collector`, que normaliza registros em `/ingest/normalized`, e o `builder`, que compila manifestos em `normalized/manifests`.
 
-Resposta: `THM{the...}`
-
 ## 2. Alimentar o pipeline
 
 Na instância analisada, o FTP foi publicado na porta `7319`. O arquivo `sample-telemetry.log` mostra o formato `timestamp|source|message`. O coletor processa arquivos terminados em `.log` e cria recibos em `/processed`.
@@ -43,8 +41,6 @@ ftp.quit()
 
 O recibo aparecerá em `processed/prova.log.receipt`. Depois de confirmar a execução, procure a segunda flag em `/opt/build/flag.txt`. Para trazer o resultado à Kali, o comando executado no `builder` pode enviá-lo ao FTP interno `dropbox:21`, que também é legível pela porta externa. Em `/app/deploy/relay.env`, há a configuração necessária para o próximo acesso.
 
-Resposta: `THM{the...}`
-
 ## 3. Sair do shell restrito
 
 O SSH do contêiner `gate` estava publicado na porta `4117`. Use o usuário e a senha encontrados em `relay.env`. O login abre `/usr/local/bin/relay-shell`, que reduz o `PATH` e inicia `/bin/rbash`.
@@ -57,8 +53,6 @@ O editor `vi` está entre os comandos permitidos. Dentro dele, configure `/bin/s
 ```
 
 O binário lê `/opt/gate/flag.txt` e revela a terceira flag. Examine seu comportamento antes de tentar usá-lo para outras etapas: ele serve para entregar essa flag, não para escapar ao host.
-
-Resposta: `THM{a_s...}`
 
 ## 4. Alcançar a rede administrativa
 
@@ -78,15 +72,11 @@ curl --socks5-hostname 127.0.0.1:10808 \
 
 A quarta flag fica em `/host/root/host_root.flag`.
 
-Resposta: `THM{the...}`
-
 ## 5. A última parede
 
 O processo de implantação tem UID 0 e monta o disco do host em `/host`, mas o perfil AppArmor `relay-deploy (enforce)` bloqueia a leitura de `/host/opt/relay/vault`. Confirme o perfil em `/proc/self/attr/current`.
 
 Como a montagem do host é gravável, uma tarefa temporária em `/host/etc/cron.d` pode executar um script **pelo cron do host**, fora desse perfil. Antes de ler o cofre, faça o script registrar `id` e `/proc/self/attr/current`; o resultado esperado é `uid=0(root)` e `unconfined`. Então leia `/opt/relay/vault/flag.txt` para um arquivo de resultado acessível por `/host`. Remova a tarefa, o script e o resultado após obter a quinta flag.
-
-Resposta: `THM{roo...}`
 
 ## 6. Serviço isolado
 
@@ -97,11 +87,20 @@ redis-cli -h "$TARGET" -p 2341 KEYS '*'
 redis-cli -h "$TARGET" -p 2341 GET cypher:side_flag
 ```
 
-Resposta: `THM{not...}`
-
 ## Conferência
 
 As seis perguntas seguem, nessa ordem, as etapas: portal, builder, shell restrito, host, cofre e Redis. Registre as flags obtidas de cada arquivo e serviço na sala. Este guia omite as respostas completas para preservar o exercício.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Through the first wall | `THM{the...}` |
+| 1 | 2 | Feed the stream and see what it builds | `THM{the...}` |
+| 1 | 3 | A shell that isn't a shell | `THM{a_s...}` |
+| 1 | 4 | Out of the box | `THM{the...}` |
+| 1 | 5 | Past the last wall | `THM{roo...}` |
+| 1 | 6 | The one service standing all alone | `THM{not...}` |
 
 ## Arquivos auxiliares
 

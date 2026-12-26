@@ -59,4 +59,12 @@ done
 
 Se o aplicativo exibir uma carta que não aparece na sua lista pessoal, o controle de acesso por objeto falhou. Na instância testada, `/letter/1` devolveu uma carta de outro usuário com a prova. Envie ao campo da sala somente o valor entre `THM{` e `}` encontrado no corpo da carta, incluindo as chaves.
 
-Resposta: `THM{1_c...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

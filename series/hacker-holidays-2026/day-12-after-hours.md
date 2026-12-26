@@ -44,6 +44,14 @@ strings -el payload.exe | grep -E -C2 'net user|cmd.exe|bytelotus'
 
 O comando embutido `net user` contém uma cadeia Base64 como senha. Decodifique apenas esse argumento com `base64.b64decode(...).decode()`; o resultado é a flag. Envie-a e confirme 100% na sala.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{P4t...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

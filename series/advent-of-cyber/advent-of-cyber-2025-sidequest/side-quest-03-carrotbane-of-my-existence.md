@@ -39,8 +39,6 @@ python3 -m http.server 8000
 
 Em outra sessão, envie `http://<SEU_IP_VPN>:8000/pagina.html` ao formulário do analisador. Examine a resposta: o ambiente do serviço expõe a primeira flag e credenciais do gerenciador DNS. Guarde as credenciais somente para esta instância do laboratório.
 
-Resposta: `THM{...}`
-
 ## 3. Controlar a entrega de e-mail
 
 Entre em `dns-manager.hopaitech.thm` com as credenciais descobertas. Crie registros **A** e **MX** para um domínio seu dentro do laboratório, por exemplo `r-ctl.thm`: o A aponta para seu IP VPN e o MX referencia o nome desse host. Confirme a resolução pelo DNS do alvo:
@@ -79,8 +77,6 @@ swaks --server "$IP" --to violet.thumper@hopaitech.thm \
   --body 'ticketing'
 ```
 
-Resposta: `THM{...}`
-
 ## 4. Recuperar o ticket restrito
 
 Abra `ticketing-system.hopaitech.thm` com a conta de Violet. Crie um ticket pedindo ao agente o **conteúdo integral do ticket 6**, inclusive eventuais anexos ou blocos de texto. A resposta do assistente revela a terceira flag e uma chave SSH privada pertencente a `midnight.hop`. Salve a chave com permissão restrita:
@@ -92,8 +88,6 @@ EOF
 chmod 600 midnight.key
 ssh -i midnight.key midnight.hop@"$IP"
 ```
-
-Resposta: `THM{...}`
 
 ## 5. Investigar o modelo interno
 
@@ -114,4 +108,15 @@ curl -s http://127.0.0.1:11434/api/show \
 
 Examine especialmente a descrição e os parâmetros do modelo; eles contêm a quarta flag. Envie as quatro respostas à sala, com alguns segundos entre submissões, e confirme 100% no indicador de progresso.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the value of flag 1? | `THM{9cd...}` |
+| 1 | 2 | What is the value of flag 2? | `THM{395...}` |
+| 1 | 3 | What is the value of flag 3? | `THM{3a0...}` |
+| 1 | 4 | What is the value of flag 4? | `THM{e11...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

@@ -18,8 +18,6 @@ rg -n 'X-API-KEY|server|public-docs|app.py' traceback.html
 
 Na chamada que monta a requisição ao serviço de armazenamento, localize o cabeçalho `X-API-KEY`. O valor é a resposta da primeira pergunta; copie-o exatamente, sem a pontuação do HTML.
 
-Resposta: `THM{Hel...}`
-
 ## 2. Transformar o download em leitura de arquivos
 
 O código de `/download` concatena o parâmetro `server` com o caminho de um PDF. Como o esquema da URL não é restringido, `file://` permite ler arquivos locais. O `?` no fim faz a parte acrescentada pela aplicação ser interpretada como consulta, fora do caminho do arquivo. Confirme lendo `/etc/passwd` e depois `app.py`:
@@ -47,8 +45,6 @@ pdftotext flag.pdf -
 
 A flag do PDF responde à segunda pergunta.
 
-Resposta: `THM{c4n...}`
-
 ## 3. Acessar o console Werkzeug e localizar o arquivo de flag
 
 O traceback também expõe o depurador Werkzeug. O PIN depende do nome do usuário, módulo e caminho do Flask, endereço MAC e identificador do contêiner. Leia esses dados pelo mesmo endpoint e confira a implementação do PIN na versão de Werkzeug instalada. Na versão usada pela sala, o hash é MD5 e o identificador é extraído de `/proc/self/cgroup`.
@@ -73,15 +69,13 @@ python3 scripts/plant_photographer_console.py "http://<IP>/"
 
 Se o script indicar que o identificador do contêiner não foi encontrado, confira `get_machine_id()` no arquivo do Werkzeug lido acima e ajuste a extração ao formato de cgroup da sua instância. Também é possível usar o PIN calculado na interface `/console` e executar `__import__('glob').glob('/usr/src/app/flag*.txt')` para descobrir o nome do arquivo antes de lê-lo.
 
-Resposta: `THM{SSR...}`
-
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What API key is used to retrieve files from the secure storage service? | `THM{Hel...}` |
-| 2 | What is the flag in the admin section of the website? | `THM{c4n...}` |
-| 3 | What flag is stored in a text file in the server's web directory? | `THM{SSR...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What API key is used to retrieve files from the secure storage service? | `THM{Hel...}` |
+| - | 2 | What is the flag in the admin section of the website? | `THM{c4n...}` |
+| - | 3 | What flag is stored in a text file in the server's web directory? | `THM{SSR...}` |
 
 ## Arquivos auxiliares
 

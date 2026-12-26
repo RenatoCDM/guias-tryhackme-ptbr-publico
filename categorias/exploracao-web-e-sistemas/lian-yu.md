@@ -18,3 +18,19 @@ Sala: [Lian_Yu](https://tryhackme.com/room/lianyu) · Categoria: Challenge
 ## Root
 
 8. Rode `sudo -l`. A permissão para executar `pkexec` como root permite `sudo pkexec /bin/bash`. Leia `/root/root.txt` e encerre a Lab Machine.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Q1 - iniciar sala | Sem resposta; clique em **Check** |
+| - | 2 | Q2 - porta | `21...` |
+| - | 3 | Q3 - arquivo | `gre...` |
+| - | 4 | Q4 - senha | `!#t...` |
+| - | 5 | Q5 - senha | `sha...` |
+| - | 6 | Q6 - flag do usuário | `THM{P30...}` |
+| - | 7 | Q7 - flag de root | `THM{MY_...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

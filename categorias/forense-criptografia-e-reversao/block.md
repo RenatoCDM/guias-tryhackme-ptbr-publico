@@ -9,3 +9,18 @@ Sala: [Block](https://tryhackme.com/room/blockroom) · Categoria: Challenge
 5. Configure a lista de chaves SMB2 do Wireshark com uma linha por sessão, contendo o ID de sessão na ordem de bytes da rede, a chave exportada e os dois campos de chaves direcionais vazios. O Wireshark aplica a derivação SMB 3.1.1 para decifrar o tráfego AES-GCM. Reabra a captura e confira se os registros `fdSMB` passaram a mostrar os comandos SMB.
 6. Filtre `smb2.cmd==5 && smb2.filename` para associar cada sessão ao CSV lido. Use **File → Export Objects → SMB** ou inspecione os *Read Responses* para recuperar o conteúdo. Cada CSV contém uma flag; relacione-a à conta e à ordem de autenticação antes de responder.
 7. Apague o ZIP, o PCAP, o minidump e os hashes temporários depois da análise.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Usuário 1 | `mre...` |
+| - | 2 | Senha | `Blo...` |
+| - | 3 | Flag 1 | `THM{SmB...}` |
+| - | 4 | Usuário 2 | `esh...` |
+| - | 5 | Hash | `3f2...` |
+| - | 6 | Flag 2 | `THM{No_...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

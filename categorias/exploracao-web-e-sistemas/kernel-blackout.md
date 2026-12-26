@@ -82,9 +82,13 @@ curl -sS http://10.200.150.10:8000/api/processes | python3 -m json.tool
 
 O primeiro retorno confirma o arquivo recebido. No segundo, procure `has_implant=false` e leia o campo `message`: nele está a flag para **“What's the flag?”**. Apenas o Target entregou essa flag na execução validada. Se `has_implant` continuar `true`, confirme o nome do processo, os deslocamentos de `_EPROCESS`, a compilação x64 e se o upload foi direcionado ao Target.
 
-Resposta: `THM{H1D...}`
-
 Ao terminar, encerre a VPN e remova o `.sys` temporário da Kali e os arquivos copiados ao Desktop do MalwareDev. Se a interface oferecer a opção de encerrar a Lab Network, use-a; caso contrário, deixe-a expirar. Preserve os dois arquivos auxiliares do repositório para reproduzir o procedimento.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What's the flag? | `THM{H1D...}` |
 
 ## Arquivos auxiliares
 

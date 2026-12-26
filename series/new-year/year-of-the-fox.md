@@ -36,8 +36,6 @@ python3 fox-search.py http://<IP> rascal '<SENHA_WEB>' \
 
 O programa injeta `";<COMANDO> "` no campo `target`. O comando `pwd` confirma execução dentro de `/var/www/html/assets/php`, e o arquivo em `/var/www` fornece a primeira flag.
 
-Resposta: `THM{...}`
-
 ## 3. Encaminhar o SSH interno
 
 O serviço SSH escuta em `127.0.0.1:22` dentro da VM, portanto não aparece no Nmap externo. Para conferir isso em uma shell de `www-data`, deixe um listener aberto e acione o [cliente de conexão reversa](fox-reverse-shell.py), com o IP da sua interface VPN:
@@ -76,8 +74,6 @@ id
 cat ~/user-flag.txt
 ```
 
-Resposta: `THM{...}`
-
 ## 4. Desviar o `PATH` de `shutdown`
 
 ```bash
@@ -104,4 +100,17 @@ cat /home/rascal/.did-you-think-I-was-useless.root
 
 Leia somente a expressão `THM{...}` no início do arquivo, desconsiderando o texto do prêmio abaixo dela.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the web flag? | `THM{Nzg...}` |
+| 1 | 2 | What is the user flag? | `THM{Njg...}` |
+| 1 | 3 | What is the root flag? | `THM{ODM...}` |
+
+## Arquivos auxiliares
+
+- [basic-auth-check.py](basic-auth-check.py) - Verifica as credenciais HTTP Basic encontradas.
+- [fox-reverse-shell.py](fox-reverse-shell.py) - Prepara a conexão reversa da etapa web.
+- [fox-search.py](fox-search.py) - Automatiza a enumeração da busca vulnerável.
+- [tcp-relay.py](tcp-relay.py) - Encaminha a conexão TCP entre os serviços do laboratório.

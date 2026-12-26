@@ -11,3 +11,14 @@ Sala: [Looking Glass](https://tryhackme.com/room/lookingglass) · Categoria: Cha
 7. Verifique as permissões de `/home/alice/.ssh/id_rsa`. Copie a chave legível para a Kali, ajuste `chmod 600 id_rsa` e acesse `alice` por SSH com `ssh -i id_rsa alice@IP`.
 8. Como `alice`, examine `/etc/sudoers`. A regra para `/bin/bash` depende de um nome de host invertido; consulte-a com `sudo -h ssalg-gnikool -l` e execute `sudo -h ssalg-gnikool /bin/bash`. Leia `/root/root.txt` e inverta os caracteres da segunda flag.
 9. Encerre a Lab Machine e remova a chave e outros artefatos temporários da Kali.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Flag do usuário | `thm...` |
+| - | 2 | Flag de root | `thm...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

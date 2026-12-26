@@ -43,4 +43,12 @@ python3 scripts/tryheartme_jwt.py "http://$TARGET:5000" "$COOKIE"
 
 O teste deve mostrar `/product/valenflag` no catálogo, papel `admin` e créditos suficientes. O produto custa 777 créditos. O script envia `POST /buy/valenflag`; a resposta redireciona para `/receipt/valenflag`, onde aparece a flag. Copie-a do recibo para o campo da sala.
 
-Resposta: `THM{v4l...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | Pendente |
+
+## Arquivos auxiliares
+
+- [tryheartme_jwt.py](scripts/tryheartme_jwt.py) - Monta e testa tokens JWT para a exploração.

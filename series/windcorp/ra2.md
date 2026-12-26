@@ -15,8 +15,6 @@ dig @<IP> windcorp.thm TXT +short
 
 O valor TXT é a primeira flag. Ele também indica que o servidor aceita atualizações dinâmicas sem autenticação, informação necessária para a próxima etapa.
 
-Resposta: `THM{All...}` (frase em inglês dentro das chaves)
-
 ## 2. Obter o certificado do serviço
 
 O certificado HTTPS do servidor anuncia `fire.windcorp.thm`, `selfservice.windcorp.thm` e `selfservice.dev.windcorp.thm`. O último nome contém um diretório `/backup/` com `cert.pfx`. Faça a requisição usando o nome virtual correto:
@@ -112,8 +110,6 @@ smbclient //<IP>/Users -U 'windcorp/edwardle%<SENHA_ENCONTRADA>'
 
 Entre em `edwardle.WINDCORP/Desktop` e leia `Flag 2.txt`. O mesmo arquivo também pode ser consultado pelo portal PowerShell em `https://fire.windcorp.thm/powershell/`, usando `windcorp\edwardle` e `fire.windcorp.thm` como computador de destino.
 
-Resposta: `THM{8a1...}` (flag hexadecimal)
-
 ## 5. Abusar de `SeImpersonatePrivilege`
 
 No portal PowerShell, verifique o privilégio:
@@ -135,4 +131,14 @@ python3 scripts/ra2_pswa.py PrintSpoofer64.exe
 
 O script pede a senha de `edwardle` sem mostrá-la no terminal. O comando elevado copia os arquivos de texto do Desktop do administrador para o Desktop de `edwardle`; no final, a flag também pode ser lida com `smbclient` em `edwardle.WINDCORP/Desktop/Flag 3.txt`.
 
-Resposta: `THM{9a8...}` (flag hexadecimal)
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag 1 | `THM{All...}` |
+| 1 | 2 | Flag 2 | `THM{8a1...}` |
+| 1 | 3 | Flag 3 | `THM{9a8...}` |
+
+## Arquivos auxiliares
+
+- [ra2_pswa.py](scripts/ra2_pswa.py) - Reproduz as requisições ao PowerShell Web Access.

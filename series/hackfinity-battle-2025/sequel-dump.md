@@ -32,9 +32,9 @@ Resposta mascarada: `THM{r3t...}`
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What is the flag? | `THM{r3t...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What is the flag? | `THM{r3t...}` |
 
 ## Arquivos auxiliares
 

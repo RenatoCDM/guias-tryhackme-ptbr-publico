@@ -8,3 +8,16 @@ Sala: [ConvertMyVideo](https://tryhackme.com/room/convertmyvideo) · Categoria: 
 4. Com acesso como `www-data`, liste `/var/www/html`. O diretório secreto contém `.htpasswd`; seu campo anterior ao `:` é o usuário pedido. No mesmo diretório, leia `flag.txt` para a flag de usuário.
 5. Examine `/var/www/html/tmp/clean.sh` e suas permissões. Observe sua execução periódica como root por cron, por exemplo com `pspy` ou pelo desaparecimento de um diretório temporário de teste. Como o script é gravável pelo usuário web, substitua temporariamente seu conteúdo por um callback para a Kali e aguarde a próxima execução. No shell de root, leia `/root/root.txt`.
 6. Encerre a Lab Machine e remova os scripts e arquivos temporários usados na Kali.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Q1 | `adm...` |
+| - | 2 | Q2 | `its...` |
+| - | 3 | Q3 - flag do usuário | `fla...` |
+| - | 4 | Q4 - flag de root | `fla...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

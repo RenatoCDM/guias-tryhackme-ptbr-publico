@@ -17,3 +17,18 @@ Sala: [Anonymous](https://tryhackme.com/room/anonymous) · Categoria: Challenge
 
 6. Enumere arquivos SUID com `find / -perm -4000 2>/dev/null`. O binário `/usr/bin/env` pode iniciar um shell com os privilégios do proprietário: `/usr/bin/env /bin/sh -p`.
 7. Confirme o usuário com `id`, leia `/root/root.txt` e encerre a Lab Machine.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Q1 - número de portas | `...` |
+| - | 2 | Q2 - serviço | `f...` |
+| - | 3 | Q3 - serviço | `s...` |
+| - | 4 | Q4 - compartilhamento | `pi...` |
+| - | 5 | Q5 - flag do usuário | `90d...` |
+| - | 6 | Q6 - flag de root | `4d9...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

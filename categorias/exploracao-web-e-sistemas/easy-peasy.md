@@ -33,3 +33,23 @@ Envie as respostas individualmente, confirme 100%, encerre a Lab Machine e remov
 ## Referência complementar
 
 - [Análise de Easy Peasy no aldeid](https://www.aldeid.com/wiki/TryHackMe-Easy-Peasy) — cobre os caminhos web, a imagem e a tarefa cron.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Quantas portas abertas? | `...` |
+| - | 2 | Versão do nginx | `1.1...` |
+| - | 3 | Serviço na porta mais alta | `Apa...` |
+| - | 4 | Flag 1 | `fla...` |
+| - | 5 | Flag 2 | `fla...` |
+| - | 6 | Flag 3 | `fla...` |
+| - | 7 | Diretório oculto | `/n0...` |
+| - | 8 | Senha encontrada na enumeração | `myp...` |
+| - | 9 | Senha SSH | `ico...` |
+| - | 10 | Flag de usuário | `fla...` |
+| - | 11 | Flag root | `fla...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

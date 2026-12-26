@@ -90,9 +90,9 @@ Encerre a Lab Machine quando a sala estiver concluída.
 
 ## Perguntas e respostas mascaradas
 
-| Pergunta | Resposta mascarada |
-| --- | --- |
-| After hijacking the route, DNS1 starts receiving queries from the victim. What is the internal domain name the victim is trying to resolve? | `sek...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | After hijacking the route, DNS1 starts receiving queries from the victim. What is the internal domain name the victim is trying to resolve? | `sek...` |
 
 ## Arquivos auxiliares
 

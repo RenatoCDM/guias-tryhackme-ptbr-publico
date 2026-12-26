@@ -37,3 +37,25 @@ Envie as 14 respostas individualmente e confirme 100% na sala.
 ## Referência complementar
 
 - [Investigação de Sakura por Animesh Roy](https://classroom.anir0y.in/post/thm-room-sakura/) — discute a disponibilidade atual das fontes e os pontos que dependem de registros preservados.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Apelido do atacante | `Sak...` |
+| - | 2 | E-mail completo | `Sak...` |
+| - | 3 | Nome real | `Aik...` |
+| - | 4 | Criptomoeda da carteira | `Eth...` |
+| - | 5 | Endereço da carteira | `0xa...` |
+| - | 6 | Pool de mineração em 23/01/2021 | `Eth...` |
+| - | 7 | Outra criptomoeda negociada | `Tet...` |
+| - | 8 | Identificador atual no Twitter | `Sak...` |
+| - | 9 | BSSID da rede doméstica | `84:...` |
+| - | 10 | Aeroporto próximo à foto antes do voo | `D...` |
+| - | 11 | Aeroporto da última conexão | `H...` |
+| - | 12 | Lago visto no mapa | `Lak...` |
+| - | 13 | Cidade considerada lar | `Hir...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

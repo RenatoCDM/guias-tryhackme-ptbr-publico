@@ -34,8 +34,23 @@ Procure consultas repetidas para um domínio externo suspeito. A codificação d
 
 Envie cada resposta na sala e confirme **Correct Answer**. Termine a Lab Machine após completar a tarefa.
 
-Resposta: `THM{...}`
-
 Referência complementar: [análise de 0xOG](https://systemweakness.com/first-shift-ctf-the-crown-jewel-tryhackme-28ff7e185f5d).
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | From which internal IP did the suspicious connection originate? | `10....` |
+| 1 | 2 | What outbound connection was detected as a C2 channel? | `1.1...` |
+| 1 | 3 | Which MAC address is impersonating the gateway 10.10.10.1? | `00:...` |
+| 1 | 4 | What is the non-standard User-Agent hitting the Jira instance? | `CVE...` |
+| 1 | 5 | How many ARP spoofing attacks were observed in the PCAP? | `9...` |
+| 1 | 6 | What's the payload containing the plaintext creds found in the POST request? | `use...` |
+| 1 | 7 | What domain, owned by the attacker, was used for data exfiltration? | `exf...` |
+| 1 | 8 | After examining the logs, which protocol was used for data exfiltration? | `D...` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice First Shift](README.md)

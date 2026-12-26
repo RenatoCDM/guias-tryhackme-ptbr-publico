@@ -14,3 +14,18 @@ Sala: [Profiles](https://tryhackme.com/room/profilesroom) · Categoria: Challeng
 5. Execute `linux.sockstat.Sockstat`. Identifique a conexão `ESTABLISHED` herdada por processos de shell e compare o IP remoto ao host de download visto no histórico. Use o par remoto `IP:porta`, não a porta local efêmera.
 6. Filtre `linux.pagecache.Files` por `/var/spool/cron/crontabs/`. A pergunta pede caminho completo e número decimal do inode separados por dois pontos. Recupere o conteúdo da entrada com `linux.pagecache.InodePages` e informe a linha inteira da tarefa agendada, incluindo os cinco campos de tempo.
 7. Elimine a cópia extraída e o ZIP após concluir a análise.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Exposed root password | `Ftr...` |
+| - | 2 | Approximate access time of `users.db` | `202...` |
+| - | 3 | MD5 of malicious file | `051...` |
+| - | 4 | Malicious actor IP:port | `10....` |
+| - | 5 | Cronjob path and inode | `/va...` |
+| - | 6 | Cronjob command | `* *...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

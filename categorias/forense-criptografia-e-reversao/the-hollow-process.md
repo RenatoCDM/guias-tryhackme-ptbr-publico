@@ -27,3 +27,23 @@ O módulo `LogUserAssist` registra uma segunda localização do executável. Em 
 ## Finalização
 
 Confirme cada resposta na sala com alguns segundos de intervalo. Verifique o progresso de 100%, desligue as duas máquinas e apague cópias locais temporárias da coleta. Os indicadores e respostas completas ficam fora deste guia.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | I have reviewed the active case briefing and I am ready to begin. | Pendente |
+| 2 | 1 | Besides the built-in Administrator and the ServiceUser account provided for remote access, which other account is a member of the local Administrators group? | Pendente |
+| 2 | 2 | What malicious process is currently running on this host? (Format: process.exe) | Pendente |
+| 2 | 3 | What port is this process listening on? | Pendente |
+| 2 | 4 | Which domain seems out of place among the domains being queried by this host? | Pendente |
+| 2 | 5 | Two scheduled tasks are related to the malicious activity found on this host. What are their names? (Format: TaskName in alphabetical order, comma-separated) | Pendente |
+| 2 | 6 | What is the name of the WMI event consumer registered to relaunch this malicious process? | Pendente |
+| 2 | 7 | This process is not what its name suggests. What legitimate Windows binary is it actually a renamed copy of? | Pendente |
+| 2 | 8 | A persistence mechanism exists in a location no built-in Kansa module checks. What value has been set there? | Pendente |
+| 2 | 9 | According to this tool’s execution history, what is the second path it was run from, besides the path the process is currently running from? | Pendente |
+| 2 | 10 | One service is configured to relaunch this malicious tool if it ever crashes. What is the name of that service? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

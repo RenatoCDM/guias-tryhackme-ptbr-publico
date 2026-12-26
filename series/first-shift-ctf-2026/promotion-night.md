@@ -56,8 +56,29 @@ index=scenario sourcetype="aws:cloudtrail"
 
 `GetObject` indica os objetos acessados; `PutObject` mostra o arquivo colocado no lugar dos removidos. Confirme os nomes exatos e a ordem dos dois objetos sensíveis antes de responder. Encerre a Lab Machine após a última validação.
 
-Resposta: `THM{...}`
-
 Referência complementar: [investigação de Raúl Vázquez González](https://citadelcybersec.netlify.app/unraveling-a-ransomware-attack-chain-promotion-night).
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What was the network share path where ransomware was placed? | `\\D...` |
+| 1 | 2 | What is the value ransomware created to persist on reboot? | `Bab...` |
+| 1 | 3 | What was the most likely extension of the encrypted files? | `.da...` |
+| 1 | 4 | Which MITRE technique ID was used to deploy ransomware? | `T10...` |
+| 1 | 5 | What ports of SRV-ITFS did the adversary successfully scan? | `135...` |
+| 1 | 6 | What is the full path to the malware that performed the Discovery? | `C:\...` |
+| 1 | 7 | Which artifact did the adversary create to persist on the beachhead? | `Lan...` |
+| 1 | 8 | What is the MD5 hash of the embedded initial shellcode? | `27B...` |
+| 1 | 9 | Which C2 framework was used by the adversary in the intrusion? | `Cob...` |
+| 1 | 10 | What hostname did the adversary log in from on the beachhead? | `DES...` |
+| 1 | 11 | What was the UNC path that likely contained AWS credentials? | `\\S...` |
+| 1 | 12 | From which IP address did the adversary access AWS? | `152...` |
+| 1 | 13 | Which two sensitive files did the adversary exfiltrate from AWS? | `bet...` |
+| 1 | 14 | What file did the adversary upload to S3 in place of the wiped ones? | `YOU...` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice First Shift](README.md)

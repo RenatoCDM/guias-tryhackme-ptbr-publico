@@ -52,6 +52,24 @@ find evidence/C -name '$R*.7z' -printf '%p %s bytes\n'
 
 Responda às perguntas na ordem e confirme que cada uma foi aceita. Ao chegar a 100%, encerre a Lab Machine.
 
-Resposta: `THM{...}`
-
 [Voltar ao índice](README.md)
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | I have reviewed the case briefing and am ready to begin the investigation! | Pendente |
+| 2 | 1 | When did j.mercer access the off-limits directory, in UTC? (Answer format: YYYY-MM-DD HH:MM:SS) | Pendente |
+| 2 | 2 | What is the first file j.mercer accessed outside his job scope? | Pendente |
+| 2 | 3 | What is the name of the archive that j.mercer created to store sensitive company data? | Pendente |
+| 2 | 4 | In which directory did j.mercer stage the archive? (Answer format: C:\Path\To\Directory) | Pendente |
+| 2 | 5 | What is the last Google search that j.mercer performed on the day of the incident? | Pendente |
+| 2 | 6 | Locate the web-based file transfer service j.mercer used. When was the transfer sent, in UTC? (Answer format: YYYY-MM-DD HH:MM:SS) | Pendente |
+| 2 | 7 | What was the last search term that j.mercer queried in File Explorer? | Pendente |
+| 2 | 8 | At what time did j.mercer clear his Recent Items list, in UTC? (Answer format: YYYY-MM-DD HH:MM:SS) | Pendente |
+| 2 | 9 | Recover the exfiltrated archive. What is its size in bytes? | Pendente |
+| 2 | 10 | Recover the exfiltrated files. Who is identified as Silverline's primary competitor on the Talon program? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

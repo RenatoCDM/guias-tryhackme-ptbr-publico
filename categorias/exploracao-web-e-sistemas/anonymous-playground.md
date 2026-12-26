@@ -95,11 +95,11 @@ Depois de registrar a terceira flag, remova os arquivos de checkpoint e o script
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | User 1 Flag | `918...` |
-| 2 | User 2 Flag | `69e...` |
-| 3 | Root Flag | `bc5...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | User 1 Flag | `918...` |
+| - | 2 | User 2 Flag | `69e...` |
+| - | 3 | Root Flag | `bc5...` |
 
 ## Arquivos auxiliares
 

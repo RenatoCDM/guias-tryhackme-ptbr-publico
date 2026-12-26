@@ -22,8 +22,6 @@ grep -nE 'FLAG|check-credentials|bank-login|send-2fa|verify-2fa|release-funds' m
 
 Um comentário no código revela a primeira flag. O código também mostra como a autenticação Hopflix funciona e quais endpoints liberam as etapas seguintes.
 
-Resposta: `THM{...}`
-
 ## 2. Recuperar a senha do Hopflix
 
 O banco SQLite está disponível em um caminho inesperado. As duas barras iniciais são importantes para reproduzir a requisição que usamos no laboratório:
@@ -54,8 +52,6 @@ curl -ks -b cookies.txt "https://$IP:8443/api/get-last-viewed"
 ```
 
 O último título assistido contém a segunda flag.
-
-Resposta: `THM{...}`
 
 ## 3. Iniciar a sessão do banco
 
@@ -124,4 +120,14 @@ curl -ks -b cookies.txt -X POST \
 
 A resposta traz a terceira flag. Envie as três flags na página do TryHackMe, espere alguns segundos entre respostas e confirme o progresso de 100%.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What's the CODE_FLAG? | `THM{egg...}` |
+| 1 | 2 | What's the HOPFLIX_FLAG? | `THM{flu...}` |
+| 1 | 3 | What's the BANK_FLAG? | `THM{neg...}` |
+
+## Arquivos auxiliares
+
+- [recuperar_senha_hopflix.py](scripts/recuperar_senha_hopflix.py) - Reproduz a recuperação da senha do serviço Hopflix.

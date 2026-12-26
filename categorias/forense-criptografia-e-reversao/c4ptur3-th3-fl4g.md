@@ -42,3 +42,26 @@ strings -a <ARQUIVO_INTERNO> | less
 ```
 
 Envie as duas respostas exatamente como aparecem nos artefatos. Verifique 100% de progresso e apague os arquivos temporários da análise ao terminar.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | leet speak | `can...` |
+| 1 | 2 | binário | `let...` |
+| 1 | 3 | Base32 | `bas...` |
+| 1 | 4 | Base64 | `Eac...` |
+| 1 | 5 | hexadecimal | `hex...` |
+| 1 | 6 | ROT13 | `Rot...` |
+| 1 | 7 | ROT47 | `You...` |
+| 1 | 8 | Morse | `TEL...` |
+| 1 | 9 | decimal | `Unp...` |
+| 1 | 10 | várias codificações | `Let...` |
+| 2 | 1 | áudio no espectrograma | `Sup...` |
+| 3 | 1 | mensagem oculta na imagem | `Spa...` |
+| 4 | 1 | primeiro nome de arquivo | `hac...` |
+| 4 | 2 | texto oculto | `AHH...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

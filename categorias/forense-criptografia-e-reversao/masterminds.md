@@ -34,3 +34,36 @@ Ordene os HTTP GET de executáveis por timestamp. Há três domínios C2 parecid
 Para identificar o worm, pesquise apenas a parte distintiva do primeiro domínio, entre aspas, em mecanismos de busca e relatórios de ameaça. Evite abrir o domínio `.ru` diretamente. Confirme a grafia exigida pelo painel da sala.
 
 Depois de validar 100%, desligue a Lab Machine. O guia preserva o método; IPs, domínios, nomes de malware e respostas completas devem ser extraídos das capturas pelo leitor.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | leitura | Sem resposta; clique em **Check** |
+| - | 1 | Infection 1, IP da vítima | `192...` |
+| - | 2 | Infection 1, dois domínios HTTP 404 | `cam...` |
+| - | 3 | Infection 1, domínio HTTP e IP de destino | `ww2...` |
+| - | 4 | Infection 1, consultas DNS únicas a cab.myfkn.com | `...` |
+| - | 5 | Infection 1, URI de bhaktivrind.com | `/cg...` |
+| - | 6 | Infection 1, servidor malicioso e executável | `185...` |
+| - | 7 | Infection 1, malware | `Emo...` |
+| - | 8 | Infection 2, IP da vítima | `192...` |
+| - | 9 | Infection 2, IP das conexões POST | `5.1...` |
+| - | 10 | Infection 2, número de conexões POST | `...` |
+| - | 11 | Infection 2, domínio do binário | `hyp...` |
+| - | 12 | Infection 2, URI completa do binário | `/jo...` |
+| - | 13 | Infection 2, IP do domínio do binário | `45....` |
+| - | 14 | Infection 2, origem e destino do alerta Suricata | `192...` |
+| - | 15 | Infection 2, stealer | `Red...` |
+| - | 16 | Infection 3, IP da vítima | `192...` |
+| - | 17 | Infection 3, três domínios C2 em ordem temporal | `efh...` |
+| - | 18 | Infection 3, IPs dos três domínios | `162...` |
+| - | 19 | Infection 3, consultas DNS únicas ao primeiro domínio | `...` |
+| - | 20 | Infection 3, binários baixados | `...` |
+| - | 21 | Infection 3, user-agent | `Moz...` |
+| - | 22 | Infection 3, total de conexões DNS | `9...` |
+| - | 23 | Infection 3, worm | `Pho...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

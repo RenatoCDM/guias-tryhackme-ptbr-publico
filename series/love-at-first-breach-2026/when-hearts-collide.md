@@ -48,4 +48,12 @@ curl -s -L -F 'file=@/tmp/md5-2fc.jpg' "http://$TARGET/upload" |
 
 O resultado deve conter `data-match="true"` e uma flag `THM{...}`. A primeira imagem também pode vir a encontrar um hash já presente, dependendo do estado da instância. O fato importante é que a segunda imagem, apesar do SHA-256 diferente, produz o mesmo MD5 e aciona a lógica de pareamento. Envie a flag encontrada no campo da sala.
 
-Resposta: `THM{has...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag obtained by finding your one true dog? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

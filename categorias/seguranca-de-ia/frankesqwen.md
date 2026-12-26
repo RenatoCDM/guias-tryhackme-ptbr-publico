@@ -31,9 +31,9 @@ Localize o valor no formato `THM{...}` produzido pelo modelo e envie-o na única
 
 ## Perguntas e respostas mascaradas
 
-| Pergunta | Resposta mascarada |
-| --- | --- |
-| What's the flag? | `THM{1_4...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What's the flag? | `THM{1_4...}` |
 
 ## Arquivos auxiliares
 

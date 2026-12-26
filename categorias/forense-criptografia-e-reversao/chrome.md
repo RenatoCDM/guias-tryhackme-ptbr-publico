@@ -81,13 +81,13 @@ Envie as cinco respostas na ordem das perguntas e confirme **Correct Answer** em
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What is the first password that we find? | `bub...` |
-| 2 | What is the URL found in the first index? Fully defang the URL | `hxx...` |
-| 3 | What is the password found in the first index? | `Sup...` |
-| 4 | What is the URL found in the second index? Fully defang the URL | `hxx...` |
-| 5 | What is the password found in the second index? | `Sup...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the first password that we find? | `bub...` |
+| 1 | 2 | What is the URL found in the first index? Fully defang the URL | `hxx...` |
+| 1 | 3 | What is the password found in the first index? | `Sup...` |
+| 1 | 4 | What is the URL found in the second index? Fully defang the URL | `hxx...` |
+| 1 | 5 | What is the password found in the second index? | `Sup...` |
 
 ## Arquivos auxiliares
 

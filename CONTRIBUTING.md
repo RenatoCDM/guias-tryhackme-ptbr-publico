@@ -13,12 +13,22 @@ Obrigado por ajudar a melhorar os guias. O repositório é público para leitura
 
 - Escreva em português do Brasil. Preserve em inglês os comandos, nomes de arquivos e mensagens exibidas pelos sistemas.
 - Explique os passos necessários para encontrar a resposta no ambiente autorizado, com comandos reproduzíveis e contexto suficiente.
-- Não publique flags ou respostas completas. Use apenas máscaras e dicas de formato, seguindo o padrão dos guias existentes.
-- Separe a linha `Resposta:` do texto anterior e coloque-a ao final da questão.
+- Em cada guia de sala **Challenge**, inclua `## Perguntas e respostas mascaradas` com as colunas `Tarefa | # | Pergunta | Resposta mascarada`, na ordem da sala. Não invente perguntas ou respostas ausentes: use `Pendente` quando necessário.
+- Mascare uma resposta longa iniciada por `THM{` como `THM{abc...}`, preservando apenas os três primeiros caracteres reais após a chave. Para outras respostas longas, inclusive flags com outro prefixo e valores com vários campos, preserve apenas os três primeiros caracteres reais do valor integral e acrescente `...`. Para respostas de três, quatro ou cinco caracteres, preserve respectivamente um, dois ou três caracteres e acrescente `...`.
+- Não publique flags ou respostas completas em nenhuma parte do guia, inclusive texto explicativo, comandos e scripts auxiliares. Quando um valor exato for necessário para executar um procedimento, ensine o leitor a descobri-lo no laboratório e a preenchê-lo em uma variável ou template.
+- Inclua `## Arquivos auxiliares` ao final do guia: liste cada arquivo usado com link relativo e uma descrição breve. Se não houver arquivos, diga isso expressamente.
 - Identifique pré-requisitos e substitua IPs temporários por marcadores como `<IP>`.
 - Publique apenas material que você criou ou tem direito de compartilhar. Não inclua arquivos do laboratório, credenciais reais nem dados pessoais.
 - Teste scripts novos em um ambiente isolado e explique como executá-los.
 
 ## Revisão e publicação
+
+Ao adicionar, renomear ou remover um guia em `categorias/` ou `series/`, atualize `guide-manifest.json` com o caminho e o tipo (`challenge` ou `walkthrough`). Antes de publicar, execute a verificação local, que usa apenas este repositório público:
+
+```bash
+python3 scripts/check-guide-format.py
+```
+
+A mesma verificação é executada automaticamente em propostas de alteração e envios para `main` que modifiquem guias ou o manifesto.
 
 O mantenedor decide quais sugestões incorporar e é a única pessoa autorizada a publicar mudanças na ramificação principal. Comentários e relatos podem ser abertos por outros usuários; eles não alteram os arquivos do repositório.

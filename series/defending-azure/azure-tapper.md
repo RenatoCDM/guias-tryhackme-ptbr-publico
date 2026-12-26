@@ -208,6 +208,13 @@ unset TOKEN TOKEN_JSON GUMBY_GRAPH_TOKEN GUMBY_TOKEN_JSON \
 
 Confira em **Certificates & secrets** que a credencial com o nome escolhido não aparece mais. Os outros segredos do aplicativo devem permanecer. Encerre a instância em **Cloud Details > Leave Lab** se ela ainda estiver ativa.
 
-## Resposta da tarefa 2
+## Perguntas e respostas mascaradas
 
-Resposta: `THM{c29...}` (valor lido em `/tmp/flag.txt` na VM)
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | I have initiated the challenge deployment. | `Con...` |
+| 2 | 1 | What is the flag? | `THM{c29...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

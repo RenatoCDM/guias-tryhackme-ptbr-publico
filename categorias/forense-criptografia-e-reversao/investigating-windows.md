@@ -15,11 +15,11 @@ systeminfo | findstr /i "OS Name OS Version"
 net user
 net user John
 net user Jenny
-Get-LocalGroupMember -Group Administrators
+Get-LocalGroupMember -Group ((Get-LocalGroup | Where-Object { $_.SID.Value -eq 'S-1-5-32-544' }).Name)
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI" /v LastLoggedOnUser
 ```
 
-Use `systeminfo` para o nome e ano do sistema. Diferencie o **último usuário da interface de logon**, registrado em `LastLoggedOnUser`, do último acesso de John em `net user John`. A saída de `net user Jenny` também informa se ela já entrou na máquina. Para os dois administradores adicionais, leia a composição do grupo, exclua a conta `Administrator` pedida no enunciado e informe os nomes em ordem alfabética. Uma conta de serviço do ambiente pode aparecer no grupo; relacione a resposta ao par de contas suspeitas observado na sala.
+Use `systeminfo` para o nome e ano do sistema. Diferencie o **último usuário da interface de logon**, registrado em `LastLoggedOnUser`, do último acesso de John em `net user John`. A saída de `net user Jenny` também informa se ela já entrou na máquina. Para os dois administradores adicionais, leia a composição do grupo, exclua a conta administrativa padrão pedida no enunciado e informe os nomes em ordem alfabética. Uma conta de serviço do ambiente pode aparecer no grupo; relacione a resposta ao par de contas suspeitas observado na sala.
 
 ## Inicialização e persistência
 
@@ -54,3 +54,28 @@ No diretório web, identifique a extensão dos arquivos de shell enviados pelo i
 ## Verificação
 
 Envie as respostas uma por vez na sala e espere a confirmação **Correct Answer**. A sala foi concluída quando as 16 respostas foram aceitas. Encerre a VM do laboratório ao final.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Versão e ano do Windows | `Win...` |
+| - | 2 | Último usuário a entrar | `Adm...` |
+| - | 3 | Último login de John | `03/...` |
+| - | 4 | IP no início do sistema | `10....` |
+| - | 5 | Outras contas administrativas, ordem alfabética | `Gue...` |
+| - | 6 | Tarefa agendada maliciosa | `Cle...` |
+| - | 7 | Arquivo executado diariamente | `nc....` |
+| - | 8 | Porta de escuta | `13...` |
+| - | 9 | Último login de Jenny | `Nev...` |
+| - | 10 | Data do comprometimento | `03/...` |
+| - | 11 | Primeiro evento de privilégios especiais | `03/...` |
+| - | 12 | Ferramenta para obter senhas | `Mim...` |
+| - | 13 | IP externo de C2 | `76....` |
+| - | 14 | Extensão do shell enviado | `.j...` |
+| - | 15 | Última porta aberta | `13...` |
+| - | 16 | Site alvo de DNS poisoning | `goo...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

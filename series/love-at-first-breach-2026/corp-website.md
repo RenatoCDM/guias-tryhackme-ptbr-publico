@@ -35,8 +35,6 @@ python3 /tmp/r2sae/r2sae.py --no-banner exec \
 
 Envie o valor lido como primeira resposta da sala.
 
-Resposta: `THM{R34...}`
-
 ## 2. Testar a permissão elevada e ler a flag root
 
 No laboratório, `daniel` consegue executar `/usr/bin/python3` com `sudo`. A ferramenta R2SAE insere o comando em uma cadeia JavaScript delimitada por aspas simples; usar outra aspa simples dentro do comando pode quebrar o payload. Para manter o código Python sem aspas no comando transmitido, codifique-o em Base64 e faça o Python ler o script pela entrada padrão.
@@ -61,4 +59,13 @@ python3 /tmp/r2sae/r2sae.py --no-banner exec \
 
 Envie o valor retornado no segundo campo da sala.
 
-Resposta: `THM{Pr1...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | Pendente |
+| 1 | 2 | What is the root flag? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

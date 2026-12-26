@@ -39,3 +39,42 @@ No Procmon, filtre `Operation is TCP Send` e agrupe por destino. O mesmo domíni
 Volte ao `Logfile.PML` no horário local correspondente ao evento Sysmon. A diferença entre hora local e UTC importa: copie os valores de cada ferramenta como ela os exibe. Filtre por PID e pelas operações posteriores para identificar a primeira ação do segundo processo. Em seguida, procure `RegQueryValue` nesse intervalo; uma consulta a dados de versão do Windows revela reconhecimento da vítima. A pergunta sobre o módulo da pilha pede **o último frame da aba Stack que teve resultado bem-sucedido**, e não o primeiro módulo conhecido da lista.
 
 Por fim, associe a técnica de injeção ao módulo do framework e ao ID ATT&CK. Antes de enviar cada resposta, confira formato, pontuação e caminhos literais; a sala aceita uma grafia específica em alguns campos. Confirme 100%, encerre a Lab Machine e remova arquivos temporários criados na VM.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Chave do registro com payload codificado | `HKC...` |
+| - | 2 | Nome da regra Sysmon | `T15...` |
+| - | 3 | Táticas MITRE | `Per...` |
+| - | 4 | Hora UTC do evento Sysmon | `202...` |
+| - | 5 | ID e tipo do evento | `13,...` |
+| - | 6 | Serviço que o payload tenta iniciar | `F...` |
+| - | 7 | Porta local | `92...` |
+| - | 8 | Processo a encerrar | `FXS...` |
+| - | 9 | DLL a remover | `C:\...` |
+| - | 10 | ID de evento Windows do serviço | `8...` |
+| - | 11 | Nova impressora padrão | `Pri...` |
+| - | 12 | Processo associado | `spo...` |
+| - | 13 | PID pai | `6...` |
+| - | 14 | PID do processo com payload codificado | `30...` |
+| - | 15 | Caminho parcial visível | `/ad...` |
+| - | 16 | Framework e variável | `Emp...` |
+| - | 17 | Outros caminhos esperados | `/ne...` |
+| - | 18 | URI MITRE do framework | `htt...` |
+| - | 19 | FQDN da máquina atacante | `ec2...` |
+| - | 20 | Outro processo conectado | `exp...` |
+| - | 21 | PID desse processo | `26...` |
+| - | 22 | Primeira imagem carregada | `C:\...` |
+| - | 23 | Evento Sysmon entre os processos e ID | `Cre...` |
+| - | 24 | Hora UTC do primeiro evento | `202...` |
+| - | 25 | Data e hora local | `1/2...` |
+| - | 26 | Primeira operação do segundo processo | `Thr...` |
+| - | 27 | Caminho de registro consultado | `HKL...` |
+| - | 28 | Último módulo bem-sucedido na pilha | `ntd...` |
+| - | 29 | Módulo Empire provável | `Inv...` |
+| - | 30 | ID MITRE da técnica | `T10...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

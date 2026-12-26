@@ -10,3 +10,18 @@ Sala: [Ninja Skills](https://tryhackme.com/room/ninjaskills) · Categoria: Chall
 4. Procure um IPv4 nos arquivos localizados com `xargs -d '\n' grep -nE '([0-9]{1,3}\.){3}[0-9]{1,3}' < caminhos.txt`.
 5. Calcule `sha1sum` para cada caminho e compare com o hash indicado na pergunta. Para a contagem de linhas, use `xargs -d '\n' wc -l < caminhos.txt`; se nenhum arquivo possuir a quantidade pedida, examine o nome da lista original que não apareceu na busca.
 6. Envie as seis respostas na ordem solicitada e encerre a Lab Machine.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Q1 | `D8B...` |
+| - | 2 | Q2 | `oi...` |
+| - | 3 | Q3 | `c4...` |
+| - | 4 | Q4 | `bn...` |
+| - | 5 | Q5 | `X1...` |
+| - | 6 | Q6 | `8V...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

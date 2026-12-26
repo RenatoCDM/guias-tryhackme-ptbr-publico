@@ -8,3 +8,14 @@ Sala: [tomghost](https://tryhackme.com/room/tomghost) · Categoria: Challenge
 4. Transfira cópias desses dois arquivos para a Kali. Extraia o hash da chave privada com `gpg2john tryhackme.asc > chave.hash` e teste a frase secreta com `john --wordlist=/usr/share/wordlists/rockyou.txt chave.hash`. Importe a chave com `gpg --import tryhackme.asc` e decifre `credential.pgp` para obter a conta seguinte.
 5. Entre como o segundo usuário e execute `sudo -l`. A permissão de `/usr/bin/zip` permite usar o teste de integridade com um comando de descompactação controlado. Consulte a técnica `sudo` de `zip` no GTFOBins; uma forma para o laboratório é `sudo zip /tmp/teste.zip /etc/hosts -T -TT 'sh #'`. Confirme `id` antes de ler `/root/root.txt`.
 6. Encerre a Lab Machine, apague os arquivos de chave e hash temporários e não deixe as credenciais em histórico de shell.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | `user.txt` | `THM{Gho...}` |
+| - | 2 | `root.txt` | `THM{Z1P...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

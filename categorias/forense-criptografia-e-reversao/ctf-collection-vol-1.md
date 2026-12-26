@@ -36,3 +36,33 @@ print(bytes(x ^ y for x, y in zip(a, b)).decode())
 ```
 
 Para a tarefa 20, preserve os zeros iniciais dos pares de bytes quando converter o inteiro para hexadecimal. Responda a cada tarefa, confira o estado **Correct Answer** e a barra em 100%. Depois, remova os artefatos baixados para a análise.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Author note | Sem resposta; clique em **Check** |
+| 2 | 1 | What does the base said? | `THM{ju5...}` |
+| 3 | 1 | Meta meta | `THM{3x1...}` |
+| 4 | 1 | Mon, are we going to be okay? | `THM{500...}` |
+| 5 | 1 | Erm......Magick | `THM{wh1...}` |
+| 6 | 1 | QRrrrr | `THM{qr_...}` |
+| 7 | 1 | Reverse it or read it? | `THM{345...}` |
+| 8 | 1 | Another decoding stuff | `THM{17_...}` |
+| 9 | 1 | Left or right | `THM{hai...}` |
+| 10 | 1 | Make a comment | `THM{4lw...}` |
+| 11 | 1 | Can you fix it? | `THM{y35...}` |
+| 12 | 1 | Read it | `THM{50c...}` |
+| 13 | 1 | Spin my head | `THM{0h_...}` |
+| 14 | 1 | An exclusive! | `THM{3xc...}` |
+| 15 | 1 | Binary walk | `THM{y0u...}` |
+| 16 | 1 | Darkness | `THM{7h3...}` |
+| 17 | 1 | A sounding QR | `THM{SOU...}` |
+| 18 | 1 | Dig up the past | `THM{ch3...}` |
+| 19 | 1 | Uncrackable! | `TRY...` |
+| 20 | 1 | Small bases | `THM{17_...}` |
+| 21 | 1 | Read the packet | `THM{d0_...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

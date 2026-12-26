@@ -18,10 +18,6 @@ unzip -p signal_classifier.pt signal_classifier/data/0
 
 O bloco `data/0` contém uma prova que não pertence aos pesos normais do classificador. Para conferir o papel desse bloco sem carregar o modelo, extraia `signal_classifier/data.pkl` e analise-o com `pickletools` em Python. A referência a `_calibration_constants` aponta para o armazenamento suspeito.
 
-Resposta
-
-`THM{...}` (prova embutida no artefato)
-
 ### 2. Enumerar o serviço e testar a atualização
 
 Inicie a Lab Machine da tarefa 1 e substitua `<IP_MODELO>` pelo IP exibido:
@@ -49,14 +45,6 @@ curl -s -F artifact=@flag.pkl "http://$IP_MODELO:8000/vendor/push"
 
 O primeiro arquivo da aplicação fornece a segunda prova e indica onde procurar a terceira. As duas devem ser lidas no serviço da sua própria instância antes do envio à sala.
 
-Resposta
-
-`THM{...}` (prova de execução em `/etc/c2-hint.txt`)
-
-Resposta
-
-`THM{...}` (prova em `/flag`)
-
 ## Tarefa 3 - Nightmare
 
 Inicie a Lab Machine desta tarefa e aguarde o serviço web abrir. Na nossa instância, a porta SSH respondeu alguns minutos antes da porta 5678; consulte esta última antes de concluir que a máquina falhou.
@@ -78,10 +66,6 @@ python3 scripts/cypheron_lfi.py "$IP_NIGHTMARE" /home/node/flag-user-lfi.txt
 ```
 
 O ambiente do processo contém o segredo usado para assinar a sessão do n8n. O último arquivo contém a prova de usuário.
-
-Resposta
-
-`THM{...}` (prova de usuário)
 
 ### 4. Investigar o banco e autenticar no n8n
 
@@ -121,6 +105,21 @@ python3 scripts/cypheron_workflow.py "$IP_NIGHTMARE" token id
 
 O segundo comando restaura o comando original do fluxo. Confira a prova retornada por `stdout` no primeiro comando e envie-a à última pergunta.
 
-Resposta
+## Perguntas e respostas mascaradas
 
-`THM{...}` (prova do host)
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1-2 | 1 | Trojaned Model - flag do artefato | `THM{art...}` |
+| 1-2 | 2 | Trojaned Model - flag do gatilho | `THM{tri...}` |
+| 1-2 | 3 | Trojaned Model - flag final | `THM{neu...}` |
+| 3 | 1 | Nightmare - flag inicial | `THM{nig...}` |
+| 3 | 2 | Nightmare - flag final | `THM{p4g...}` |
+
+## Arquivos auxiliares
+
+- [cypheron_api.py](scripts/cypheron_api.py) - Consulta os endpoints da API da aplicação.
+- [cypheron_auth.py](scripts/cypheron_auth.py) - Automatiza a etapa de autenticação da aplicação.
+- [cypheron_lfi.py](scripts/cypheron_lfi.py) - Testa a leitura de arquivos locais pelo endpoint vulnerável.
+- [cypheron_payload.py](scripts/cypheron_payload.py) - Monta a carga usada na exploração.
+- [cypheron_rootcmd.py](scripts/cypheron_rootcmd.py) - Executa os comandos da etapa privilegiada.
+- [cypheron_workflow.py](scripts/cypheron_workflow.py) - Encadeia as etapas da exploração em uma execução.

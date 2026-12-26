@@ -40,3 +40,33 @@ dns && frame contains "api"
 Identifique o serviço de verificação de IP pela consulta e copie o horário UTC do pacote DNS. Por fim, filtre `smtp.req.parameter contains "FROM"` para localizar o primeiro remetente `MAIL FROM`; filtre `smtp` isoladamente e leia a contagem de pacotes exibida pelo Wireshark.
 
 Envie cada resultado na ordem da sala, respeitando um intervalo de alguns segundos entre submissões para evitar o limite de velocidade. Confira **Correct Answer** em todas as perguntas e a conclusão em 100%. Encerre a Lab Machine ao terminar.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | 1 - Leitura do cenário | Sem resposta; clique em **Check** |
+| 2 | 1 | Primeiro HTTP para IP malicioso | `202...` |
+| 2 | 2 | Arquivo ZIP | `doc...` |
+| 2 | 3 | Domínio do ZIP | `att...` |
+| 2 | 4 | Arquivo dentro do ZIP | `cha...` |
+| 2 | 5 | Servidor web | `Lit...` |
+| 2 | 6 | Versão exibida | `PHP...` |
+| 2 | 7 | Três domínios de download | `fin...` |
+| 2 | 8 | Autoridade certificadora | `GoD...` |
+| 2 | 9 | IPs Cobalt Strike, em ordem | `185...` |
+| 2 | 10 | Cabeçalho Host do primeiro IP | `ocs...` |
+| 2 | 11 | Domínio do primeiro IP | `sur...` |
+| 2 | 12 | Domínio do segundo IP | `sec...` |
+| 2 | 13 | Domínio do tráfego pós infecção | `mal...` |
+| 2 | 14 | Primeiros onze caracteres enviados | `zLI...` |
+| 2 | 15 | Comprimento do primeiro pacote C2 | `2...` |
+| 2 | 16 | Cabeçalho Server | `Apa...` |
+| 2 | 17 | DNS da consulta de IP | `202...` |
+| 2 | 18 | Domínio da consulta DNS | `api...` |
+| 2 | 19 | Primeiro endereço MAIL FROM | `far...` |
+| 2 | 20 | Pacotes SMTP | `14...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

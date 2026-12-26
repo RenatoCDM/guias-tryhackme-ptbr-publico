@@ -26,10 +26,6 @@ python3 scripts/burg3r_receipt.py "http://$IP" \
   --command 'id; ls -la; cat flag.txt'
 ```
 
-Resposta da flag da aplicação:
-
-`THM{Try...}`
-
 ## Sair do contêiner pelo serviço de transferência
 
 A listagem de `/app` mostra `Dockerfile` e o diretório `cron`. Leia a tarefa agendada e o cliente que ela executa:
@@ -68,8 +64,15 @@ Confirme a mensagem `File sent successfully`. Em seguida, use a chave privada co
 ssh -i burger_key root@"$IP" 'id; ls -la /root; cat /root/*.txt'
 ```
 
-Resposta da flag do host:
+## Perguntas e respostas mascaradas
 
-`THM{Try...}`
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the web app flag? | `THM{Try...}` |
+| 1 | 2 | What is the host flag? | `THM{Try...}` |
+
+## Arquivos auxiliares
+
+- [burg3r_receipt.py](scripts/burg3r_receipt.py) - Processa os dados do recibo usados na investigação.
 
 [Voltar à série](README.md)

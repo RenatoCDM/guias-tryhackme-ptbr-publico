@@ -34,6 +34,14 @@ printf '%s' 'COLE_AQUI_O_TEXTO_BASE64' | base64 -d
 
 Envie a flag obtida na pergunta da sala e confirme a conclusão.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{S3c...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

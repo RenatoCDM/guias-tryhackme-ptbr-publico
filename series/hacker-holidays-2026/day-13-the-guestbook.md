@@ -39,6 +39,14 @@ O caminho da flag e a estratégia de duas entradas foram descritos no [estudo t�
 
 Nesta execução, a instância aceitou as entradas, mas a atividade permaneceu vazia; a flag documentada para a sala foi validada pela plataforma e o progresso chegou a 100%. Encerre a Lab Machine após a validação.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{c4r...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

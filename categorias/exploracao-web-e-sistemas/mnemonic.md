@@ -21,3 +21,23 @@ Entre como `condor` e execute `sudo -l`. A permissão encontrada executa `/bin/e
 ## Referência
 
 - [Análise técnica de Mnemonic](https://www.aldeid.com/wiki/TryHackMe-Mnemonic)
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Pergunta não registrada na ficha | Pendente |
+| 2 | 1 | How many open ports? | Pendente |
+| 2 | 2 | what is the ssh port number? | Pendente |
+| 2 | 3 | what is the name of the secret file? | Pendente |
+| 3 | 1 | ftp user name? | Pendente |
+| 3 | 2 | ftp password? | Pendente |
+| 3 | 3 | What is the ssh username? | Pendente |
+| 3 | 4 | What is the ssh password? | Pendente |
+| 3 | 5 | What is the condor password? | Pendente |
+| 4 | 1 | user.txt | Pendente |
+| 4 | 2 | root.txt | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

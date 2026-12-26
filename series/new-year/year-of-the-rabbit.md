@@ -56,8 +56,6 @@ ssh gwendoline@<IP>
 cat /home/gwendoline/user.txt
 ```
 
-Resposta: `THM{...}`
-
 ## 3. Escalar privilégios e obter a flag de root
 
 Consulte a regra de `sudo` de Gwendoline:
@@ -79,4 +77,13 @@ Dentro do `vi`, pressione `Esc` e use o comando abaixo. Ele executa `cat` com o 
 :!cat /root/root.txt
 ```
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | `THM{110...}` |
+| 1 | 2 | What is the root flag? | `THM{8d6...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

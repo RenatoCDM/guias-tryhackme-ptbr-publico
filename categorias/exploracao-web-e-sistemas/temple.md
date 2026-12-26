@@ -40,8 +40,6 @@ id
 cat /home/bill/flag1.txt
 ```
 
-Resposta: `736...`
-
 ## 3. Ler o segundo arquivo pelo Logstash
 
 O processo Logstash roda como root. Confira o pipeline e o recarregamento automático antes de alterar sua configuração:
@@ -75,14 +73,12 @@ EOF
 
 O recarregamento automático ativa o novo pipeline; examine `/tmp/temple-output.log` após a execução e copie o valor de `message`. Restaure `logstash-sample.conf` e remova os arquivos temporários do laboratório ao terminar.
 
-Resposta: `f62...`
-
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | Find flag1.txt | `736...` |
-| 2 | Find flag2.txt | `f62...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Find flag1.txt | `736...` |
+| - | 2 | Find flag2.txt | `f62...` |
 
 ## Arquivos auxiliares
 

@@ -41,10 +41,6 @@ curl -s "http://$IP:8000/libraries/creds.txt"
 
 Com as credenciais capturadas, examine a lógica de `form-submit.js`: ela gera uma chave AES de 16 bytes, transforma seu Base64 com ROT13 para compor `mac`, cifra `username=...&password=...` com AES-CBC e IV fixo, e assina o mesmo texto com a chave RSA privada **incluída no próprio JavaScript**. Reproduza esse POST em `/login` ou faça o login no navegador. Decodifique o valor Base64 de `result=` retornado pela API. A resposta traz a primeira flag e aponta a etapa seguinte.
 
-Resposta:
-
-`THM{the...}`
-
 ## Prova 2: analisar o OTP
 
 Abra `https://<IP_DA_SALA>:5000/supersecretotp` e leia `static/form-submit2.js`. A rotina usa o mesmo esquema criptográfico, agora sobre o texto `otp=<VALOR>`. O segredo RSA já está exposto e a chave AES vai dentro de `mac`; por isso você pode montar uma requisição válida sem depender do formulário.
@@ -61,10 +57,6 @@ O script [tricipher_otp.py](scripts/tricipher_otp.py) automatiza essas etapas a 
 python3 scripts/tricipher_otp.py "$IP" 0000
 python3 scripts/tricipher_otp.py "$IP" <OTP_REVELADO>
 ```
-
-Resposta:
-
-`THM{Cus...}`
 
 ## Prova 3: tomar o controle do contrato
 
@@ -84,10 +76,6 @@ O script [tricipher_contract.py](scripts/tricipher_contract.py) executa e confer
 python3 scripts/tricipher_contract.py "$IP"
 ```
 
-Resposta:
-
-`THM{emp...}`
-
 ## Limpeza
 
 Restaure o JavaScript original e remova o arquivo temporário de credenciais. Em seguida, encerre a Lab Machine:
@@ -97,3 +85,16 @@ curl -s -X PUT --data-binary @form-submit.original.js \
   "http://$IP:8000/libraries/form-submit.js"
 curl -s -X DELETE "http://$IP:8000/libraries/creds.txt"
 ```
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is Flag 1? | `THM{the...}` |
+| 1 | 2 | What is Flag 2? | `THM{Cus...}` |
+| 1 | 3 | What is Flag 3? | `THM{emp...}` |
+
+## Arquivos auxiliares
+
+- [tricipher_contract.py](scripts/tricipher_contract.py) - Interage com o contrato da etapa TriCipher.
+- [tricipher_otp.py](scripts/tricipher_otp.py) - Calcula e testa os códigos temporários.

@@ -75,7 +75,11 @@ python3 scripts/sq2_jogar_sokoban.py video-recuperado.elf movimentos.txt
 
 Confira se a saída mostra o código de oito letras no padrão pedido. A sala aceita esse código na primeira pergunta. Na segunda pergunta, que é informativa, basta clicar em **Check**. A confirmação da plataforma aparece ao concluir a sala.
 
-Resposta: `BCA-...`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Código de três letras, hífen e cinco letras oculto no vídeo | `BCA...` |
 
 ## Arquivos auxiliares
 

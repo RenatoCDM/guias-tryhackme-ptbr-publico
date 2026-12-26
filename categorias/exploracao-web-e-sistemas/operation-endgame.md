@@ -78,13 +78,11 @@ impacket-smbexec 'THM.LOCAL/SANFORD_DAUGHERTY:<SENHA_SANFORD>@ad.thm.local'
 type C:\Users\Administrator\Desktop\flag.txt.txt
 ```
 
-Resposta: `THM{INF...}`
-
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What's the flag? | `THM{INF...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What's the flag? | `THM{INF...}` |
 
 ## Arquivos auxiliares
 

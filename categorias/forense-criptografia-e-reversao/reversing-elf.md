@@ -20,3 +20,21 @@ Baixe os oito executáveis da sala e analise-os na Kali local. Comece cada um co
 Para os binários 4 e 8, use `gdb -q ./crackmeN`; para 7 e 8, `r2 -A crackmeN`, `afl`, `axt sym.giveFlag` e `pdf @ main` ajudam a seguir o fluxo. Guarde as respostas apenas no laboratório. Após conferir 100%, remova os downloads temporários.
 
 Nesta rodada, as nove respostas foram aceitas na plataforma. Os métodos para os binários não executados localmente foram conferidos com a [análise técnica de Reversing ELF](https://www.burso.eu/docs/academy/thm/reversing-elf/).
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Crackme1, flag | `fla...` |
+| - | 2 | Crackme2, senha | `sup...` |
+| - | 3 | Crackme2, flag | `fla...` |
+| - | 4 | Crackme3, flag | `f0r...` |
+| - | 5 | Crackme4, senha | `my_...` |
+| - | 6 | Crackme5, entrada | `Ofd...` |
+| - | 7 | Crackme6, senha | `133...` |
+| - | 8 | Crackme7, flag | `fla...` |
+| - | 9 | Crackme8, flag | `fla...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

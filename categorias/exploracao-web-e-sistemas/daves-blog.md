@@ -76,13 +76,13 @@ O segundo `cat` mantém a entrada da shell aberta. Se a função oculta for alca
 
 ## Perguntas e respostas mascaradas
 
-| Pergunta | Resposta mascarada |
-| --- | --- |
-| Flag 1 | `THM{Sup...}` |
-| Flag 2 / User flag | `THM{5fa...}` |
-| Flag 3 | `THM{993...}` |
-| Flag 4 | `THM{run...}` |
-| Flag 5 / Root flag | `THM{a0a...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Flag 1 | `THM{Sup...}` |
+| - | 2 | Flag 2 / User flag | `THM{5fa...}` |
+| - | 3 | Flag 3 | `THM{993...}` |
+| - | 4 | Flag 4 | `THM{run...}` |
+| - | 5 | Flag 5 / Root flag | `THM{a0a...}` |
 
 ## Arquivos auxiliares
 

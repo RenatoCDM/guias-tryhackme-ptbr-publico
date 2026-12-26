@@ -14,3 +14,15 @@ Sala: [Retro](https://tryhackme.com/room/retro) · Categoria: Challenge
 ## Validação desta execução
 
 As três respostas foram aceitas e a sala marcou 100%; o modal de conclusão informou **0 pontos ganhos**. A exploração da VM não foi reexecutada nesta sessão. O roteiro foi conferido com as análises de [Steflan Security](https://steflan-security.com/tryhackme-retro-walkthrough/), [BobTheSkull](https://bobtheskull.org/writeups/thm/rooms/retro/retro/) e [Classroom](https://classroom.anir0y.in/post/thm-room-retro/). As flags e credenciais não são reproduzidas aqui.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Diretório oculto do site | `/re...` |
+| - | 2 | user.txt | `3b9...` |
+| - | 3 | root.txt | `795...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

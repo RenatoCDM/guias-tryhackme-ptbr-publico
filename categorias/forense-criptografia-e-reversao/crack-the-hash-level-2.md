@@ -5,7 +5,7 @@ Guia da sala [Crack The Hash Level 2](https://tryhackme.com/room/crackthehashlev
 ## Tarefas de preparação
 
 - **Hash identification:** compare comprimento e sintaxe dos hashes com a saída do Haiti. Um hash de 320 bits leva a um algoritmo menos comum que SHA-256. O exemplo de Keccak-256 pede os códigos de Hashcat e John, não o texto do hash.
-- **Wordlists:** em `wordlistctl`, a opção `-l` usa arquivos locais. A lista RockYou descomprimida fica em `/usr/share/wordlists/passwords/rockyou.txt`; `wordlistctl list -g usernames` mostra os nomes da categoria.
+- **Wordlists:** em `wordlistctl`, a opção `-l` usa arquivos locais. Liste a categoria de senhas, descomprima RockYou e anote o caminho completo produzido para a pergunta da sala; `wordlistctl list -g usernames` mostra os nomes da outra categoria.
 - **Rules:** crie uma regra local de John para acrescentar dois dígitos a cada entrada da lista `10k-most-common.txt`. Teste os candidatos com `john --wordlist=<LISTA> --rules=<REGRA> --stdout` antes de atacar o SHA-1 da tarefa.
 - **Custom wordlists:** a mutação de raças de cães alterna maiúsculas e troca `s` por `$`. Para o exemplo de CeWL, a palavra solicitada é a última do arquivo gerado, não a última palavra exibida no terminal. O TTPassGen demonstra a combinação de PINs e letras, mas a lista completa ultrapassa 1 GB; gere candidatos em fluxo ou use uma busca direcionada ao formato do hash.
 
@@ -44,3 +44,43 @@ print(hashlib.sha3_512('<CANDIDATO>'.encode()).hexdigest())
 ```
 
 Na tarefa 5, uma lista com dez mil PINs e mais de dezoito mil sufixos cria mais de 180 milhões de combinações. Antes de escrever esse arquivo inteiro, examine a máscara pedida e gere somente candidatos compatíveis. Responda às sete tarefas, confirme **Correct Answer** em todas as questões e encerre a Lab Machine após a conclusão em 100%.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 2 | 1 | instalar Haiti | Sem resposta; clique em **Check** |
+| 2 | 2 | tipo do hash longo | `RIP...` |
+| 2 | 3 | código Hashcat para Keccak-256 | `178...` |
+| 2 | 4 | código John para Keccak-256 | `raw...` |
+| 3 | 1 | comando de busca RockYou | Sem resposta; clique em **Check** |
+| 3 | 2 | opção para acervo local | `...` |
+| 3 | 3 | instalar RockYou | Sem resposta; clique em **Check** |
+| 3 | 4 | caminho após descompressão | `/us...` |
+| 3 | 5 | primeira lista de usuários | `Com...` |
+| 4 | 1 | preparar configuração John | Sem resposta; clique em **Check** |
+| 4 | 2 | criar regra de dois dígitos | Sem resposta; clique em **Check** |
+| 4 | 3 | senha SHA1 | `moo...` |
+| 5 | 1 | preparar lista de cães | Sem resposta; clique em **Check** |
+| 5 | 2 | gerar lista no Mentalist | Sem resposta; clique em **Check** |
+| 5 | 3 | senha MD5 da lista de cães | `mOl...` |
+| 5 | 4 | preparar CeWL | Sem resposta; clique em **Check** |
+| 5 | 5 | última palavra da lista example.org | `inf...` |
+| 5 | 6 | gerar PINs | Sem resposta; clique em **Check** |
+| 5 | 7 | gerar letras minúsculas | Sem resposta; clique em **Check** |
+| 5 | 8 | combinar listas | Sem resposta; clique em **Check** |
+| 5 | 9 | senha MD5 da lista combinada | `155...` |
+| 6 | 1 | Advice 1 | `Zac...` |
+| 6 | 2 | Advice 2 | `Ang...` |
+| 6 | 3 | Advice 3 | `Tl@...` |
+| 6 | 4 | Advice 4 | `Dav...` |
+| 6 | 5 | Advice 5 | `uoy...` |
+| 6 | 6 | Advice 6 | `+17...` |
+| 6 | 7 | Advice 7 | `!@#...` |
+| 6 | 8 | Advice 8 | `hac...` |
+| 6 | 9 | Advice 9 | `kak...` |
+| 7 | 1 | agradecimento | Sem resposta; clique em **Check** |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

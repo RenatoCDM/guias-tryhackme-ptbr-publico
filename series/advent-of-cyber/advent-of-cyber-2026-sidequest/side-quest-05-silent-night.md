@@ -98,7 +98,11 @@ Copie o [script](scripts/sq5_recover.py) para o diretório de trabalho antes de 
 
 Depois da decifração TLS, a requisição é `GET /manifest/latest`. A resposta é JSON com os campos `cipher`, `key`, `encoding` e `sealed`. Eles indicam RC4, a chave chamada `depot token`, e dados codificados em hexadecimal. O `DepotToken` obtido na etapa 2 é a chave RC4: decodifique `sealed` de hex para bytes, aplique RC4 e concatene o texto resultante à primeira parte. O script imprime a prova reconstruída para você inserir na única pergunta da sala.
 
-Resposta: `THM{Th3...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{Th3...}` |
 
 ## Arquivos auxiliares
 

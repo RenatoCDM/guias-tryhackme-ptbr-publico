@@ -17,7 +17,7 @@ Na Kali, baixe cada arquivo com `curl -O http://<IP_DA_LAB>:8000/attackerN.doc`.
 
 Comece por metadados e strings. `exiftool` mostra campos como autor, assunto, legenda e horários. `olevba -a` identifica macros e indicadores; `olevba -c` exibe o código. Compare módulos e formulários com `oledump.py arquivo.doc`, pois um payload pode estar em um stream OLE separado do módulo VBA.
 
-Para o primeiro documento, siga a rotina `AutoExec` e as funções chamadas por ela. Separe as partes de URL, nome de arquivo e caminho de destino antes de remontar o comando. Os metadados fornecem outra parte das perguntas.
+Para o primeiro documento, siga a rotina acionada por `AutoOpen` e as funções chamadas por ela; anote o tipo dessa rotina para a pergunta. Separe as partes de URL, nome de arquivo e caminho de destino antes de remontar o comando. Os metadados fornecem outra parte das perguntas.
 
 No segundo, confira tanto as macros quanto os objetos de formulário. Strings de URLs, DLL e caminhos podem estar fragmentadas ou codificadas; anote qual stream contém cada uma e decodifique sem executar o código. No terceiro e no quarto, acompanhe a sequência de download: identificador do objeto HTTP, utilitário de sistema acionado, arquivo salvo, diretório e URL. Verifique a grafia exata dos artefatos na saída decodificada.
 
@@ -48,3 +48,52 @@ Substitua os marcadores pelos valores extraídos do próprio documento. `strings
 ## Conferência
 
 Responda na ordem dos cinco atacantes. Use os formatos exibidos nos campos para revisar pontuação, maiúsculas e caminhos. O guia omite respostas completas, IPs, domínios e valores do shellcode. Confirme 100% na sala, encerre a Lab Machine e apague as cópias locais quando não forem mais necessárias.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Convite | `Y...` |
+| 2 | 1 | Domínio C2 no documento | `fpe...` |
+| 2 | 2 | Executável descarregado | `QdZ...` |
+| 2 | 3 | Pasta de destino | `%Pr...` |
+| 2 | 4 | Objeto COM | `She...` |
+| 2 | 5 | IP e script PHP | `176...` |
+| 2 | 6 | Telefone | `213...` |
+| 2 | 7 | Tipo sob AutoOpen | `Aut...` |
+| 2 | 8 | Subject | `Wes...` |
+| 2 | 9 | Último salvamento | `201...` |
+| 2 | 10 | Stream com macro | `...` |
+| 3 | 1 | Streams com macros | `12,...` |
+| 3 | 2 | Bytes do código compilado no segundo stream | `138...` |
+| 3 | 3 | Maior tamanho em bytes | `636...` |
+| 3 | 4 | Comando invertido do campo fun | `cmd...` |
+| 3 | 5 | Primeiro domínio e caminho | `pri...` |
+| 3 | 6 | Segundo domínio e caminho | `per...` |
+| 3 | 7 | Primeira DLL | `www...` |
+| 3 | 8 | Quantidade de DLLs | `...` |
+| 3 | 9 | Pasta das DLLs | `C:\...` |
+| 3 | 10 | Programa que executa DLLs | `run...` |
+| 3 | 11 | Segundos de espera | `...` |
+| 3 | 12 | Stream com script principal | `Mac...` |
+| 4 | 1 | Executável descarregado (resposta aceita) | `1.e...` |
+| 4 | 2 | Programa usado (resposta aceita) | `cer...` |
+| 4 | 3 | URI maliciosa | `8cf...` |
+| 4 | 4 | Pasta de destino | `Pro...` |
+| 4 | 5 | Stream que executa o binário | `...` |
+| 5 | 1 | Primeira string decodificada | `MSX...` |
+| 5 | 2 | Nome do binário gravado | `DYI...` |
+| 5 | 3 | Pasta de destino | `TE...` |
+| 5 | 4 | Nome do segundo binário | `bin...` |
+| 5 | 5 | URI de origem do segundo binário | `gv-...` |
+| 6 | 1 | Caption | `Cob...` |
+| 6 | 2 | XOR decimal | `...` |
+| 6 | 3 | IP C2 | `176...` |
+| 6 | 4 | User-Agent | `Moz...` |
+| 6 | 5 | Path do shellcode | `/Sj...` |
+| 6 | 6 | Porta C2 | `80...` |
+| 6 | 7 | Primeiras APIs | `Loa...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

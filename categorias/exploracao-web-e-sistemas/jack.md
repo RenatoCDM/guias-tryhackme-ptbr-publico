@@ -83,10 +83,10 @@ Restaure `os.py` a partir da cópia e remova a cópia SUID quando terminar. Apag
 
 ## Perguntas e respostas mascaradas
 
-| Pergunta | Resposta mascarada |
-| --- | --- |
-| Gain initial access and obtain the user flag. | `005...` |
-| Escalate your privileges to root. Whats the root flag? | `b8b...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Gain initial access and obtain the user flag. | `005...` |
+| 1 | 2 | Escalate your privileges to root. Whats the root flag? | `b8b...` |
 
 ## Arquivos auxiliares
 

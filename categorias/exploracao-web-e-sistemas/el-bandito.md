@@ -70,6 +70,13 @@ A mensagem capturada começa como `HiGET /access HTTP/1.1` e inclui um cabeçalh
 
 Resposta da segunda pergunta: `THM{¡!¡...}`.
 
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Whats the first web flag? | `THM{:::...}` |
+| 1 | 2 | Whats the second web flag? | `THM{¡!¡...}` |
+
 ## Arquivos auxiliares
 
 - [el_bandito_h2cl.py](scripts/el_bandito_h2cl.py) - envia o pedido H2.CL com IP variável, vhost da sala e tamanho do corpo interno configurável; solicita o cookie de sessão sem exibi-lo.

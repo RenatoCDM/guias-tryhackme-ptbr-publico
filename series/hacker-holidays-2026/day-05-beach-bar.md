@@ -42,8 +42,6 @@ A página deve mostrar a identidade `bartender`. Para ler a prova de usuário, s
 
 Envie o YAML da mesma forma e anote a flag exibida no resultado.
 
-Resposta: `THM{...}`
-
 ## 3. Identificar o segredo do processo privilegiado
 
 Use a mesma execução controlada para consultar processos e permissões:
@@ -81,6 +79,15 @@ ssh -i ./beach_key bartender@"$TARGET"
 
 Na sessão SSH, execute `su root` e forneça o valor observado em `--stream-pass`. Confirme com `id` antes de ler `/root/root.txt`. Envie a segunda flag e confirme 100% de progresso. Remova apenas a chave pública que você acrescentou a `authorized_keys` e encerre a Lab Machine.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | `THM{y4m...}` |
+| 1 | 2 | What is the root flag? | `THM{cr3...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

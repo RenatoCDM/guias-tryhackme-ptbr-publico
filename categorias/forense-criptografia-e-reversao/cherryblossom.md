@@ -111,11 +111,11 @@ Encerre a máquina alvo ao concluir.
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | Journal Flag | `THM{054...}` |
-| 2 | User Flag | `THM{cb0...}` |
-| 3 | Root Flag | `THM{d4b...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Journal Flag | `THM{054...}` |
+| - | 2 | User Flag | `THM{cb0...}` |
+| - | 3 | Root Flag | `THM{d4b...}` |
 
 ## Arquivos auxiliares
 

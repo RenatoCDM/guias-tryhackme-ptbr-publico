@@ -61,8 +61,6 @@ echoscu -v -aec "$CALLED_AE" "$TARGET" 11112
 
 Uma associação aceita e um C-ECHO bem-sucedido confirmam que o título corresponde ao serviço. A foto mostra também um endereço de configuração, mas use o IP da **Lab Machine** e a porta DICOM descoberta na instância atual. Insira o **Called AE Title** na primeira pergunta.
 
-Resposta: `CCP...`
-
 ## 3. Enviar uma imagem DICOM e obter a prova do usuário
 
 O serviço aceita imagens por C-STORE. O [script de envio DICOM](scripts/sq3_dicom_store.py), adaptado do teste usado nesta sala, cria uma imagem *Secondary Capture* de um pixel e permite definir `InstitutionName`. Clone este repositório e entre no diretório deste guia, ou baixe o script e ajuste o caminho usado nos comandos.
@@ -128,8 +126,6 @@ python scripts/sq3_dicom_store.py \
 
 O C-STORE deve retornar `0x0000`. O receptor mostra `uid=... (orthanc)` e o conteúdo de `user.txt`. Use a prova recebida na segunda pergunta. Se o C-STORE funcionar, mas não houver retorno, confira se o alvo alcança `CALLBACK_IP` nas portas `9998` e `9999`, se os dois servidores estão ativos e se o arquivo `s` está no diretório servido.
 
-Resposta: `THM{th1...}`
-
 ## 4. Explorar o backup e obter a prova de administrador
 
 Com execução como `orthanc`, consulte a configuração da tarefa e as permissões do diretório de arquivamento. Troque temporariamente o conteúdo de `s` por este script de enumeração e envie outra imagem com o mesmo comando DICOM:
@@ -167,8 +163,6 @@ EOF
 
 Envie outra imagem DICOM com o comando da seção 3. Aguarde a próxima execução da tarefa (até cinco minutos). O receptor deve mostrar `uid=0(root)` junto ao conteúdo de `root.txt`. Insira essa prova na terceira pergunta.
 
-Resposta: `THM{d4s...}`
-
 ## 5. Remover os arquivos temporários
 
 Depois de confirmar as três respostas, use o mesmo método de C-STORE para retirar apenas os arquivos criados no diretório do laboratório:
@@ -183,6 +177,14 @@ EOF
 ```
 
 Envie uma última imagem com o comando DICOM da seção 3. Encerre os servidores locais e a Lab Machine quando não precisar mais deles.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the AE title? | `CCP...` |
+| 1 | 2 | What is the user.txt flag? | `THM{th1...}` |
+| 1 | 3 | What is the root.txt flag? | `THM{d4s...}` |
 
 ## Arquivos auxiliares
 

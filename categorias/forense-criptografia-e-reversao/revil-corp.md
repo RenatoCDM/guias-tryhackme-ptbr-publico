@@ -21,3 +21,27 @@ Examine `C:\Users\<USUARIO>\Favorites\Links for United States\` para localizar o
 Em **File Download History** ou nos metadados de arquivo, localize o decryptor obtido pela vítima e registre seu MD5, que difere do MD5 do malware. Compare a nota de resgate com o histórico do navegador para achar a URL de descriptografia gratuita, incluindo o identificador no caminho. Por fim, pesquise os nomes alternativos da família de ransomware e envie os três em ordem alfabética, separados por vírgulas.
 
 Confirme **Correct Answer** em cada pergunta, aguarde alguns segundos entre envios e desligue a VM após o progresso de 100%.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Nome do funcionário | `Joh...` |
+| - | 2 | Sistema operacional | `Win...` |
+| - | 3 | Executável malicioso | `Win...` |
+| - | 4 | URL de download | `htt...` |
+| - | 5 | MD5 do executável | `890...` |
+| - | 6 | Tamanho em KB | `1...` |
+| - | 7 | Extensão dos arquivos renomeados | `.t4...` |
+| - | 8 | Número de arquivos renomeados | `...` |
+| - | 9 | Caminho do papel de parede | `C:\...` |
+| - | 10 | Nota no Desktop | `t48...` |
+| - | 11 | Arquivo em Favorites | `Gob...` |
+| - | 12 | Arquivo oculto de zero bytes | `d60...` |
+| - | 13 | MD5 do decryptor | `f61...` |
+| - | 14 | URL oferecida para descriptografar um arquivo | `htt...` |
+| - | 15 | Três nomes do malware, em ordem alfabética | `rev...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

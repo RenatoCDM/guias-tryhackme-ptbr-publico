@@ -47,6 +47,17 @@ No hook, execute `sudo -n -l`. A regra disponível permite copiar, como root, um
 
 O problema é a combinação de um diretório gravável pelo usuário menos privilegiado com uma cópia privilegiada para `/etc/`. Finalize a sala após validar as três provas e encerre a Lab Machine.
 
-Resposta: `THM{...}`
-
 [Voltar ao índice](README.md)
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Pergunta não registrada na ficha | Pendente |
+| 2 | 1 | What is flag 1? | Pendente |
+| 3 | 1 | What is flag 2? | Pendente |
+| 4 | 1 | What is flag 3? | Pendente |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

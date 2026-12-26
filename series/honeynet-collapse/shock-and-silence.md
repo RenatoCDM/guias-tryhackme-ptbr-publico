@@ -30,30 +30,34 @@ Select-String -Path 'C:\Users\DFIR Analyst\OUT\parsed\*.csv' `
 
 O CSV registra o ZIP em `\Users\matthew.collins\Downloads` e uma entrada `HiddenFile.zip:Zone.Identifier`. No texto dessa entrada, `HostUrl` é a origem do download; `ReferrerUrl` indica o arquivo local que originou a navegação. Transcreva a URL inteira de `HostUrl`, incluindo o caminho e o nome do ZIP.
 
-Resposta: `https://sto...` (URL completa)
-
 ## 2. Identificar o nome original da carga
 
 Relacione o ZIP encontrado na etapa anterior aos arquivos surgidos em `Downloads`. No CSV, a sequência de registros perto do mesmo horário revela um executável sob `\Users\matthew.collins\Downloads\HiddenFile`. Filtre pelo diretório e examine os nomes de arquivo e suas entradas `Zone.Identifier`. A pergunta pede o nome original, anterior ao renomeio.
-
-Resposta: `pb...` (nome de arquivo `.exe`)
 
 ## 3. Reconstruir o renomeio e a execução
 
 No CSV do `$MFT`, encontre outro executável suspeito que aparece na máquina perto da criação das primeiras notas de resgate e dos arquivos criptografados. Compare seus registros e horários com o executável descoberto em `Downloads`. Se tiver exportado o fluxo `$J` do diário USN, procure pelo mesmo identificador de arquivo e por eventos `RenameOldName` e `RenameNewName` para confirmar o renomeio. Não confunda o nome do download com o nome pelo qual a carga foi executada.
 
-Resposta: `HpA...` (nome de arquivo `.exe`)
-
 ## 4. Encontrar a extensão aplicada
 
 No CSV, procure arquivos de bibliotecas e documentos que agora terminam com uma segunda extensão desconhecida. Há exemplos em `\Users\Public\Libraries` e no perfil do usuário, além de notas `README` com o mesmo sufixo. A cadeia anexada após a extensão original é o marcador da campanha. O campo do TryHackMe aceita o sufixo sem o ponto inicial.
-
-Resposta: `EeU...` (extensão de cinco caracteres)
 
 ## 5. Atribuir o grupo
 
 Abra a nota de resgate e anote os identificadores que ela oferece: nome do arquivo, extensão, endereço de contato e modo de negociação. Correlacione esses indicadores com relatórios públicos de inteligência sobre ransomware. Procure convergência de vários sinais, pois a extensão isolada pode ser reutilizada por variantes ou afiliados. O campo da sala pede o **grupo**, não o nome do executável nem a extensão.
 
-Resposta: `Bla...` (nome do grupo)
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the full URL from which the ransomware was downloaded to the system? | `htt...` |
+| 1 | 2 | What was the original file name of the ransomware executable downloaded to the host? | `pb....` |
+| 1 | 3 | Which executable file initiated the encryption process on the system? | `HpA...` |
+| 1 | 4 | What file extension was appended to the encrypted files? | `EeU...` |
+| 1 | 5 | Go beyond the obvious - which ransomware group targeted the organisation? | `Bla...` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar à série Honeynet Collapse](README.md)

@@ -29,3 +29,21 @@ Submeta cada texto original, respeitando maiúsculas e números. Na nossa execu�
 ## Referência
 
 - [Identificação de modos e exemplos da sala](https://hackhunt.github.io/tryhackme-writeups/crack-the-hash/)
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Level 1, hash 1 | `ea...` |
+| - | 2 | Level 1, hash 2 | `pas...` |
+| - | 3 | Level 1, hash 3 | `let...` |
+| - | 4 | Level 1, hash 4 | `bl...` |
+| - | 5 | Level 1, hash 5 | `Ete...` |
+| - | 6 | Level 2, hash 1 | `pau...` |
+| - | 7 | Level 2, hash 2 | `n63...` |
+| - | 8 | Level 2, hash 3 | `wak...` |
+| - | 9 | Level 2, hash 4 | `481...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

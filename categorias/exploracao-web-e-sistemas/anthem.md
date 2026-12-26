@@ -39,3 +39,28 @@ Envie as respostas na sala uma por vez, confirme os 100% e encerre a Lab Machine
 ## Referência complementar
 
 - [Análise de Anthem por Jasper Alblas](https://www.jalblas.com/blog/tryhackme-anthem-walkthrough/) — percurso detalhado pela interface do CMS e pelas permissões do arquivo de backup.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Análise web - executar Nmap | Sem resposta; clique em **Check** |
+| - | 2 | Porta web | `...` |
+| - | 3 | Porta RDP | `33...` |
+| - | 4 | Possível senha em página para crawlers | `Umb...` |
+| - | 5 | CMS | `umb...` |
+| - | 6 | Domínio | `ant...` |
+| - | 7 | Nome do administrador | `Sol...` |
+| - | 8 | E-mail do administrador | `SG@...` |
+| - | 9 | Flag 1 | `THM{L0L...}` |
+| - | 10 | Flag 2 | `THM{G!T...}` |
+| - | 11 | Flag 3 | `THM{L0L...}` |
+| - | 12 | Flag 4 | `THM{AN0...}` |
+| - | 13 | Usuário e senha da máquina | Sem resposta; clique em **Check** |
+| - | 14 | user.txt | `THM{N00...}` |
+| - | 15 | Senha do administrador | `Cha...` |
+| - | 16 | root.txt | `THM{Y0U...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

@@ -47,10 +47,10 @@ Espere o próximo disparo agendado, confirme a criação de `/home/brian/root_fl
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | User flag | `THM{178...}` |
-| 2 | Root flag | `THM{55a...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | User flag | `THM{178...}` |
+| - | 2 | Root flag | `THM{55a...}` |
 
 ## Arquivos auxiliares
 

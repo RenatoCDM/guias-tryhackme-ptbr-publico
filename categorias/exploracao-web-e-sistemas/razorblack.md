@@ -17,3 +17,23 @@ Confirme as flags e respostas na sala, encerre a Lab Machine e remova as cópias
 ## Referência complementar
 
 - [Análise de RazorBlack](https://www.thmwriteups.page/writeup/main-razorblack) — enumeração, Kerberos, WinRM e abuso de SeBackupPrivilege.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Domínio | `raz...` |
+| - | 2 | Flag de Steven | `THM{ab5...}` |
+| - | 3 | Senha do ZIP | `ele...` |
+| - | 4 | Hash de Ljudmila | `f22...` |
+| - | 5 | Flag de Ljudmila | `THM{694...}` |
+| - | 6 | Senha de Xyan1d3 | `cya...` |
+| - | 7 | Flag de Xyan1d3 | `THM{62c...}` |
+| - | 8 | Flag root | `THM{1b4...}` |
+| - | 9 | Flag de Tyson | `THM{514...}` |
+| - | 10 | Segredo completo | `:...` |
+| - | 11 | Gostou do cookie? | `Y...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

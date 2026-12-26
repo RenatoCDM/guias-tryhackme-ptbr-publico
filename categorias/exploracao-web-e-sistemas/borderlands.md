@@ -56,3 +56,19 @@ show ip bgp neighbors 172.16.31.103 advertised-routes
 Confirme que os prefixos aparecem nas rotas anunciadas e capture o tráfego em `eth0` e `eth2` com `tcpdump -A`. Inspecione UDP e TCP: a flag UDP pode chegar à porta 4444, enquanto o serviço TCP usa 5555. Procure os padrões `{FLAG:UDP:...}` e `{FLAG:TCP:...}` no conteúdo capturado. Se nada aparecer, confirme que as rotas `/25` são as melhores, que o BGP propagou os anúncios e que o filtro da captura inclui as duas portas.
 
 Responda às sete perguntas, confira 100%, desligue a Lab Machine e remova o APK, o repositório extraído e os scripts temporários. As respostas completas não fazem parte deste guia.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | API key `AND*` | `AND...` |
+| - | 2 | API key `WEB*` | `WEB...` |
+| - | 3 | API key `GIT*` | `GIT...` |
+| - | 4 | Flag em /var/www | `{FL...` |
+| - | 5 | Flag em /root de router1 | `{FL...` |
+| - | 6 | Flag transmitida por UDP | `{FL...` |
+| - | 7 | Flag transmitida por TCP | `{FL...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

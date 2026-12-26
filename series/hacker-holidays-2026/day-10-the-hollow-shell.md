@@ -62,6 +62,14 @@ curl --path-as-is -s "http://$TARGET:5000/shells/../hh10-result.txt"
 
 O resultado indica `/home/roomservice/flag.txt` e a flag. Envie-a na sala, confirme 100% e encerre a Lab Machine.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{z1p...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

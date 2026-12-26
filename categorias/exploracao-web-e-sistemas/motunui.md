@@ -55,8 +55,6 @@ ssh moana@<IP>
 cat /home/moana/user.txt
 ```
 
-Resposta: `THM{m0a...}`
-
 ## 4. Recuperar a credencial de root pela captura TLS
 
 A variável de ambiente `SSLKEYLOGFILE` aponta para `/etc/ssl.txt`, um arquivo de segredos de sessão TLS. Copie esse arquivo e `ticket_6746.pcapng` para a Kali. No Wireshark, configure **Preferences → Protocols → TLS → (Pre)-Master-Secret log filename** com o caminho de `ssl.txt`. A captura passa a mostrar o tráfego HTTPS descriptografado. Filtre requisições POST e procure a autenticação de root. Pela linha de comando, use:
@@ -70,14 +68,12 @@ tshark -r ticket_6746.pcapng \
 
 Use a credencial recuperada no serviço SSH e leia `/root/root.txt`. Os segredos TLS e a captura são artefatos da instância; elimine as cópias locais depois da análise.
 
-Resposta: `THM{h34...}`
-
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What is the user flag? | `THM{m0a...}` |
-| 2 | What is the root flag? | `THM{h34...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What is the user flag? | `THM{m0a...}` |
+| - | 2 | What is the root flag? | `THM{h34...}` |
 
 ## Arquivos auxiliares
 

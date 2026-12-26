@@ -57,10 +57,6 @@ tftp -v -m binary "$IP" -c put flag1.txt
 
 Leia o corpo da requisição recebida e insira a prova na primeira pergunta.
 
-Resposta
-
-`THM{...}` (conteúdo de `Flag1.txt`)
-
 ## 3. Investigar o caminho até SYSTEM
 
 Para executar várias consultas por um único programa Ducky, use [osiris_send.py](scripts/osiris_send.py). Ele abre `cmd`, grava a saída de cada comando em um arquivo temporário e envia o arquivo ao seu coletor HTTP. Reinicie o listener a cada envio e passe seu URL ao script:
@@ -107,10 +103,6 @@ type C:\temp\flag2.txt
 
 A atualização precisa terminar antes do reinício. Confirme a presença de `C:\Program Files\IVPN Client\ivpn.exe`. Em `service_status.txt`, `user=SYSTEM` mostra que o executável rodou com os privilégios do serviço, e `copied=1` confirma a cópia da segunda prova. O erro 1053 ao iniciar é esperado para este programa curto, que não implementa o protocolo completo de serviço. Se o arquivo for removido pelo Defender da VM, verifique sua presença e use um programa benigno de cópia como o fornecido, em vez de um shell reverso.
 
-Resposta
-
-`THM{...}` (conteúdo de `C:\temp\flag2.txt`)
-
 ## 5. Investigar o KeePass da terceira prova
 
 O mesmo programa copia `KeePass.config.xml` e a base `.kdbx` do perfil de `chajoh` para `C:\temp`. Recolha os arquivos pela VM e confirme no XML a opção `<UserAccount>true</UserAccount>`. Ela indica que a chave mestra do KeePass depende da conta Windows. Abrir a base somente com o arquivo `.kdbx`, em outro usuário ou computador, não basta.
@@ -123,8 +115,17 @@ dir C:\temp\database.kdbx
 
 Para recuperar a chave da conta, obtenha acesso administrativo ao controlador do domínio Windcorp no laboratório da série e exporte a chave de backup DPAPI do domínio. Com essa chave e o arquivo de chave mestra DPAPI do perfil de `chajoh`, recupere a chave de usuário ou restaure o acesso à conta com a chave mestra recriptografada. Abra o KeePass como `chajoh`, selecione a base `Database.kdbx` e a opção **Windows User Account**, e examine a entrada que contém a terceira prova. A chave de backup DPAPI é necessária porque trocar apenas a senha da conta não desbloqueia automaticamente os segredos protegidos pela senha anterior.
 
-Resposta
+## Perguntas e respostas mascaradas
 
-`THM{...}` (prova na base KeePass)
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag 1 | `THM{89b...}` |
+| 1 | 2 | Flag 2 | `THM{d9c...}` |
+| 1 | 3 | Flag 3 | `THM{a77...}` |
+
+## Arquivos auxiliares
+
+- [osiris_send.py](scripts/osiris_send.py) - Envia mensagens ao serviço Osiris para testar a falha.
+- [osiris_service.c](scripts/osiris_service.c) - Compila o componente usado na exploração do serviço.
 
 [Voltar à série Windcorp](README.md)

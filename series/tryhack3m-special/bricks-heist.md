@@ -37,10 +37,6 @@ python3 scripts/bricks_rce.py "$IP" "find /data/www/default -maxdepth 1 -type f 
 python3 scripts/bricks_rce.py "$IP" 'cat /data/www/default/<ARQUIVO_HEXADECIMAL>.txt'
 ```
 
-Resposta:
-
-`THM{...}`
-
 ## Processo, serviço e log
 
 Liste os serviços em execução e procure uma descrição que remeta ao evento da sala. Consulte a unidade correspondente para ver o caminho de `ExecStart`:
@@ -58,18 +54,6 @@ python3 scripts/bricks_rce.py "$IP" 'ls -lah /lib/NetworkManager'
 python3 scripts/bricks_rce.py "$IP" 'head -n 15 /lib/NetworkManager/<ARQUIVO_DE_LOG>'
 ```
 
-Resposta (processo):
-
-`nm-...`
-
-Resposta (serviço):
-
-`ubu...service`
-
-Resposta (log):
-
-`ine...conf`
-
 ## Carteira e atribuição
 
 Copie somente o valor hexadecimal após `ID:`. Faça três transformações: hexadecimal para bytes, Base64 para bytes e Base64 para texto. O resultado contém dois endereços `bc1` concatenados; separe-os e identifique qual deles possui transações no explorador de blocos.
@@ -85,10 +69,17 @@ PY
 
 Pesquise as transações do primeiro endereço em um explorador Bitcoin. Em uma transação, compare os endereços de entrada com a [lista de endereços de moeda digital publicada pelo OFAC em 20/02/2024](https://ofac.treasury.gov/recent-actions/20240220). A página do OFAC identifica o grupo associado ao endereço relacionado.
 
-Resposta (carteira):
+## Perguntas e respostas mascaradas
 
-`bc1...` (endereço Bitcoin)
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the content of the hidden .txt file in the web folder? | `THM{fl4...}` |
+| 1 | 2 | What is the name of the suspicious process? | `nm-...` |
+| 1 | 3 | What is the service name affiliated with the suspicious process? | `ubu...` |
+| 1 | 4 | What is the log file name of the miner instance? | `ine...` |
+| 1 | 5 | What is the wallet address of the miner instance? | `bc1...` |
+| 1 | 6 | The wallet address used has been involved in transactions between wallets belonging to which threat group? | `Loc...` |
 
-Resposta (grupo):
+## Arquivos auxiliares
 
-`Loc...` (nome do grupo)
+- [bricks_rce.py](scripts/bricks_rce.py) - Reproduz a execução remota de comandos.

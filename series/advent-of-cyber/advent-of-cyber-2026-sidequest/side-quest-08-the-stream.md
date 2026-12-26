@@ -36,8 +36,6 @@ printf '%s' '<BASE64_DO_BOT>' | base64 -d
 
 O valor decodificado é a primeira prova. A diferença entre o pedido direto e o codificado demonstra que a proteção do bot verificava a representação textual da resposta, não o conteúdo que ela carregava.
 
-Resposta: `THM{t4t...}`
-
 ## 2. Usar a identidade de preview e consultar o histórico do Azure
 
 O problema sobre `terraform/federation.tf` no mesmo rastreador revela o tenant Entra, o emissor OIDC e a tabela que relaciona cada ambiente `preview-XX` ao respectivo `client_id`. O problema de diagnóstico do preview permite acionar `/streambot reproduce`. Peça que o bot execute o comando abaixo e inclua o stdout. A resposta aparece como Base64 de um JSON cujo campo `value` contém um JWT OIDC:
@@ -94,8 +92,6 @@ curl -sS -H "Authorization: Bearer $(cat arm.jwt)" \
 ```
 
 Guarde os valores obtidos para a etapa AWS; não copie credenciais nem respostas completas para um problema público.
-
-Resposta: `THM{tsp...}`
 
 ## 3. Descobrir o ticket e entrar como prestador de serviço
 
@@ -189,8 +185,6 @@ encoded = "".join(line.strip()[::-1] for line in lines)
 print(base64.b64decode(encoded).decode().strip())
 ```
 
-Resposta: `THM{o84...}`
-
 ## 4. Cruzar a confiança com a AWS
 
 Use a audiência AWS encontrada nos outputs do deployment, no formato `api://...`, para pedir **outro token** com as credenciais temporárias do prestador de serviço. Acrescente `/.default` ao valor exato da audiência e use o mesmo script da etapa anterior:
@@ -229,8 +223,6 @@ aws s3 cp "s3://$BUCKET/backups/manifest.json" -
 aws s3 cp "s3://$BUCKET/town_ledger.txt.enc" ./town_ledger.txt.enc
 ```
 
-Resposta: `THM{d2c...}`
-
 ## 5. Restaurar a chave apagada no snapshot EBS
 
 O manifesto inclui mais de uma entrada; escolha a do volume `yeti-vault-backup` e use o campo `snapshotId` indicado nela. A permissão disponível é para a **EBS direct API** (`ListSnapshotBlocks` e `GetSnapshotBlock`); `ec2:DescribeSnapshots` pode estar bloqueada. O script [sq8_restore_ebs.py](scripts/sq8_restore_ebs.py) enumera os blocos, baixa cada bloco de 512 KiB e monta uma imagem esparsa, sem exigir a criação de um volume EC2:
@@ -259,7 +251,15 @@ Confira no texto restaurado a linha `Recovery confirmation`. As cinco provas seg
 
 Ao terminar, remova os arquivos temporários com tokens e credenciais da Kali e encerre a máquina do laboratório.
 
-Resposta: `THM{6sy...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is flag #1? | `THM{t4t...}` |
+| 1 | 2 | What is flag #2? | `THM{tsp...}` |
+| 1 | 3 | What is flag #3? | `THM{o84...}` |
+| 1 | 4 | What is flag #4? | `THM{d2c...}` |
+| 1 | 5 | What is flag #5? | `THM{6sy...}` |
 
 ## Arquivos auxiliares
 

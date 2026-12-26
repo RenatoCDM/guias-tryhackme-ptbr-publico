@@ -29,8 +29,6 @@ cat ~/flag1.txt
 
 Use o valor aceito pelo verificador no SSH. A primeira flag está no diretório pessoal de Marco.
 
-Resposta: `THM{...}`
-
 ## 2. Ler o banco de dados como `www-data`
 
 Marco pertence ao grupo `web-developers` e consegue gravar em `/var/www/html`, mas não pode ler `/var/www/admin.db` diretamente. Um arquivo PHP temporário executado pelo Apache permite obter uma cópia do banco. Crie o arquivo na sua máquina de ataque e envie-o pelo SSH:
@@ -56,8 +54,6 @@ su - curtis
 id
 cat ~/flag2.txt
 ```
-
-Resposta: `THM{...}`
 
 ## 3. Explorar a regra de `sudoedit`
 
@@ -99,4 +95,14 @@ rm -f /var/www/html/a/b/config.php /tmp/pig-root-editor.sh
 rmdir /var/www/html/a/b /var/www/html/a
 ```
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag 1 | `THM{MDg...}` |
+| 1 | 2 | Flag 2 | `THM{Y2Q...}` |
+| 1 | 3 | Root Flag | `THM{Mjc...}` |
+
+## Arquivos auxiliares
+
+- [pig-login-candidates.py](pig-login-candidates.py) - Gera candidatos de login para a autenticação.

@@ -38,6 +38,14 @@ grep -RIn 'THM{' repo --exclude-dir=.git
 
 Envie a flag encontrada na pergunta única e confirme 100% de progresso. Encerre a Lab Machine.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{byt...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

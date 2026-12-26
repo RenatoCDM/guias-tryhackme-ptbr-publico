@@ -73,3 +73,17 @@ Get-Content C:\PerfLogs\Admin\root.txt
 ```
 
 O arquivo `user.txt` contém a flag de usuário. A conta plantada vem da enumeração LDAP. Os dois arquivos `priv-esc` contêm as flags dos usuários privilegiados; `root.txt` encerra a sala. Copie cada valor integralmente, preservando maiúsculas, pontuação e os três pontos quando aparecerem.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | T2 - User flag | `THM{Gu3...}` |
+| - | 2 | T2 - conta plantada | `adm...` |
+| - | 3 | T2 - Privileged User's flag | `THM{0n-...}` |
+| - | 4 | T2 - Second Privileged User's flag | `THM{Wh4...}` |
+| - | 5 | T2 - Root flag | `THM{Cr0...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

@@ -58,8 +58,6 @@ strings -a -el dump-inicial.dmp | grep 'TDHA_LICENCE_KEY='
 
 O valor depois de `TDHA_LICENCE_KEY=` é a primeira prova. Insira apenas o valor da chave, sem o nome da variável, na pergunta correspondente da sala.
 
-Resposta: `THM{cr4...}`
-
 ## 3. Reconstruir o módulo principal e identificar o gatilho
 
 O dump também contém a DLL do serviço. O script `sq4_modules.py` lê o fluxo `ModuleListStream` do formato minidump e mostra o endereço base e o tamanho de cada módulo. O script `sq4_recover.py` reconstrói os bytes mapeados do módulo a partir dos fluxos de memória do dump. O `sq4_fix_pe.py` ajusta os ponteiros das seções para que `rabin2` reconheça a imagem recuperada:
@@ -187,7 +185,12 @@ Get-Content -LiteralPath "$env:USERPROFILE\Desktop\sq4_root_result.txt"
 
 O resultado esperado identifica `nt authority\system` e o arquivo `C:\Users\Administrator\Desktop\flag.txt`. Envie à segunda pergunta somente o valor que aparece após `FLAG=`.
 
-Resposta: `THM{4_d...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Chave recuperada do dump de memória | `THM{cr4...}` |
+| 1 | 2 | Prova de administrador do Windows | `THM{4_d...}` |
 
 ## Arquivos auxiliares
 

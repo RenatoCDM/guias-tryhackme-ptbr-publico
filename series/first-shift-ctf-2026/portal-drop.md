@@ -40,13 +40,33 @@ Em **Actions/Response**, escolha as ações que correspondem à evidência de ca
 
 | Alerta | Ações confirmadas |
 | --- | --- |
-| Suspicious File Write | Coletar e colocar `invoice.php` em quarentena; analisar a causa raiz |
+| Suspicious File Write | Coletar e colocar `<ARQUIVO_PHP_SINALIZADO>` em quarentena; analisar a causa raiz |
 | Shell Spawn | Encerrar o processo `bash`; bloquear o IPv4 sinalizado |
 | System Discovery | Bloquear domínio/IP sinalizado; isolar o host para DFIR; analisar a causa raiz |
 | Hands-On-Keyboard Root Activity | Contatar o usuário; revisar mudanças no Nginx; fechar como falso positivo se as ações forem aprovadas |
 
 O último alerta pertence a outro host e tem baixa confiança. Depois que o EDR confirmar todas as ações, copie a flag exibida e envie-a na pergunta final da sala.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the IP address that initiated the brute force on the CRM web portal? | `34....` |
+| 1 | 2 | How many successful and failed logins are seen in the logs? | `18,...` |
+| 1 | 3 | Following the brute force, which user-agent was used for the file upload? | `pyt...` |
+| 1 | 4 | What was the name of the suspicious file uploaded by the attacker? | `inv...` |
+| 1 | 5 | At what time did the attacker first invoke the uploaded script? | `202...` |
+| 1 | 6 | What is the first decoded command the attacker ran on the CRM? | `who...` |
+| 1 | 7 | Based on the attacker’s activity on the CRM, which MITRE ATT&CK Persistence sub-technique ID is most applicable? | `T15...` |
+| 1 | 8 | Which process image executes attacker commands received from the web? | `/us...` |
+| 1 | 9 | What command allowed the attacker to open a bash reverse shell? | `bas...` |
+| 1 | 10 | Which Linux user executes the entered malicious commands? | `www...` |
+| 1 | 11 | What sensitive CRM configuration file did the attacker access? | `/et...` |
+| 1 | 12 | Which domain was used to exfiltrate the CRM portal database? | `por...` |
+| 1 | 13 | What flag do you get after completing all 12 EDR response actions? | `THM{p0r...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice First Shift](README.md)

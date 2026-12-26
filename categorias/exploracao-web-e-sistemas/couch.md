@@ -2,7 +2,7 @@
 
 - Sala: [TryHackMe — Couch](https://tryhackme.com/room/couch)
 - Categoria: exploração web e sistemas
-- Técnicas: CouchDB exposto, credenciais em JSON, SSH e API Docker local.
+- Técnicas: banco documental exposto, credenciais em JSON, SSH e API Docker local.
 
 ## Enumeração
 
@@ -11,10 +11,10 @@ Inicie somente a Lab Machine e use a Kali local conectada à VPN. Varra todas as
 ```sh
 nmap -sV -p- <IP>
 curl -s http://<IP>:5984/
-curl -s http://<IP>:5984/_all_dbs
+curl -s 'http://<IP>:5984/<ROTA_DE_LISTAGEM>'
 ```
 
-A resposta da raiz da API identifica o produto e a versão. A interface de administração está em `/_utils`, e `/_all_dbs` lista os bancos. Inspecione o banco de dados com nome sugestivo e inclua os documentos na resposta:
+A resposta da raiz da API identifica o produto e a versão. Consulte a documentação dessa versão e enumere os endpoints de administração e listagem de bancos; seus caminhos são perguntas da sala. Depois, inspecione o banco de dados com nome sugestivo e inclua os documentos na resposta:
 
 ```sh
 curl -s 'http://<IP>:5984/secret/_all_docs?include_docs=true'
@@ -41,4 +41,22 @@ O daemon Docker executa com privilégios de root e faz a montagem do sistema do 
 
 ## Referência
 
-- [Relato sobre CouchDB e Docker na sala Couch](https://doce.sh/blog/tryhackme-couch)
+- [Relato sobre o banco e Docker na sala Couch](https://doce.sh/blog/tryhackme-couch)
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Quantas portas abertas? | `...` |
+| - | 2 | Sistema de banco de dados? | `Cou...` |
+| - | 3 | Porta do banco de dados? | `59...` |
+| - | 4 | Versão do banco de dados? | `1.6...` |
+| - | 5 | Caminho da ferramenta web de administração? | `_ut...` |
+| - | 6 | Caminho para listar os bancos? | `_al...` |
+| - | 7 | Credenciais encontradas? | `ate...` |
+| - | 8 | user.txt | `THM{1ns...}` |
+| - | 9 | root.txt | `THM{RCE...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

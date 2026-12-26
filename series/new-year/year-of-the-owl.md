@@ -26,8 +26,6 @@ Get-Content C:\Users\Jareth\Desktop\user.txt
 
 O `whoami` deve confirmar `year-of-the-owl\jareth`.
 
-Resposta: `THM{...}`
-
 ## 3. Recuperar os backups na Lixeira
 
 Na sessão WinRM, procure arquivos de Registro apagados:
@@ -89,4 +87,13 @@ Get-Content C:\Users\Administrator\Desktop\admin.txt
 
 O `whoami` deve mostrar `year-of-the-owl\administrator`.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | User Flag | `THM{Y2I...}` |
+| 1 | 2 | Admin Flag | `THM{YWF...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

@@ -39,3 +39,33 @@ curl -sS -X POST -d 'button1=button1&button2=button2&button3=button3&submit=subm
 ```
 
 Faça as submissões com alguns segundos de intervalo e confira **Correct Answer** para cada egg. Depois da tela de conclusão em 100%, encerre a Lab Machine e remova eventuais arquivos temporários da análise.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | nota do autor | Sem resposta; clique em **Check** |
+| - | 1 | Easter 1 | `THM{4u7...}` |
+| - | 2 | Easter 2 | `THM{f4l...}` |
+| - | 3 | Easter 3 | `THM{y0u...}` |
+| - | 4 | Easter 4 | `THM{1nj...}` |
+| - | 5 | Easter 5 | `THM{wh4...}` |
+| - | 6 | Easter 6 | `THM{l37...}` |
+| - | 7 | Easter 7 | `THM{w3l...}` |
+| - | 8 | Easter 8 | `THM{h3y...}` |
+| - | 9 | Easter 9 | `THM{60n...}` |
+| - | 10 | Easter 10 | `THM{50r...}` |
+| - | 11 | Easter 11 | `THM{366...}` |
+| - | 12 | Easter 12 | `THM{h1d...}` |
+| - | 13 | Easter 13 | `THM{1_c...}` |
+| - | 14 | Easter 14 | `THM{d1r...}` |
+| - | 15 | Easter 15 | `THM{ju5...}` |
+| - | 16 | Easter 16 | `THM{73m...}` |
+| - | 17 | Easter 17 | `THM{j5_...}` |
+| - | 18 | Easter 18 | `THM{70n...}` |
+| - | 19 | Easter 19 | `THM{700...}` |
+| - | 20 | Easter 20 | `THM{17_...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

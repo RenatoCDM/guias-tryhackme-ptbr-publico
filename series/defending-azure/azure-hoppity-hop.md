@@ -69,6 +69,13 @@ python3 /tmp/hoppity_hop.py
 
 Se usar a AttackBox sem clonar o repositório, copie o conteúdo do script para `/tmp/hoppity_hop.py` na `LinuxVM` usando um editor de texto. Confira a saída da execução remota e envie a flag à tarefa 2. Encerre a instância em **Cloud Details > Leave Lab**.
 
-## Resposta da tarefa 2
+## Perguntas e respostas mascaradas
 
-Resposta: `THM{...}` (flag lida em `/home/tyler/flag.txt`)
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | I have initiated the challenge deployment. | Pendente |
+| 2 | 1 | What is the flag? | Pendente |
+
+## Arquivos auxiliares
+
+- [hoppity_hop.py](scripts/hoppity_hop.py) - Reproduz o caminho de permissões entre os recursos Azure.

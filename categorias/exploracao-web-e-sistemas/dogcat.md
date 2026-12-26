@@ -14,3 +14,16 @@ Sala: [dogcat](https://tryhackme.com/room/dogcat) · Categoria: Challenge
 5. Execute `sudo -l` e observe a permissão de `/usr/bin/env`. Use `sudo env /bin/sh` para virar root **dentro do contêiner** e leia a terceira flag em `/root`.
 6. Confirme o ambiente com `/.dockerenv` ou `/proc/1/cgroup`. Examine `/opt/backups/backup.sh`: o arquivo é gravável a partir do contêiner e executado periodicamente pelo host. Substitua temporariamente seu conteúdo por um callback para a Kali, inicie um listener e espere a execução agendada. O shell recebido pertence ao host, onde está a quarta flag em `/root/flag4.txt`.
 7. Encerre a máquina e elimine artefatos locais depois da coleta.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | What is flag 1? | `THM{Th1...}` |
+| - | 2 | What is flag 2? | `THM{LF1...}` |
+| - | 3 | What is flag 3? | `THM{D1f...}` |
+| - | 4 | What is flag 4? | `THM{esc...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

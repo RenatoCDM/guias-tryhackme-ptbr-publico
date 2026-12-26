@@ -33,8 +33,31 @@ Entre por FTP com a credencial descoberta. Prepare um shell reverso PHP para o I
 nc -lvnp <PORTA>
 ```
 
-No shell recebido, confirme o usuário com `whoami`. Se necessário, crie um TTY com Python. Troque para a conta FTP usando a senha atual, verifique `sudo -l` e execute apenas a elevação permitida pela configuração do laboratório. Leia `flag.txt` no diretório do projeto sob `/root` e envie o valor encontrado na última pergunta. Encerre a Lab Machine após a confirmação de 100%.
+No shell recebido, confirme a identidade com `id`. O comando enviado pelo invasor no PCAP é uma pergunta da sala: leia-o no fluxo TCP reconstituído antes de responder. Se necessário, crie um TTY com Python. Troque para a conta FTP usando a senha atual, verifique `sudo -l` e execute apenas a elevação permitida pela configuração do laboratório. Leia `flag.txt` no diretório do projeto sob `/root` e envie o valor encontrado na última pergunta. Encerre a Lab Machine após a confirmação de 100%.
 
 ## Referência complementar
 
 - [Análise de h4cked no aldeid](https://www.aldeid.com/wiki/TryHackMe-h4cked) — sequência do PCAP e do acesso Linux.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Serviço alvo | `F...` |
+| - | 2 | Ferramenta de força bruta | `Hyd...` |
+| - | 3 | Nome de usuário | `jen...` |
+| - | 4 | Senha no PCAP | `pas...` |
+| - | 5 | Diretório FTP após o login | `/va...` |
+| - | 6 | Nome do backdoor | `she...` |
+| - | 7 | URL do backdoor | `htt...` |
+| - | 8 | Comando após o shell reverso | `who...` |
+| - | 9 | Hostname | `wi...` |
+| - | 10 | Comando para abrir TTY | `pyt...` |
+| - | 11 | Comando para obter shell root | `sud...` |
+| - | 12 | Projeto no GitHub | `Rep...` |
+| - | 13 | Tipo do backdoor | `roo...` |
+| - | 14 | flag.txt | `ebc...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

@@ -49,3 +49,34 @@ gpg --batch --pinentry-mode loopback --passphrase '<FRASE_RECUPERADA>' --decrypt
 O bilhete do FTP indica o armário escondido. Destranque a página com a chave do capacete, examine seus links e código fonte e recupere os documentos que explicam o acesso SSH. As pistas de usuário e senha estão separadas; leia ambas antes de tentar o login. Na sessão SSH, procure a prova do usuário e enumere permissões com `sudo -l`, arquivos em `/home` e scripts acessíveis. Siga a relação entre o usuário comprometido e o processo autorizado para alcançar a prova de root; confirme cada mudança com `id`.
 
 Responda às perguntas conforme coleta as provas, confira 100%, termine a Lab Machine e exclua imagens, ZIP, textos e artefatos temporários baixados para a análise.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | iniciar máquina | Sem resposta; clique em **Check** |
+| 1 | 2 | portas abertas | `...` |
+| 1 | 3 | nome da equipe | `STA...` |
+| 2 | 1 | emblema | `emb...` |
+| 2 | 2 | gazua | `loc...` |
+| 2 | 3 | partitura | `mus...` |
+| 2 | 4 | emblema dourado | `gol...` |
+| 2 | 5 | chave escudo | `shi...` |
+| 2 | 6 | gema azul | `blu...` |
+| 2 | 7 | usuário FTP | `hun...` |
+| 2 | 8 | senha FTP | `you...` |
+| 3 | 1 | diretório oculto | `/hi...` |
+| 3 | 2 | senha do arquivo criptografado | `pla...` |
+| 3 | 3 | chave capacete | `hel...` |
+| 4 | 1 | usuário SSH | `umb...` |
+| 4 | 2 | senha SSH | `T_v...` |
+| 4 | 3 | líder STARS Bravo | `Enr...` |
+| 5 | 1 | localização de Chris | `jai...` |
+| 5 | 2 | traidor | `wea...` |
+| 5 | 3 | senha do traidor | `sta...` |
+| 5 | 4 | forma definitiva | `Tyr...` |
+| 5 | 5 | flag root | `3c5...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

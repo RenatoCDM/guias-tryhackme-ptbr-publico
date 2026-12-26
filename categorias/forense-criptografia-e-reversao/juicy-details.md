@@ -22,7 +22,7 @@ No `access.log`, compare requisições repetidas à seção de avaliações dos 
 Leia a consulta SQL injetada até a cláusula `FROM Users`. As colunas selecionadas mostram quais dados de usuário o invasor buscou. Depois, localize as requisições aos arquivos `.bak` e confirme os nomes em `vsftpd.log`. Nesse log, `OK LOGIN` identifica o tipo de conta usada para recuperar arquivos. Por fim, em `auth.log`, procure `Accepted password` e `session opened` para determinar o serviço de shell e a conta utilizada.
 
 ```bash
-grep -E 'reviews|/rest/user/login|UNION|/ftp/' access.log | less
+grep -E 'reviews|POST|UNION|/ftp/' access.log | less
 grep -E 'OK LOGIN|DOWNLOAD' vsftpd.log
 grep -E 'Accepted password|session opened' auth.log
 ```
@@ -32,3 +32,26 @@ Envie as respostas uma por vez e confirme 100%. Remova o ZIP temporário após e
 ## Referência complementar
 
 - [Análise de Juicy Details por Tanishq Chaudhary](https://chaudhary1337.github.io/p/tryhackme-juicy-details-writeup/) — explica como correlacionar os três logs.
+
+Para ordenar as ferramentas, confira o primeiro registro de cada User-Agent no ZIP; análises externas podem divergir. A conta do serviço de transferência também pode aparecer abreviada em alguns registros: use o formato exibido nos artefatos da sua instância.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | 1 - Are you ready? | `I a...` |
+| 2 | 1 | Ferramentas na ordem de ocorrência | `nma...` |
+| 2 | 2 | Endpoint de brute force | `/re...` |
+| 2 | 3 | Endpoint de SQL injection | `/re...` |
+| 2 | 4 | Parâmetro da SQL injection | `...` |
+| 2 | 5 | Endpoint de recuperação de arquivos | `/f...` |
+| 3 | 1 | Seção usada para coletar emails | `pro...` |
+| 3 | 2 | Login após brute force | `Yay...` |
+| 3 | 3 | Informação extraída por SQL injection | `ema...` |
+| 3 | 4 | Arquivos visados | `www...` |
+| 3 | 5 | Serviço e conta para obter arquivos | `ftp...` |
+| 3 | 6 | Serviço e conta para obter shell | `ssh...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

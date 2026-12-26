@@ -41,3 +41,20 @@ O relatório `.csv.enc` fica em `Users\<usuario>\Documents` da imagem montada. D
 ## 4. Conferência
 
 Responda às sete perguntas na ordem dos artefatos: remetente, arquivo iniciador, URL, SHA-256, conta local, chave e flag. Confira o progresso de 100% e encerre a Lab Machine.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Mark as complete | `Con...` |
+| 2 | 1 | What email address sent the technical assessment? | `eca...` |
+| 2 | 2 | Which file contains the command responsible for initiating the compromise? | `Tec...` |
+| 2 | 3 | What is the full URL used to download the executable payload? | `htt...` |
+| 2 | 4 | What is the SHA-256 hash of the executable payload? | `7d2...` |
+| 2 | 5 | Which local account does the payload attempt to add to the Administrators group? | `sup...` |
+| 2 | 6 | What encryption key was used to protect the report? | `1NT...` |
+| 2 | 7 | What is the flag? | `THM{H3y...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

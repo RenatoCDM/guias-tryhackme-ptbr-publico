@@ -16,9 +16,9 @@ No ambiente de desenvolvimento, varie `customer_id` e leia o campo `ssn` do regi
 
 ## XSS e redirecionamentos
 
-Teste os contextos antes de montar os payloads. O parâmetro `error` da página de marketing aparece no HTML; `name` de `/product` alcança o elemento `<title>`; `q` na busca entra em uma variável JavaScript e num atributo do formulário; `discount` aparece no produto; e o texto de uma devolução é incluído dentro de `<textarea>`. Feche o contexto correspondente antes de inserir um marcador benigno, como `alert(1)`. O cabeçalho `User-Agent` de uma compra pode reaparecer na página do pedido, produzindo XSS armazenado. Examine também o título H1 da página de erro.
+Teste os contextos antes de montar os payloads. No HTML da página de marketing, da busca, do produto e da devolução, identifique os parâmetros e elementos em que a entrada reaparece. Anote os nomes pedidos na sala antes de montar o payload. Feche o contexto correspondente e insira um marcador benigno, como `alert(1)`. Na página do pedido, confira qual cabeçalho da requisição de compra reaparece no HTML e pode produzir XSS armazenado. Examine também o título H1 da página de erro.
 
-Para redirecionamentos, teste `/?r=<URL>` e `redirect_url` no fluxo de endereços da conta. Inspecione o cabeçalho `Location` sem seguir a resposta automaticamente:
+Para redirecionamentos, teste os parâmetros encontrados no formulário e no fluxo de endereços da conta. Inspecione o cabeçalho `Location` sem seguir a resposta automaticamente:
 
 ```bash
 curl -i -H 'Host: nahamstore.thm' 'http://<IP>/?r=https://example.org'
@@ -26,7 +26,7 @@ curl -i -H 'Host: nahamstore.thm' 'http://<IP>/?r=https://example.org'
 
 ## CSRF e IDOR
 
-Compare os formulários de `/account/settings/email` e `/account/settings/password`. O primeiro inclui `csrf_protect`, mas a validação aceita a solicitação sem esse campo; a proteção de outro formulário usa apenas codificação Base64. Anote o URL da ação sem proteção, o nome do campo removível e a codificação observada.
+Compare os formulários de `/account/settings/email` e `/account/settings/password`. O primeiro inclui um campo de proteção cuja remoção ainda deixa a solicitação passar; a proteção de outro formulário usa apenas codificação Base64. Anote o URL da ação sem proteção, o nome do campo removível e a codificação observada.
 
 O parâmetro `address_id` enviado a `/basket` aceita identificadores de outras contas. Varie o número até encontrar o endereço em Nova York e leia a primeira linha. Para pedidos, o PDF é gerado por `POST /pdf-generator` com `what=order&id=<ID>`; teste o identificador de outro pedido e a combinação com `user_id` para verificar a falha de autorização. Extraia data e hora do PDF.
 
@@ -53,3 +53,37 @@ O painel administrativo na porta 8000 edita a página de marketing. Um pequeno t
 `/product?id=` concatena o ID em SQL. Determine o número de colunas com `ORDER BY`, identifique a coluna exibida por `UNION SELECT` e consulte `sqli_one.flag` no banco `nahamstore`. O campo `order_number` de `POST /returns` tem uma SQLi cega: compare condições verdadeiras e falsas, ou grave uma requisição válida para `sqlmap -r`, limitando a extração à tabela `sqli_two` e coluna `flag`.
 
 Confira as respostas de todas as tarefas até 100%, desligue a Lab Machine e remova arquivos XLSX, DTDs e capturas temporários.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 2 | 1 | Entendeu a configuração | `I u...` |
+| 3 | 1 | SSN de Jimmy Jones | `521...` |
+| 4 | 1 | URL vulnerável a XSS | `htt...` |
+| 4 | 2 | Cabeçalho para XSS persistente | `Use...` |
+| 4 | 3 | Tag HTML na página do produto | `tit...` |
+| 4 | 4 | Variável JavaScript | `sea...` |
+| 4 | 5 | Parâmetro oculto da página inicial | `...` |
+| 4 | 6 | Tag HTML na página de devoluções | `tex...` |
+| 4 | 7 | Valor da tag H1 | `Pag...` |
+| 4 | 8 | Outro parâmetro oculto | `dis...` |
+| 5 | 1 | Primeiro parâmetro de open redirect | `...` |
+| 5 | 2 | Segundo parâmetro de open redirect | `red...` |
+| 6 | 1 | URL sem proteção CSRF | `htt...` |
+| 6 | 2 | Campo removível para contornar CSRF | `csr...` |
+| 6 | 3 | Codificação usada | `bas...` |
+| 7 | 1 | Primeira linha do endereço | `160...` |
+| 7 | 2 | Data e hora da ordem 3 | `22/...` |
+| 8 | 1 | Flag LFI | `{7e...` |
+| 9 | 1 | Cartão de Jimmy Jones | `519...` |
+| 10 | 1 | Flag XXE | `{9f...` |
+| 10 | 2 | Flag Blind XXE | `{d6...` |
+| 11 | 1 | Primeira flag RCE | `{b4...` |
+| 11 | 2 | Segunda flag RCE | `{93...` |
+| 12 | 1 | Primeira flag SQLi | `{d8...` |
+| 12 | 2 | Segunda flag SQLi (blind) | `{21...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

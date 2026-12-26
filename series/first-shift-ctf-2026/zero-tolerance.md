@@ -38,8 +38,29 @@ find . -type f \( -name 'Setup-BackupServer.ps1' -o -name 'sysbackup_*.dat' \)
 
 Valide cada resposta no TryHackMe. Encerre a Lab Machine e remova a cópia local dos artefatos ao terminar.
 
-Resposta: `THM{...}`
-
 Referência complementar: [análise de 0xOG](https://systemweakness.com/first-shift-ctf-zero-tolerance-tryhackme-de597acc0ea5).
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the hostname where the Initial Access occurred? | `JP-...` |
+| 1 | 2 | What MITRE subtechnique ID describes the initial code execution on the beachhead? | `T12...` |
+| 1 | 3 | What is the full path of the malicious file that led to Initial Access? | `C:\...` |
+| 1 | 4 | What is the full path to the LOLBin abused by the attacker for Initial Access? | `C:\...` |
+| 1 | 5 | What is the IP address of the attacker's Command & Control server? | `10....` |
+| 1 | 6 | What is the full path of the process responsible for the C2 beaconing? | `C:\...` |
+| 1 | 7 | What is the full path, modified for Persistence on the beachhead host? | `HKC...` |
+| 1 | 8 | What tool and parameter did the threat actor use for credential dumping? | `Inv...` |
+| 1 | 9 | The threat actor executed a command to evade defenses. What security parameter did they attempt to change? | `Dis...` |
+| 1 | 10 | The threat actor used a tool to execute remote commands on other machines. What is the process ID (PID) that executed the remote command? | `66...` |
+| 1 | 11 | At what time did the threat actor pivot from the beachhead to another system? | `202...` |
+| 1 | 12 | What is the full path of the PowerShell script used by the threat actor to collect data? | `C:\...` |
+| 1 | 13 | What are the first 4 file extensions targeted by this script for exfiltration? | `.ba...` |
+| 1 | 14 | What is the full path to the staged file containing collected files? | `C:\...` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice First Shift](README.md)

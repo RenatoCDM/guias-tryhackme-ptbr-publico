@@ -38,8 +38,6 @@ curl -s -b cookies.txt \
 
 O resultado aparece como `poolside`, seguido da primeira flag. Envie-a na pergunta de usuário.
 
-Resposta: `THM{...}`
-
 ## 3. Alcançar o processo de telemetria pelo Node Inspector
 
 Ainda pelo mesmo campo EJS, consulte `http://127.0.0.1:9229/json/list`. A porta 9229 está fechada externamente, mas responde a partir da própria máquina. A lista revela o `webSocketDebuggerUrl` de `processor.js`. O protocolo aceita o método `Runtime.evaluate`, que executa JavaScript no contexto de `pipelinesvc`.
@@ -70,6 +68,15 @@ Transfira o script à máquina por meio da SSTI, por exemplo codificando-o em Ba
 
 Envie a flag, confirme 100% de progresso e encerre a Lab Machine.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | `THM{w4r...}` |
+| 1 | 2 | What is the root flag? | `THM{r4w...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

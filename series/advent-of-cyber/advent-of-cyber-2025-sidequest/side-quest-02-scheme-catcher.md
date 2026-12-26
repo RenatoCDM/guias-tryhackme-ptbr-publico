@@ -33,8 +33,6 @@ strings -a latest/beacon.bin | less
 
 O binário contém uma seção de código que se decifra em tempo de execução. Com `readelf -S`, `objdump -d` e `gdb`, identifique a rotina que aplica XOR aos bytes da seção `.easter` e examine o resultado após a decifração. No fluxo de mensagens do executável aparece a primeira flag.
 
-Resposta: `THM{...}`
-
 ## 2. Seguir a trilha deixada pelo beacon
 
 As strings e as rotinas do `beacon.bin` indicam um caminho Web pouco evidente. Consulte esse caminho na aplicação do laboratório; ele contém `foothold.txt` e o arquivo ZIP do segundo estágio. Não use um scanner de diretórios como única fonte: o próprio binário fornece a pista.
@@ -49,8 +47,6 @@ checksec --file=server
 ```
 
 O `foothold.txt` entrega a segunda flag. O ZIP inclui o serviço vulnerável e as versões de `libc` e do carregador usadas pelo alvo, fundamentais para reproduzir os offsets da exploração.
-
-Resposta: `THM{...}`
 
 ## 3. Analisar a falha de heap
 
@@ -77,8 +73,6 @@ id
 cat user.txt
 ```
 
-Resposta: `THM{...}`
-
 ## 4. Alcançar o host a partir do contêiner
 
 Enumere os dispositivos e montagens. O contêiner concede privilégios suficientes para montar o sistema de arquivos do host, visível no laboratório como `/dev/nvme0n1p1`:
@@ -93,4 +87,15 @@ cat /mnt/host/root/root.txt
 
 O último arquivo contém a quarta flag. Envie as quatro respostas aos respectivos campos da sala, com alguns segundos entre submissões, e confira o progresso de 100%.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag hidden in the file? | `THM{Wel...}` |
+| 1 | 2 | What is the content of foothold.txt? | `THM{byp...}` |
+| 1 | 3 | What is the content of user.txt? | `THM{the...}` |
+| 1 | 4 | What is the content of root.txt? | `THM{fin...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

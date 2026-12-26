@@ -1,0 +1,29 @@
+name: Conferir formato dos guias
+
+on:
+  pull_request:
+    paths:
+      - 'categorias/**'
+      - 'series/**'
+      - 'guide-manifest.json'
+      - 'scripts/check-guide-format.py'
+      - '.github/workflows/guide-format.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'categorias/**'
+      - 'series/**'
+      - 'guide-manifest.json'
+      - 'scripts/check-guide-format.py'
+      - '.github/workflows/guide-format.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validar inventário e máscaras
+        run: python3 scripts/check-guide-format.py

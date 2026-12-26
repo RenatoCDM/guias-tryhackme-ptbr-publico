@@ -8,12 +8,12 @@ Inicie apenas a Lab Machine e use a Kali local conectada à VPN da TryHackMe. Va
 
 ```text
 search postgres
-use auxiliary/scanner/postgres/postgres_login
+use <MODULO_DE_LOGIN_ENCONTRADO>
 set RHOSTS <IP_DA_SALA>
 run
 ```
 
-Anote o par de credenciais aceito. Com ele, o módulo `auxiliary/admin/postgres/postgres_sql` executa `select version()` para confirmar a versão. O módulo `auxiliary/scanner/postgres/postgres_hashdump` lista hashes de usuários; conte apenas as linhas de usuários retornadas. `auxiliary/admin/postgres/postgres_readfile` permite ler um arquivo escolhido, como `/etc/passwd`, com a conta autenticada.
+Anote o par de credenciais aceito. Com ele, pesquise os módulos PostgreSQL por finalidade e escolha o de execução SQL para rodar `select version()`; escolha o de extração de hashes e conte apenas as linhas de usuários retornadas; por fim, escolha o de leitura de arquivos para consultar `/etc/passwd` com a conta autenticada. Copie os caminhos completos exibidos pelo `search` para as perguntas da sala.
 
 ## Execução e usuários locais
 
@@ -26,3 +26,25 @@ Envie os caminhos completos dos módulos sem abreviar, confirme 100% na sala e e
 ## Referência complementar
 
 - [Análise de Poster no aldeid](https://www.aldeid.com/wiki/TryHackMe-Poster) — detalha a enumeração PostgreSQL e o pivô para o usuário local.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | SGBD instalado | `pos...` |
+| - | 2 | Porta do SGBD | `54...` |
+| - | 3 | Introdução aos módulos Metasploit | Sem resposta; clique em **Check** |
+| - | 4 | Módulo de enumeração de credenciais | `aux...` |
+| - | 5 | Credenciais encontradas | `pos...` |
+| - | 6 | Módulo de execução SQL | `aux...` |
+| - | 7 | Versão PostgreSQL | `9.5...` |
+| - | 8 | Módulo de dump de hashes | `aux...` |
+| - | 9 | Quantidade de hashes | `...` |
+| - | 10 | Módulo de leitura de arquivos | `aux...` |
+| - | 11 | Módulo de execução de comandos | `exp...` |
+| - | 12 | user.txt | `THM{pos...}` |
+| - | 13 | root.txt | `THM{c0n...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

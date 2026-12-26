@@ -75,8 +75,6 @@ Use a senha recuperada com o usuário `admin` no painel Bolt em `http://rocket.t
 
 No Bolt, em **Configuration**, acrescente `php` a `accept_file_types` e `accept_media_types`. Em **File Management**, envie um PHP de conexão reversa configurado para `<KALI_IP>`, inicie o listener correspondente e visite `http://rocket.thm/files/<ARQUIVO>.php`. Confirme `id` e `hostname`: o usuário é `alvin` no host. Leia a primeira resposta em `/home/alvin/user.txt`.
 
-Resposta: `THM{9f8...}`
-
 ## 4. Capacidade do Ruby, AppArmor e flag de root
 
 Verifique as capacidades e o perfil AppArmor:
@@ -100,15 +98,13 @@ cat /root/root.txt
 
 A cópia final deve pertencer a root e manter o bit SUID. O `-p` preserva o EUID ao iniciar o bash. Remova os artefatos temporários do laboratório quando terminar.
 
-Resposta: `THM{661...}`
-
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | No answer needed | Sem resposta |
-| 2 | What is contained within the user.txt file? | `THM{9f8...}` |
-| 3 | What is contained within the root.txt file? | `THM{661...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | No answer needed | Sem resposta |
+| - | 1 | What is contained within the user.txt file? | `THM{9f8...}` |
+| - | 2 | What is contained within the root.txt file? | `THM{661...}` |
 
 ## Recursos
 

@@ -42,8 +42,6 @@ ss -lnt
 
 O último comando também mostra o Gitea somente em `127.0.0.1:3000`.
 
-Resposta: `THM{...}`
-
 ## 3. Acessar o Gitea interno
 
 Na sua máquina de ataque, mantenha um túnel SSH em execução:
@@ -88,4 +86,13 @@ ls -l /gitea/gitea/dog-bash
 
 O `id` deve mostrar `euid=0(root)` antes da flag. Encerre a Lab Machine quando terminar; a conta, o hook e o binário temporários pertencem somente a essa instância.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | User Flag | `THM{OTE...}` |
+| 1 | 2 | Root Flag | `THM{Mzl...}` |
+
+## Arquivos auxiliares
+
+- [dog-queue.py](dog-queue.py) - Processa a fila usada na exploração da sala.

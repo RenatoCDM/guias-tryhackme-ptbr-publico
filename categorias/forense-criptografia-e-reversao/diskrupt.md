@@ -47,20 +47,20 @@ Por fim, abra a raiz da partição FAT32 no FTK Imager, incluindo arquivos exclu
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | What are the corrupted bytes in the boot sector that caused the disk to be damaged? | `AC...` |
-| 2 | What are the bytes representing the total sector of the second partition? (Little Endian) | `0x0...` |
-| 3 | What is the size of the first partition in GB? | `30....` |
-| 4 | What is the size of the second partition in GB? | `9....` |
-| 5 | In the NTFS partition, when was the text file related to the password created on the system? | `202...` |
-| 6 | What is the full name of the sensitive pdf document accessed on this disk? | `Qua...` |
-| 7 | When this file was first found on this disk? | `202...` |
-| 8 | What is the entry number of the directory in the Journal that was created and then deleted for exfiltration purposes on the disk? | `163...` |
-| 9 | What is the starting offset of the first zip file found after the offset 4E7B00000? | `4E7...` |
-| 10 | What is the ending offset of the zip file? | `4E7...` |
-| 11 | What is the flag hidden within the file inside the zip file? | `FLA...` |
-| 12 | In the FAT32 partition, a tool related to the disk wiping was installed and then deleted. Can you find the name of that executable? | `dis...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What are the corrupted bytes in the boot sector that caused the disk to be damaged? | `AC...` |
+| 1 | 2 | What are the bytes representing the total sector of the second partition? (Little Endian) | `0x0...` |
+| 1 | 3 | What is the size of the first partition in GB? | `30....` |
+| 1 | 4 | What is the size of the second partition in GB? | `9....` |
+| 1 | 5 | In the NTFS partition, when was the text file related to the password created on the system? | `202...` |
+| 1 | 6 | What is the full name of the sensitive pdf document accessed on this disk? | `Qua...` |
+| 1 | 7 | When this file was first found on this disk? | `202...` |
+| 1 | 8 | What is the entry number of the directory in the Journal that was created and then deleted for exfiltration purposes on the disk? | `163...` |
+| 1 | 9 | What is the starting offset of the first zip file found after the offset 4E7B00000? | `4E7...` |
+| 1 | 10 | What is the ending offset of the zip file? | `4E7...` |
+| 1 | 11 | What is the flag hidden within the file inside the zip file? | `FLA...` |
+| 1 | 12 | In the FAT32 partition, a tool related to the disk wiping was installed and then deleted. Can you find the name of that executable? | `dis...` |
 
 ## Arquivos auxiliares
 

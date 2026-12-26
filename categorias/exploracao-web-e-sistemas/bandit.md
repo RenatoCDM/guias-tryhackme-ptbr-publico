@@ -82,8 +82,6 @@ cat ~/flag.txt
 
 Anote a flag de usuário, preservando pontuação e maiúsculas.
 
-Resposta: `THM{ALL...}`
-
 ## 4. Atravessar para o Windows por WinRM
 
 O arquivo `/etc/hosts` do Linux aponta `bandit.corp` para o host Windows. A porta 5985 oferece WinRM. O Linux já possui `pwsh` e a biblioteca WSMan necessária. Na nossa Kali, `pwsh` não tinha essa biblioteca, por isso executamos os comandos **dentro do SSH de `safeadmin`**.
@@ -121,7 +119,12 @@ Remove-PSSession $s
 
 O conteúdo aparece na mensagem de erro de `Select-Object`, porque a função tenta tratar o resultado como nome de propriedade. Remova o script PHP de teste e qualquer script temporário criado no host ao terminar.
 
-Resposta: `THM{FUL...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | `THM{ALL...}` |
+| 1 | 2 | What is the root flag? | `THM{FUL...}` |
 
 ## Arquivos auxiliares
 

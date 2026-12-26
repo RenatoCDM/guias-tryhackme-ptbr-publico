@@ -16,8 +16,6 @@ curl -s --data-urlencode 'host=127.0.0.1; id; cat /home/web/user.txt' \
 
 O ponto e vírgula faz o servidor executar comandos depois do `ping`, sob a conta `web`. A primeira flag aparece em `/home/web/user.txt`.
 
-Resposta: `THM{...}`
-
 ## 2. Identificar os serviços internos
 
 O mesmo canal de comandos alcança serviços que escutam apenas no loopback do alvo. Consulte as portas e os endpoints abaixo:
@@ -45,6 +43,15 @@ curl -s -X POST 'http://127.0.0.1:9000/jobs/export' \
 
 Se usar o primeiro canal Web, passe esse `curl` inteiro como parte do valor de `host`, com as aspas devidamente protegidas. No teste, a resposta de `/jobs/export` mostrou `uid=0(root)` e a flag de `/root/root.txt`. Envie a segunda resposta, confirme 100%, remova a chave SSH temporária que acrescentou (caso tenha usado esse caminho) e encerre a Lab Machine.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | `THM{n0_...}` |
+| 1 | 2 | What is the root flag? | `THM{tr4...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

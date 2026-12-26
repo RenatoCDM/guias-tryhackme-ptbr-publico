@@ -63,4 +63,12 @@ sqlite3 /tmp/valenfind_leak.db \
 
 O arquivo deve ser reconhecido como banco **SQLite format 3**. Na tabela `users`, o campo `address` de `cupid` contém a flag. Insira o valor exibido na tarefa do TryHackMe.
 
-Resposta: `THM{v1b...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Flag final | `THM{v1b...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.

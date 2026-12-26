@@ -59,6 +59,12 @@ Envie apenas a flag encontrada na pergunta da tarefa 1. Confirme que a sala foi 
 
 Flag: `THM{Zer...}` (valor de `flag.txt`).
 
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | flag is in the format THM{} | `THM{Zer...}` |
+
 ## Arquivos auxiliares
 
 | Arquivo | Finalidade |

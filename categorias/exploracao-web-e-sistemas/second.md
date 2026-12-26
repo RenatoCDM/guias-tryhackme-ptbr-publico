@@ -91,10 +91,10 @@ Quando o processo enviar o login, procure a senha nos campos da requisição ou 
 
 ## Perguntas e respostas mascaradas
 
-| Pergunta | Resposta mascarada |
-| --- | --- |
-| What is the user flag? | `THM{WaF...}` |
-| What is the root flag? | `THM{M1n...}` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the user flag? | `THM{WaF...}` |
+| 1 | 2 | What is the root flag? | `THM{M1n...}` |
 
 ## Arquivos auxiliares
 

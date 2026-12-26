@@ -18,3 +18,19 @@ Sala: [Hamlet](https://tryhackme.com/room/hamlet) · Categoria: Challenge
 
 7. No contêiner, enumere SUID. `cat` possui privilégio que permite ler `/etc/shadow`; extraia o hash `yescrypt` (`$y$`) de root e tente `john --format=crypt --wordlist=... HASH`. Com a senha, acesse root no contêiner. As quarta e quinta flags estão em `/stage/flag` e `/root/.flag`.
 8. Examine os dispositivos de bloco do host visíveis no contêiner. A configuração permite montar o sistema de arquivos do host, por exemplo em `/mnt/host`, e localizar a sexta flag em `/root/flag`. Confira o dispositivo correto com `ls -la /dev` antes de montar. Desmonte e encerre a Lab Machine ao terminar.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Michael | `vns...` |
+| - | 2 | Flag 1 | `THM{1_m...}` |
+| - | 3 | Flag 2 | `THM{2_o...}` |
+| - | 4 | Flag 3 | `THM{3_i...}` |
+| - | 5 | Flag 4 | `THM{4_t...}` |
+| - | 6 | Flag 5 | `THM{5_m...}` |
+| - | 7 | Flag 6 | `THM{6_t...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

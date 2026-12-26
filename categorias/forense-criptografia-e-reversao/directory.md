@@ -9,3 +9,18 @@ Sala: [Directory](https://tryhackme.com/room/directorydfirroom) · Categoria: Ch
 5. Quebre o hash com `hashcat -m 18200 -a 0 HASH /usr/share/wordlists/rockyou.txt` ou John com formato apropriado. Guarde a senha encontrada apenas no ambiente de análise.
 6. Identifique os fluxos de WinRM na porta 5985. No Wireshark, configure a senha NTLM em **Preferences → Protocols → NTLMSSP** e observe a chave de sessão derivada da autenticação. O tráfego `multipart/encrypted` ainda requer decodificação do conteúdo NTLM selado: derive com MD5 as chaves de selagem cliente→servidor e servidor→cliente a partir da chave de sessão exportada e das constantes NTLMv2; para cada direção e conexão TCP, mantenha um fluxo RC4 contínuo e avance também os bytes usados no checksum da assinatura. Reordene os fragmentos PowerShell remotos e leia os comandos executados.
 7. Anote o segundo e o terceiro comandos na ordem observada, preservando barras invertidas e o formato separado por vírgula. Procure, no mesmo fluxo decifrado, a criação da nota na área de trabalho para obter a flag. Apague o PCAP e os arquivos de hash temporários após a análise.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Portas observadas | `53,...` |
+| - | 2 | Conta de domínio | `DIR...` |
+| - | 3 | Hash | `556...` |
+| - | 4 | Senha | `Pas...` |
+| - | 5 | Comandos de exportação | `reg...` |
+| - | 6 | Flag | `THM{Ya_...}` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

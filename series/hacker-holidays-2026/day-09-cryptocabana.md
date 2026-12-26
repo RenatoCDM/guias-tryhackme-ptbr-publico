@@ -62,6 +62,14 @@ for version in versions:
 
 Leia também os valores atuais de `key-shard-1` e `key-shard-3`. Concatene os três fragmentos na ordem numérica, usando a versão **antiga** do segundo. Envie a flag resultante e confirme 100% na sala.
 
-Resposta: `THM{...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the flag? | `THM{n0t...}` |
+
+## Arquivos auxiliares
+
+Este guia não exige arquivos auxiliares do repositório.
 
 [Voltar ao índice Hacker Holidays 2026](README.md)

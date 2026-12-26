@@ -80,10 +80,10 @@ Se a shell ainda mostrar a identidade anterior, confira o nome exato do token e 
 
 ## Perguntas e respostas mascaradas
 
-| # | Pergunta | Resposta mascarada |
-| --- | --- | --- |
-| 1 | user.txt | `thm...` |
-| 2 | root.txt | `thm...` |
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | user.txt | `thm...` |
+| - | 2 | root.txt | `thm...` |
 
 ## Arquivos auxiliares
 

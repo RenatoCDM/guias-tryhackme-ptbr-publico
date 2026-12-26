@@ -21,3 +21,34 @@ ffmpeg -i task9.mp4 -vn audio.mp3
 ```
 
 Crie `quadros/` antes do primeiro comando. A trilha de áudio é opcional. Compare o nome encontrado no mapa com a fachada e a localização retratada. Envie as respostas somente após essa verificação e confira 100% na sala. O guia omite nomes, contatos e flags completos.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | 1 - Formato da flag | `sl{...` |
+| - | 2 | 2 - Rua da imagem | `sl{...` |
+| - | 3 | 3 - Cidade da estação | `sl{...` |
+| - | 4 | 3 - Estação | `sl{...` |
+| - | 5 | 3 - Ano de abertura | `sl{...` |
+| - | 6 | 3 - Número de plataformas | `sl{...` |
+| - | 7 | 4 - Edifício | `sl{...` |
+| - | 8 | 4 - País | `sl{...` |
+| - | 9 | 4 - Cidade | `sl{...` |
+| - | 10 | 5 - Cidade do café | `sl{...` |
+| - | 11 | 5 - Rua do café | `sl{...` |
+| - | 12 | 5 - Telefone | `sl{...` |
+| - | 13 | 5 - Email | `sl{...` |
+| - | 14 | 5 - Sobrenome do proprietário | `sl{...` |
+| - | 15 | 6 - Restaurante | `sl{...` |
+| - | 16 | 6 - Editor da Bon Appétit | `sl{...` |
+| - | 17 | 7 - Nome da estátua | `sl{...` |
+| - | 18 | 7 - Fotógrafa | `sl{...` |
+| - | 19 | 8 - Personagem da estátua | `sl{...` |
+| - | 20 | 8 - Local da estátua | `sl{...` |
+| - | 21 | 8 - Edifício em frente | `sl{...` |
+| - | 22 | 9 - Hotel | `sl{...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.

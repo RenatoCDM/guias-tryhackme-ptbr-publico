@@ -41,8 +41,6 @@ python3 scripts/sq9_ldexec.py "$TARGET" sq9_ldexec.so sq9_cmd.txt
 
 Confirme o usuário retornado por `id` e guarde a senha do entrypoint apenas durante a execução do laboratório. `/readflag` é um binário SUID da instância que imprime a primeira flag; `/flag.txt` contém o mesmo valor. O helper e os arquivos temporários desaparecem quando a Lab Machine reinicia, então repita a criação do cookie se renovar a instância.
 
-Resposta: `THM{ch4...}`
-
 ## Segunda flag: Fleet Registry e JSON no diagnóstico
 
 O Fleet Registry fica em `10.10.10.2:8080`, na rede interna da primeira máquina. A Kali não alcança esse endereço diretamente. O binário `pb-fleet-syncd` da primeira máquina faz uma chamada de saúde ao Fleet com o usuário `svc_waf`; o corpo desse pedido e a senha definida no `/entrypoint.sh` permitiram autenticar uma sessão no serviço. A página do Fleet aponta para `/api/diagnostics`.
@@ -66,8 +64,6 @@ python3 scripts/sq9_fleet_registry.py --box1 "http://${TARGET}/pb_exec.php"
 ```
 
 Confirme que a resposta do serviço retornou a flag no campo `service_name`. Se o login falhar, releia a senha da **instância atual**; a renovação da Lab Machine remove o helper e exige refazer a primeira etapa.
-
-Resposta: `THM{c0n...}`
 
 ## Terceira flag: SecurityAccess no gateway CAN
 
@@ -96,7 +92,13 @@ python3 scripts/sq9_can_gateway.py \
 
 Verifique as mensagens `UNLOCKED level=1`, `UNLOCKED level=3` e a linha `FOUND`. Se houver `CONNECT_ERROR`, confira a rota e a permanência da primeira máquina; se houver `UNLOCK_FAILED`, abra nova conexão antes de tentar de novo.
 
-Resposta: `THM{d14...}`
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | What is the first flag? | `THM{ch4...}` |
+| 1 | 2 | What is the second flag? | `THM{c0n...}` |
+| 1 | 3 | What is the third flag? | `THM{d14...}` |
 
 ## Arquivos auxiliares
 

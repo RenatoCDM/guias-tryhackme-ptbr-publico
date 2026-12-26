@@ -14,3 +14,19 @@ Sala: [Watcher](https://tryhackme.com/room/watcher) · Categoria: Challenge
 5. Examine a pasta `jobs` de Toby e as tarefas cron. Um script executado como `mat` pode ser alterado por Toby. Use-o para obter acesso a Mat e ler a quinta flag.
 6. Como Mat, confira `sudo -l` e a aplicação Python que pode rodar como `will`. O script importa um módulo de um diretório gravável por Mat. Altere temporariamente o módulo para executar um comando sob Will e leia a sexta flag.
 7. Busque arquivos de backup acessíveis a Will. Um arquivo codificado em Base64 contém uma chave SSH privada; decodifique-a, ajuste as permissões e use-a para autenticar como root. Leia a sétima flag e encerre a VM.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| - | 1 | Flag 1 | `FLA...` |
+| - | 2 | Flag 2 | `FLA...` |
+| - | 3 | Flag 3 | `FLA...` |
+| - | 4 | Flag 4 | `FLA...` |
+| - | 5 | Flag 5 | `FLA...` |
+| - | 6 | Flag 6 | `FLA...` |
+| - | 7 | Flag 7 | `FLA...` |
+
+## Arquivos auxiliares
+
+Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
