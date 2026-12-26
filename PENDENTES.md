@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**379 challenges pendentes**: 227 gratuitos, 132 Premium e 20 MAX.
+**375 challenges pendentes**: 226 gratuitos, 129 Premium e 20 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -156,7 +156,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Ollie](https://tryhackme.com/room/ollie) | Pendente |
 | [Olympus](https://tryhackme.com/room/olympusroom) | Pendente |
 | [Opacity](https://tryhackme.com/room/opacity) | Pendente |
-| [Operation Endgame](https://tryhackme.com/room/operationendgame) | Pendente |
 | [Operation Slither](https://tryhackme.com/room/operationslitherIU) | Pendente |
 | [Oracle 9](https://tryhackme.com/room/oracle9) | Pendente |
 | [Overflow The Jackpot CTF](https://tryhackme.com/room/thm-ctf-jackpot-overflow) | Pendente |
@@ -330,10 +329,8 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Recruit](https://tryhackme.com/room/recruitwebchallenge) | Pendente |
 | [Res](https://tryhackme.com/room/res) | Pendente |
 | [Reset](https://tryhackme.com/room/resetui) | Pendente |
-| [Royal Router](https://tryhackme.com/room/hfb1royalrouter) | Pendente |
 | [Scripting](https://tryhackme.com/room/scripting) | Pendente |
 | [SeeTwo](https://tryhackme.com/room/seetworoom) | Pendente |
-| [Sequel Dump](https://tryhackme.com/room/hfb1sequeldump) | Pendente |
 | [Services](https://tryhackme.com/room/services) | Pendente |
 | [Shadow Trace](https://tryhackme.com/room/shadowtrace) | Pendente |
 | [Silent Monitor](https://tryhackme.com/room/silent-monitor) | Pendente |
@@ -349,7 +346,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Surfer](https://tryhackme.com/room/surfer) | Pendente |
 | [Tempest](https://tryhackme.com/room/tempestincident) | Pendente |
 | [Templates](https://tryhackme.com/room/templates) | Pendente |
-| [Temple](https://tryhackme.com/room/temple) | Pendente |
 | [Tempus Fugit Durius](https://tryhackme.com/room/tempusfugitdurius) | Pendente |
 | [The Clean Exit](https://tryhackme.com/room/thecleanexit) | Pendente |
 | [The Finance Trail](https://tryhackme.com/room/thefinancetrail) | Pendente |

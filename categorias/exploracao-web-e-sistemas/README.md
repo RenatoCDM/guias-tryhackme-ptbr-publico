@@ -45,6 +45,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Nax](nax.md) | Elementos químicos, Piet, Nagios XI e execução remota autenticada. |
 | [Ninja Skills](ninja-skills.md) | Busca de arquivos, metadados, regex IPv4, SHA-1 e permissões Linux. |
 | [One Piece](one-piece.md) | FTP anônimo, esteganografia, pistas web, cookies, decodificação e sudo/less. |
+| [Operation Endgame](operation-endgame.md) | Kerberoasting, BloodHound, GenericWrite, RDP e execução administrativa no AD. |
 | [Operation Reroute](operation-reroute.md) | BGP, prefixo mais específico, roteamento e captura de consultas DNS. |
 | [Plant Photographer](plant-photographer.md) | Traceback Flask, SSRF, leitura de arquivo local, PDF interno e console Werkzeug. |
 | [Poster](poster.md) | PostgreSQL exposto, módulos Metasploit, leitura de arquivos e sudo. |
@@ -57,6 +58,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Second](second.md) | SQL injection de segunda ordem, SSTI em Jinja2, `/etc/hosts` e captura de login HTTP. |
 | [Simple CTF](simple-ctf.md) | CMS Made Simple, SQL injection, quebra de hash, SSH e sudo/Vim. |
 | [Sweettooth Inc.](sweettooth-inc.md) | InfluxDB, JWT com segredo vazio, Docker API e acesso ao disco do host. |
+| [Temple](temple.md) | SSTI em Jinja2, execução no Flask e pipeline Logstash gravável. |
 | [Tokyo Ghoul](tokyo-ghoul.md) | FTP anônimo, steghide, Morse, LFI, John e escape de Python. |
 | [tomghost](tomghost.md) | Ghostcat no AJP, GPG, SSH e sudo/zip. |
 | [Tony the Tiger](tony-the-tiger.md) | JBoss, desserialização Java, CVE-2015-7501, `sudo find` e hash. |

@@ -9,6 +9,7 @@ Este repositório ajuda pessoas no Brasil a resolver as tarefas das salas do Try
 [Challenges pendentes](PENDENTES.md)
 
 - [Série Advent of Cyber](series/advent-of-cyber/README.md) - guias dos desafios de dezembro do TryHackMe, de 2019 a 2026, incluindo as Side Quests e a sala extra 25 Days of Cyber Security.
+- [Hackfinity Battle 2025](series/hackfinity-battle-2025/README.md) - desafios de IoT, forense, exploração web e criptografia do evento.
 - [Hacker Holidays 2026](series/hacker-holidays-2026/README.md) - desafios do resort Byte Lotus, com OSINT, aplicações web, nuvem, IA e forense.
 - [First Shift CTF 2026](series/first-shift-ctf-2026/README.md) - investigação de ameaças e incidentes em seis desafios de SOC.
 - [B2C2B 2026 Oct CTF](series/b2c2b-2026-oct-ctf/README.md) - investigação de imagem de disco e recuperação de dados cifrados.
