@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**385 challenges pendentes**: 232 gratuitos, 132 Premium e 21 MAX.
+**382 challenges pendentes**: 230 gratuitos, 132 Premium e 20 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -69,7 +69,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [CyberLens](https://tryhackme.com/room/cyberlensp6) | Pendente |
 | [Cyborg](https://tryhackme.com/room/cyborgt8) | Pendente |
 | [Dav](https://tryhackme.com/room/bsidesgtdav) | Pendente |
-| [Dave's Blog](https://tryhackme.com/room/davesblog) | Pendente |
 | [Day-O](https://tryhackme.com/room/dayo) | Pendente |
 | [Dead Endpoint](https://tryhackme.com/room/deadendpoint) | Pendente |
 | [Dear QA](https://tryhackme.com/room/dearqa) | Pendente |
@@ -188,7 +187,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Revenge](https://tryhackme.com/room/revenge) | Pendente |
 | [Road](https://tryhackme.com/room/road) | Pendente |
 | [Robots](https://tryhackme.com/room/robots) | Pendente |
-| [Rocket](https://tryhackme.com/room/rocket) | Pendente |
 | [SafeZone](https://tryhackme.com/room/safezone) | Pendente |
 | [Sea Surfer](https://tryhackme.com/room/seasurfer) | Pendente |
 | [Security Footage](https://tryhackme.com/room/securityfootage) | Pendente |
@@ -386,7 +384,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | --- | --- |
 | [CAPTCHApocalypse](https://tryhackme.com/room/captchapocalypse) | Pendente |
 | [DetectMare](https://tryhackme.com/room/detectmare) | Pendente |
-| [DiskFiltration](https://tryhackme.com/room/diskfiltration) | Pendente |
 | [ExfilNode](https://tryhackme.com/room/exfilnode) | Pendente |
 | [Extract](https://tryhackme.com/room/extract) | Pendente |
 | [Farewell](https://tryhackme.com/room/farewell) | Pendente |

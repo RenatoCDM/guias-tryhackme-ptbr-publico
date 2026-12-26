@@ -22,6 +22,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Crocc Crew](crocc-crew.md) | SMB, LDAP, Kerberoasting, delegação Kerberos, DCSync e WinRM. |
 | [CTF collection Vol.2](ctf-collection-vol-2.md) | Enumeração web, SQL injection, cabeçalhos HTTP, cookies, JavaScript e decodificação de dados. |
 | [CyberCrafted](cybercrafted.md) | Virtual hosts, SQLi, hash SHA-1, plugin Minecraft, SSH e GNU Screen. |
+| [Dave's Blog](daves-blog.md) | NoSQL injection, JWT, execução no Node.js, MongoDB e overflow em binário sudo. |
 | [dogcat](dogcat.md) | LFI, log poisoning, sudo/env e escape de contêiner via backup. |
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |
@@ -48,6 +49,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [RazorBlack](razorblack.md) | NFS, Kerberos, WinRM, SeBackupPrivilege e extração de hives. |
 | [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |
 | [Retro](retro.md) | IIS, WordPress, RDP, credencial em comentário e elevação no Windows. |
+| [Rocket](rocket.md) | Rocket.Chat, mongo-express, Bolt CMS, AppArmor e Ruby com `cap_setuid`. |
 | [RootMe](rootme.md) | Enumeração HTTP, bypass de extensão no upload e Python SUID. |
 | [Rubber Stamp](rubber-stamp.md) | IIS, exposição de machineKey, ViewState, AD CS e ESC1. |
 | [Second](second.md) | SQL injection de segunda ordem, SSTI em Jinja2, `/etc/hosts` e captura de login HTTP. |
