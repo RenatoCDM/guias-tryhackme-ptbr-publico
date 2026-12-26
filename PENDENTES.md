@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**391 challenges pendentes**: 234 gratuitos, 135 Premium e 22 MAX.
+**388 challenges pendentes**: 232 gratuitos, 134 Premium e 22 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -161,7 +161,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Olympus](https://tryhackme.com/room/olympusroom) | Pendente |
 | [Opacity](https://tryhackme.com/room/opacity) | Pendente |
 | [Operation Endgame](https://tryhackme.com/room/operationendgame) | Pendente |
-| [Operation Reroute](https://tryhackme.com/room/operationreroute) | Pendente |
 | [Operation Slither](https://tryhackme.com/room/operationslitherIU) | Pendente |
 | [Oracle 9](https://tryhackme.com/room/oracle9) | Pendente |
 | [Overflow The Jackpot CTF](https://tryhackme.com/room/thm-ctf-jackpot-overflow) | Pendente |
@@ -171,7 +170,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Peak Hill](https://tryhackme.com/room/peakhill) | Pendente |
 | [Phantom Fob](https://tryhackme.com/room/phantomfob) | Pendente |
 | [Pickle Rick](https://tryhackme.com/room/picklerick) | Pendente |
-| [Plant Photographer](https://tryhackme.com/room/plantphotographer) | Pendente |
 | [Plotted-EMR](https://tryhackme.com/room/plottedemr) | Pendente |
 | [Plotted-LMS](https://tryhackme.com/room/plottedlms) | Pendente |
 | [Plotted-TMS](https://tryhackme.com/room/plottedtms) | Pendente |
@@ -340,7 +338,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Reset](https://tryhackme.com/room/resetui) | Pendente |
 | [Royal Router](https://tryhackme.com/room/hfb1royalrouter) | Pendente |
 | [Scripting](https://tryhackme.com/room/scripting) | Pendente |
-| [Second](https://tryhackme.com/room/fearsecond) | Pendente |
 | [SeeTwo](https://tryhackme.com/room/seetworoom) | Pendente |
 | [Sequel Dump](https://tryhackme.com/room/hfb1sequeldump) | Pendente |
 | [Services](https://tryhackme.com/room/services) | Pendente |
