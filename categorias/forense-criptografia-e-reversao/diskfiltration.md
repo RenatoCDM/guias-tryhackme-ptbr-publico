@@ -49,14 +49,14 @@ No Autopsy, examine **Results → Extracted Content → Web History** e encontre
 | 1 | 1 | Ready for the challenge? | Sem resposta; clique em **Check** |
 | 2 | 1 | What is the serial number of the USB device Liam used for exfiltration? | `265...` |
 | 2 | 2 | What is the profile name of the personal hotspot Liam used to evade network-level detection? | `Lia...` |
-| 2 | 3 | What is the name of the zip file Liam copied from the USB to the machine for exfiltration instructions? | `Sha...zip` |
+| 2 | 3 | What is the name of the zip file Liam copied from the USB to the machine for exfiltration instructions? | `Sha...` |
 | 2 | 4 | What is the password for this zip file? | `Qwe...` |
 | 2 | 5 | Who is the author of the PDF file stored in the zip file? | `Hen...` |
 | 2 | 6 | What is the correct extension of the file that has no extension in the zip folder? | `P...` |
-| 2 | 7 | What are the names of the files Liam searched for inside File Explorer? | `Fin..., Rev...` |
-| 2 | 8 | What are the names of the folders that were present on the USB device? | `Cri..., Exf...` |
+| 2 | 7 | What are the names of the files Liam searched for inside File Explorer? | `Fin...` |
+| 2 | 8 | What are the names of the folders that were present on the USB device? | `Cri...` |
 | 2 | 9 | When was `file_uploader.exe` last executed, and how many times? | `202...` |
-| 2 | 10 | What hidden flag did Liam receive? | `FLAGT{THM...}` |
+| 2 | 10 | What hidden flag did Liam receive? | `FLA...` |
 | 2 | 11 | When did Liam delete `Tax Records.docx`? | `202...` |
 | 2 | 12 | Which social media site did Liam search for? | `htt...` |
 | 2 | 13 | What PowerShell command did Liam execute? | `Get...` |

@@ -77,7 +77,7 @@ O recarregamento automático ativa o novo pipeline; examine `/tmp/temple-output.
 
 Resposta: `f62...`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |

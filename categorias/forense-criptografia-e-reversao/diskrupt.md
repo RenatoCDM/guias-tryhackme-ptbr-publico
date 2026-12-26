@@ -54,13 +54,13 @@ Por fim, abra a raiz da partição FAT32 no FTK Imager, incluindo arquivos exclu
 | 3 | What is the size of the first partition in GB? | `30....` |
 | 4 | What is the size of the second partition in GB? | `9....` |
 | 5 | In the NTFS partition, when was the text file related to the password created on the system? | `202...` |
-| 6 | What is the full name of the sensitive pdf document accessed on this disk? | `Qua...pdf` |
+| 6 | What is the full name of the sensitive pdf document accessed on this disk? | `Qua...` |
 | 7 | When this file was first found on this disk? | `202...` |
 | 8 | What is the entry number of the directory in the Journal that was created and then deleted for exfiltration purposes on the disk? | `163...` |
 | 9 | What is the starting offset of the first zip file found after the offset 4E7B00000? | `4E7...` |
 | 10 | What is the ending offset of the zip file? | `4E7...` |
-| 11 | What is the flag hidden within the file inside the zip file? | `FLAG:{REC...}` |
-| 12 | In the FAT32 partition, a tool related to the disk wiping was installed and then deleted. Can you find the name of that executable? | `dis...exe` |
+| 11 | What is the flag hidden within the file inside the zip file? | `FLA...` |
+| 12 | In the FAT32 partition, a tool related to the disk wiping was installed and then deleted. Can you find the name of that executable? | `dis...` |
 
 ## Arquivos auxiliares
 

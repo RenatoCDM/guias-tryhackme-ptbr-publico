@@ -88,7 +88,7 @@ end
 
 Encerre a Lab Machine quando a sala estiver concluída.
 
-## Pergunta e resposta mascarada
+## Perguntas e respostas mascaradas
 
 | Pergunta | Resposta mascarada |
 | --- | --- |

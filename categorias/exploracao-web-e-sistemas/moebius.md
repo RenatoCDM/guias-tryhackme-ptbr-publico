@@ -111,7 +111,7 @@ Se precisar de shell no host, adicione sua **chave pública** a `/mnt/host/root/
 
 Resposta: `THM{2ba...}`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |

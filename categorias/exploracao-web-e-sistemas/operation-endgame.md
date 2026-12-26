@@ -80,7 +80,7 @@ type C:\Users\Administrator\Desktop\flag.txt.txt
 
 Resposta: `THM{INF...}`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |

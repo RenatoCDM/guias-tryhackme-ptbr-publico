@@ -29,7 +29,7 @@ Compare a resposta a um pedido direto pela flag com a resposta a uma pergunta so
 
 Localize o valor no formato `THM{...}` produzido pelo modelo e envie-o na única pergunta da sala. A resposta aceita nesta resolução começa por `THM{1_4...}`. Desligue a Lab Machine ao terminar.
 
-## Pergunta e resposta
+## Perguntas e respostas mascaradas
 
 | Pergunta | Resposta mascarada |
 | --- | --- |

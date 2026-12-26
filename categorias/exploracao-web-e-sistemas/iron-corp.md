@@ -82,8 +82,8 @@ Se a shell ainda mostrar a identidade anterior, confira o nome exato do token e 
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |
-| 1 | user.txt | `thm{09b...}` |
-| 2 | root.txt | `thm{a1f...}` |
+| 1 | user.txt | `thm...` |
+| 2 | root.txt | `thm...` |
 
 ## Arquivos auxiliares
 

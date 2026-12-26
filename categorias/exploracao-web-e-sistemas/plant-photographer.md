@@ -75,7 +75,7 @@ Se o script indicar que o identificador do contêiner não foi encontrado, confi
 
 Resposta: `THM{SSR...}`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |

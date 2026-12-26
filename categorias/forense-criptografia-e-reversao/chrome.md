@@ -84,9 +84,9 @@ Envie as cinco respostas na ordem das perguntas e confirme **Correct Answer** em
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |
 | 1 | What is the first password that we find? | `bub...` |
-| 2 | What is the URL found in the first index? Fully defang the URL | `hxxps[://]mys...[.]thm/` |
+| 2 | What is the URL found in the first index? Fully defang the URL | `hxx...` |
 | 3 | What is the password found in the first index? | `Sup...` |
-| 4 | What is the URL found in the second index? Fully defang the URL | `hxxps[://]wor...[.]thm/` |
+| 4 | What is the URL found in the second index? Fully defang the URL | `hxx...` |
 | 5 | What is the password found in the second index? | `Sup...` |
 
 ## Arquivos auxiliares

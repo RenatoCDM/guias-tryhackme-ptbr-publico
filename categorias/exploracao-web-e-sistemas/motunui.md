@@ -72,7 +72,7 @@ Use a credencial recuperada no serviço SSH e leia `/root/root.txt`. Os segredos
 
 Resposta: `THM{h34...}`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |

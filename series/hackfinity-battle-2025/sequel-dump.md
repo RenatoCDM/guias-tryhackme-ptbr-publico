@@ -30,7 +30,7 @@ Leia as linhas reconstruídas e localize a flag. Se uma posição aparecer como 
 
 Resposta mascarada: `THM{r3t...}`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |

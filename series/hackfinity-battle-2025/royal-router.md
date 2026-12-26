@@ -33,7 +33,7 @@ A resposta HTTP do roteador pode não mostrar a saída do comando; leia a linha 
 
 Resposta: `THM{EXF...}`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |

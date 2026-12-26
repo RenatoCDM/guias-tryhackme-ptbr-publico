@@ -102,7 +102,7 @@ A cópia final deve pertencer a root e manter o bit SUID. O `-p` preserva o EUID
 
 Resposta: `THM{661...}`
 
-## Perguntas e respostas
+## Perguntas e respostas mascaradas
 
 | # | Pergunta | Resposta mascarada |
 | --- | --- | --- |
