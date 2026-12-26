@@ -48,10 +48,10 @@ stat -c '%z %n' /mnt/dead/srv/gallery/media/originals/*.locked \
   /mnt/dead/srv/gallery/media/originals/RESTORE.txt
 ```
 
-O seed foi criado poucos milissegundos antes da alteração dos arquivos. O script [dead_endpoint_recover.py](scripts/dead_endpoint_recover.py) testa uma janela em torno do `ctime` preservado no volume, confirma cada candidato pela tag GCM e recupera os JPEGs. Execute-o diretamente sobre o diretório **montado**, sem copiar antes os arquivos `.locked`, pois a cópia muda o `ctime`:
+O seed foi criado poucos milissegundos antes da alteração dos arquivos. Baixe o arquivo auxiliar [dead_endpoint_recover.py](scripts/dead_endpoint_recover.py) para a máquina de análise. Ele testa uma janela em torno do `ctime` preservado no volume, confirma cada candidato pela tag GCM e recupera os JPEGs. Execute-o diretamente sobre o diretório **montado**, sem copiar antes os arquivos `.locked`, pois a cópia muda o `ctime`:
 
 ```bash
-python3 scripts/dead_endpoint_recover.py \
+python3 dead_endpoint_recover.py \
   /mnt/dead/srv/gallery/media/originals \
   --output /tmp/dead_recovered
 ```
