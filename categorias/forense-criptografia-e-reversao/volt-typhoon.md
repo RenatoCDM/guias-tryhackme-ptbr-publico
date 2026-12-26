@@ -1,6 +1,6 @@
 # Volt Typhoon
 
-[Sala na TryHackMe](https://tryhackme.com/room/volttyphoon) · Challenge · Threat hunting com Splunk
+Sala: [Volt Typhoon](https://tryhackme.com/room/volttyphoon) · Challenge · Hard · Threat hunting com Splunk
 
 ## Preparação e linha do tempo
 
@@ -24,11 +24,10 @@ Pesquise `certutil -decode`. Relacione o arquivo que recebe o Base64 com a saíd
 
 ## Credenciais, movimentação e coleta
 
-Filtre `reg query` e agrupe as consultas por produto para identificar os três programas cujas configurações podem guardar acesso remoto. Informe-os em ordem alfabética, separados por vírgula e espaço. A execução do Mimikatz está dentro de um comando PowerShell com `-E`; copie a cadeia Base64 do evento, decodifique localmente e use a **linha completa**, com aspas, ponto e vírgula e argumentos:
+Filtre `reg query` e agrupe as consultas por produto para identificar os três programas cujas configurações podem guardar acesso remoto. Informe-os em ordem alfabética, separados por vírgula e espaço. A execução do Mimikatz está dentro de um comando PowerShell com `-E`; copie a cadeia Base64 do evento, decodifique localmente como UTF-16LE e use a **linha completa**, com aspas, ponto e vírgula e argumentos:
 
-```python
-import base64
-print(base64.b64decode("<CADEIA_BASE64>").decode())
+```bash
+python3 scripts/volt-typhoon/decode_encoded_command.py '<CADEIA_BASE64>'
 ```
 
 Em seguida, procure `wevtutil qe` e liste os IDs de eventos distintos em ordem crescente. Uma linha `Copy-Item` move o web shell para `server-02`; o nome de destino é o solicitado. Outras linhas `Copy-Item` copiam três arquivos anuais de `FinanceBackup` para uma pasta de staging. Diferencie os arquivos de origem dos caminhos de destino.
@@ -38,3 +37,30 @@ Em seguida, procure `wevtutil qe` e liste os IDs de eventos distintos em ordem c
 Pesquise `netsh interface portproxy add`. A resposta pede `connectaddress` e `connectport`, nessa ordem, separados por espaço; `listenaddress` e `listenport` são parâmetros diferentes. Por fim, filtre `wevtutil cl` para identificar os quatro logs apagados, na ordem vista no comando.
 
 Valide cada resposta individualmente, com alguns segundos entre envios, confirme 100% e encerre a Lab Machine.
+
+## Perguntas e respostas mascaradas
+
+| Tarefa | # | Pergunta | Resposta mascarada |
+| --- | --- | --- | --- |
+| 1 | 1 | Confirmação de leitura e início da máquina | Sem resposta; clique em **Check** |
+| 2 | 1 | Quando a senha de Dean foi alterada? | `202...` |
+| 2 | 2 | Qual nova conta administrativa foi criada? | `vol...` |
+| 3 | 1 | Qual comando WMIC enumera as unidades dos dois servidores? | `wmi...` |
+| 3 | 2 | Qual é a senha do arquivo compactado? | `d5a...` |
+| 4 | 1 | Em qual diretório o web shell foi gravado? | `C:\...` |
+| 5 | 1 | Qual cmdlet removeu o histórico do cliente RDP? | `Rem...` |
+| 5 | 2 | Para qual nome o arquivo compactado foi renomeado? | `cl6...` |
+| 5 | 3 | Qual chave do Registro foi consultada para verificar virtualização? | `HKE...` |
+| 6 | 1 | Quais três programas tiveram configurações consultadas? | `Ope...` |
+| 6 | 2 | Qual é o comando PowerShell decodificado? | `Inv...` |
+| 7 | 1 | Quais IDs de eventos foram consultados? | `462...` |
+| 7 | 2 | Qual é o novo nome do web shell? | `Aud...` |
+| 8 | 1 | Quais três arquivos financeiros foram copiados? | `202...` |
+| 9 | 1 | Qual é o destino do proxy de porta? | `10....` |
+| 9 | 2 | Quais logs de eventos foram apagados? | `App...` |
+
+## Arquivos auxiliares
+
+| Arquivo | Para que serve |
+| --- | --- |
+| [decode_encoded_command.py](scripts/volt-typhoon/decode_encoded_command.py) | Decodifica a cadeia Base64 de `-EncodedCommand` em UTF-16LE, preservando a linha completa para conferência. |
