@@ -9,6 +9,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [Breaking RSA](breaking-rsa.md) | Chave RSA pública, fatoração de Fermat e reconstrução da chave privada. |
 | [c4ptur3-th3-fl4g](c4ptur3-th3-fl4g.md) | Base32/64, ROT13/47, Morse, espectrograma, steghide e arquivos embutidos. |
 | [Carnage](carnage.md) | Análise de PCAP, HTTP, TLS, DNS, SMTP e identificação de infraestrutura Cobalt Strike. |
+| [Chrome](chrome.md) | PCAP SMB, executável .NET, AES-CBC, DPAPI e credenciais armazenadas pelo Chrome. |
 | [CCT2019](cct2019.md) | Captura USB e TCP, cryptcat, engenharia reversa .NET, esteganografia, Enigma e cifras clássicas. |
 | [Conti](conti.md) | Splunk, Sysmon, IIS, web shell Exchange e ransomware. |
 | [Crack the hash](crack-the-hash.md) | Identificação de hashes, Rockyou, regras, bcrypt e sal. |

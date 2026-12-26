@@ -21,6 +21,7 @@ Este repositório ajuda pessoas no Brasil a resolver as tarefas das salas do Try
 - [SuitGuy](series/suitguy/README.md) - desafios de exploração web, binários e deslocamento por uma rede interna.
 - [Exploração web e sistemas](categorias/exploracao-web-e-sistemas/README.md) - guias de salas independentes sobre exploração de aplicações, sistemas e contêineres.
 - [Forense, criptografia e engenharia reversa](categorias/forense-criptografia-e-reversao/README.md) - guias de desafios com arquivos de rede, esteganografia, cifras e análise de programas.
+- [Segurança de IA](categorias/seguranca-de-ia/README.md) - guias de desafios sobre modelos de linguagem e vazamento de dados.
 
 ## Como usar
 

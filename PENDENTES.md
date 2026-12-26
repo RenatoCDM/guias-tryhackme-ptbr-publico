@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**393 challenges pendentes**: 235 gratuitos, 136 Premium e 22 MAX.
+**391 challenges pendentes**: 234 gratuitos, 135 Premium e 22 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -52,7 +52,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [CherryBlossom](https://tryhackme.com/room/cherryblossom) | Pendente |
 | [Chill Hack](https://tryhackme.com/room/chillhack) | Pendente |
 | [Chocolate Factory](https://tryhackme.com/room/chocolatefactory) | Pendente |
-| [Chrome](https://tryhackme.com/room/chrome) | Pendente |
 | [Chronicle](https://tryhackme.com/room/chronicle) | Pendente |
 | [Classic Passwd](https://tryhackme.com/room/classicpasswd) | Pendente |
 | [CMesS](https://tryhackme.com/room/cmess) | Pendente |
@@ -289,7 +288,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Flag Vault](https://tryhackme.com/room/hfb1flagvault) | Pendente |
 | [Flag Vault 2](https://tryhackme.com/room/hfb1flagvault2) | Pendente |
 | [Forward](https://tryhackme.com/room/forwardchallenge) | Pendente |
-| [Frankesqwen](https://tryhackme.com/room/frankesqwen) | Pendente |
 | [Grep](https://tryhackme.com/room/greprtp) | Pendente |
 | [Hack Back](https://tryhackme.com/room/hackback) | Pendente |
 | [Hammer](https://tryhackme.com/room/hammer) | Pendente |
