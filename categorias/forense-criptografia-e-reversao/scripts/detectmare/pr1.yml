@@ -1,0 +1,32 @@
+title: Spearphishing Attachment Spawns Suspicious Child Process
+id: 3f9a2b10-1e44-4a2b-9b0a-1a2b3c4d5e06
+status: experimental
+description: Detects an Office application launching a script interpreter or living-off-the-land binary, consistent with APT21 lure documents.
+author: jordan-blake
+logsource:
+  product: windows
+  category: process_creation
+
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+      - '\POWERPNT.EXE'
+      - '\OUTLOOK.EXE'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+      - '\mshta.exe'
+      - '\certutil.exe'
+  filter_monthend_automation:
+    ParentImage|endswith: '\EXCEL.EXE'
+    ParentCommandLine|contains: '\Finance\MonthEnd_Template.xlsm'
+    CommandLine|contains: '\ResearchIT\Automation\monthend_report.bat'
+  condition: selection_parent and selection_child and not filter_monthend_automation

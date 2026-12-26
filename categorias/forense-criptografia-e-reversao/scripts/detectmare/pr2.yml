@@ -1,0 +1,43 @@
+title: Signed Binary Proxy Execution of NetTraveler Dropper
+id: 3f9a2b10-1e44-4a2b-9b0a-1a2b3c4d5e07
+status: experimental
+description: Detects APT21 using signed Windows binaries to proxy execute the NetTraveler loader from a non-standard path.
+author: jordan-blake
+logsource:
+  product: windows
+  category: process_creation
+
+detection:
+  selection_proxy:
+    Image|endswith:
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+  selection_staging:
+    CommandLine|contains:
+      - '\ProgramData\'
+      - '\AppData\Roaming\'
+      - '\AppData\Local\Temp\'
+  selection_loader:
+    CommandLine|contains:
+      - '.dat'
+      - '.tmp'
+      - '.dll'
+      - '.sct'
+  filter_deploy:
+    ParentImage: 'C:\Program Files\ResearchIT\Deploy\{{DEPLOY_TOOL}}'
+    User: 'RESEARCH\svc_deploy'
+    CommandLine|contains:
+      - '\ResearchIT\pkg\cadviewer.dat,Install'
+      - '\ResearchIT\pkg\matlab_lic.dat,Install'
+      - '\ResearchIT\pkg\office_addin.dat,Install'
+      - '\ResearchIT\pkg\vpn_profile.dat,Install'
+      - '\ResearchIT\pkg\ansys_shell.dat'
+  filter_cad:
+    ParentImage: 'C:\Program Files\SOLIDWORKS\sldworks.exe'
+    CommandLine|contains: '\LicenseCheck_CAD.dat'
+  filter_wer:
+    ParentImage: 'C:\Windows\System32\svchost.exe'
+    ParentCommandLine|contains: '-k WerSvcGroup'
+    User: 'NT AUTHORITY\SYSTEM'
+    CommandLine|contains: '\Microsoft\Windows\WER\report.dll,Report'
+  condition: selection_proxy and selection_staging and selection_loader and not 1 of filter_*

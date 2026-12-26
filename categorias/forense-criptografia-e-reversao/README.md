@@ -16,6 +16,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [Crack the hash](crack-the-hash.md) | Identificação de hashes, Rockyou, regras, bcrypt e sal. |
 | [Crack The Hash Level 2](crack-the-hash-level-2.md) | Identificação de hashes, wordlists temáticas, regras de mutação, John e Hashcat. |
 | [CTF collection Vol.1](ctf-collection-vol-1.md) | Base64 e Base58, EXIF, esteganografia, cifras, QR, OSINT, reparo de PNG e análise de PCAP. |
+| [DetectMare](detectmare.md) | Splunk, Sigma, Detection as Code e validação de cinco regras de detecção. |
 | [Directory](directory.md) | PCAP de Active Directory, AS-REP roast e WinRM selado por NTLM. |
 | [Disk Analysis & Autopsy](disk-analysis-autopsy.md) | Imagem E01, Autopsy, artefatos Windows, registro, histórico PowerShell e YARA. |
 | [DiskFiltration](diskfiltration.md) | Autopsy, registro Windows, ShellBags, Prefetch, diário USN e histórico PowerShell. |

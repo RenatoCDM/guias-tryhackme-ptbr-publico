@@ -1,0 +1,44 @@
+title: LSASS Memory Access for Credential Theft
+id: 3f9a2b10-1e44-4a2b-9b0a-1a2b3c4d5e09
+status: experimental
+description: Detects suspicious handle access to LSASS consistent with APT21 credential dumping.
+author: jordan-blake
+logsource:
+  product: windows
+  category: process_access
+
+detection:
+  selection_target:
+    TargetImage|endswith: '\lsass.exe'
+  selection_access:
+    GrantedAccess:
+      - '0x1fffff'
+      - '0x1f3fff'
+      - '0x1f1fff'
+      - '0x143a'
+      - '0x1438'
+      - '0x1410'
+      - '0x1010'
+  selection_trace:
+    CallTrace|contains:
+      - 'comsvcs.dll'
+      - 'dbgcore.dll'
+      - 'dbghelp.dll'
+      - 'UNKNOWN'
+  filter_wer:
+    SourceImage: 'C:\Windows\System32\WerFault.exe'
+    SourceUser: 'NT AUTHORITY\SYSTEM'
+    CallTrace|contains: '\dbghelp.dll'
+  filter_edrscan:
+    SourceImage: 'C:\Program Files\ResearchEDR\edrscan.exe'
+    SourceUser: 'NT AUTHORITY\SYSTEM'
+    CallTrace|contains: '\ResearchEDR\edrscan.exe'
+  filter_edrsensor:
+    SourceImage: 'C:\Program Files\ResearchEDR\edrsensor.exe'
+    SourceUser: 'NT AUTHORITY\SYSTEM'
+    CallTrace|contains: '\ResearchEDR\edrsensor.exe'
+  filter_pam:
+    SourceImage: 'C:\Program Files\ResearchPAM\vaultagent.exe'
+    SourceUser: 'NT AUTHORITY\SYSTEM'
+    GrantedAccess: '0x1438'
+  condition: selection_target and (selection_access or selection_trace) and not 1 of filter_*

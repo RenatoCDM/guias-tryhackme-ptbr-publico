@@ -1,0 +1,32 @@
+title: Weapons Program Data Staged and Archived for Exfiltration
+id: 3f9a2b10-1e44-4a2b-9b0a-1a2b3c4d5e0b
+status: experimental
+description: Detects APT21 compressing classified design documents into a password-protected archive prior to exfiltration.
+author: jordan-blake
+logsource:
+  product: windows
+  category: process_creation
+
+detection:
+  selection_password_archive:
+    CommandLine|contains:
+      - ' -hp'
+      - ' -p'
+  selection_powershell_archive:
+    CommandLine|contains: 'Compress-Archive'
+  selection_sensitive:
+    CommandLine|contains:
+      - '.sldprt'
+      - '.catpart'
+      - '.dwg'
+      - '\fs-classified01\designs\'
+      - '\fs-classified02\weapons\'
+  filter_backup:
+    User: 'RESEARCH\svc_backup'
+    ParentImage: 'C:\Program Files\ResearchBackup\researchbackup.exe'
+    CommandLine|contains: '{{BACKUP_DIR}}'
+  filter_solidworks_autobackup:
+    User: '{{ARCHIVE_USER}}'
+    ParentImage: 'C:\Program Files\SOLIDWORKS\sldworks.exe'
+    CommandLine|contains: 'C:\ProgramData\SOLIDWORKS\SW_AutoBackup\'
+  condition: (selection_password_archive or selection_powershell_archive) and selection_sensitive and not 1 of filter_*

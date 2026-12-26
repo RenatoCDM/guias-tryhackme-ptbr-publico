@@ -29,10 +29,15 @@ A rota de exportação do álbum recebe `selection`, interpola esse valor no com
 Localize o executável oculto e calcule seu hash sem executá-lo:
 
 ```bash
-find /mnt/dead/srv/gallery -type f -name '.indexd' -ls
-sha256sum /mnt/dead/srv/gallery/.cache/.indexd
-file /mnt/dead/srv/gallery/.cache/.indexd
-strings /mnt/dead/srv/gallery/.cache/.indexd | grep -E 'EVP_|RAND_bytes|GPH1'
+BIN=$(find /mnt/dead/srv/gallery -type f -name '.indexd' -print -quit)
+if [ -f "$BIN" ]; then
+  printf 'Binário: %s\n' "$BIN"
+  sha256sum "$BIN"
+  file "$BIN"
+  strings "$BIN" | grep -E 'EVP_|RAND_bytes|GPH1'
+else
+  printf 'Executável .indexd não encontrado\n' >&2
+fi
 ```
 
 Abra uma **cópia** do ELF no Ghidra, faça a análise automática e decompile a rotina principal e a função que processa os JPEGs. A chamada `EVP_aes_256_gcm` identifica o algoritmo e o modo. A rotina monta uma chave de 32 bytes a partir de quatro saídas consecutivas de **SplitMix64**. O estado inicial é `clock_gettime(CLOCK_REALTIME)` convertido em milissegundos desde a época Unix: `tv_sec * 1000 + tv_nsec / 1000000`.

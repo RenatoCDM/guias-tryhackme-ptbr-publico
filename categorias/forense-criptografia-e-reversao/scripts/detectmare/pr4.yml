@@ -1,0 +1,50 @@
+title: Pass the Hash Lateral Movement to Classified Host
+id: 3f9a2b10-1e44-4a2b-9b0a-1a2b3c4d5e0a
+status: experimental
+description: Detects APT21 NTLM pass-the-hash logon followed by remote service creation.
+author: jordan-blake
+logsource:
+  product: windows
+  service: security
+
+detection:
+  selection_pth:
+    EventID: 4624
+    LogonType: 3
+    AuthenticationPackageName: 'NTLM'
+    KeyLength: 0
+  selection_service_path:
+    EventID: 7045
+    ServiceFileName|contains:
+      - '\ProgramData\'
+      - '\Users\Public\'
+      - '\Temp\'
+  selection_service_shell:
+    EventID: 7045
+    ServiceFileName|contains:
+      - 'cmd.exe'
+      - 'powershell'
+      - ' -enc'
+      - '-EncodedCommand'
+  filter_mes:
+    EventID: 4624
+    TargetUserName: svc_mes
+    WorkstationName: MES-LEGACY01
+    IpAddress: 10.20.9.15
+  filter_cluster_01_to_02:
+    EventID: 4624
+    TargetUserName: svc_cluster
+    ComputerName: FS-CLASSIFIED02.research.local
+    WorkstationName: FS-CLASSIFIED01
+    IpAddress: 10.20.5.11
+  filter_cluster_02_to_01:
+    EventID: 4624
+    TargetUserName: svc_cluster
+    ComputerName: FS-CLASSIFIED01.research.local
+    WorkstationName: FS-CLASSIFIED02
+    IpAddress: 10.20.5.10
+  filter_patch:
+    EventID: 7045
+    ServiceName: PatchDeployAgent
+    ServiceFileName: 'powershell.exe -File C:\Program Files\ResearchIT\Patch\apply.ps1'
+  condition: (selection_pth or selection_service_path or selection_service_shell) and not 1 of filter_*
