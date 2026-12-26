@@ -29,6 +29,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
+| [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
 | [Kernel Blackout](kernel-blackout.md) | Driver Windows, `_EPROCESS`, WinDbg, DKOM e ocultação de processo no laboratório. |
 | [kiba](kiba.md) | Kibana, prototype pollution, CVE-2019-7609 e capabilities. |
 | [Lian_Yu](lian-yu.md) | Diretórios web, Base58, FTP, esteganografia, SSH e pkexec. |

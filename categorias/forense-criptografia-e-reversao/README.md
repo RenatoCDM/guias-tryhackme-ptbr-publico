@@ -17,6 +17,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [CTF collection Vol.1](ctf-collection-vol-1.md) | Base64 e Base58, EXIF, esteganografia, cifras, QR, OSINT, reparo de PNG e análise de PCAP. |
 | [Directory](directory.md) | PCAP de Active Directory, AS-REP roast e WinRM selado por NTLM. |
 | [Disk Analysis & Autopsy](disk-analysis-autopsy.md) | Imagem E01, Autopsy, artefatos Windows, registro, histórico PowerShell e YARA. |
+| [Diskrupt](diskrupt.md) | Reparo de MBR, NTFS e FAT32, MFT, diário USN e recuperação de ZIP por offset. |
 | [Dunkle Materie](dunkle-materie.md) | ProcDOT, Procmon, PCAP, IOCs e atribuição de ransomware. |
 | [Event Horizon](event-horizon.md) | PCAP, POP3/SMTP, dump de PowerShell e decifração de tráfego Covenant. |
 | [Forensics](forensics.md) | Dump de memória Windows, Volatility, ShellBags, VADs e IOCs. |

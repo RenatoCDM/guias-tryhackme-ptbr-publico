@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**388 challenges pendentes**: 232 gratuitos, 134 Premium e 22 MAX.
+**385 challenges pendentes**: 232 gratuitos, 132 Premium e 21 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -301,7 +301,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Invite Only](https://tryhackme.com/room/invite-only) | Pendente |
 | [IronHold](https://tryhackme.com/room/ironhold) | Pendente |
 | [ItsyBitsy](https://tryhackme.com/room/itsybitsy) | Pendente |
-| [Jack](https://tryhackme.com/room/jack) | Pendente |
 | [Jump](https://tryhackme.com/room/jump) | Pendente |
 | [Jurassic Park](https://tryhackme.com/room/jurassicpark) | Pendente |
 | [K2](https://tryhackme.com/room/k2room) | Pendente |
@@ -388,7 +387,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [CAPTCHApocalypse](https://tryhackme.com/room/captchapocalypse) | Pendente |
 | [DetectMare](https://tryhackme.com/room/detectmare) | Pendente |
 | [DiskFiltration](https://tryhackme.com/room/diskfiltration) | Pendente |
-| [Diskrupt](https://tryhackme.com/room/diskrupt) | Pendente |
 | [ExfilNode](https://tryhackme.com/room/exfilnode) | Pendente |
 | [Extract](https://tryhackme.com/room/extract) | Pendente |
 | [Farewell](https://tryhackme.com/room/farewell) | Pendente |
