@@ -79,6 +79,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Tokyo Ghoul](tokyo-ghoul.md) | FTP anônimo, steghide, Morse, LFI, John e escape de Python. |
 | [tomghost](tomghost.md) | Ghostcat no AJP, GPG, SSH e sudo/zip. |
 | [Tony the Tiger](tony-the-tiger.md) | JBoss, desserialização Java, CVE-2015-7501, `sudo find` e hash. |
+| [TryPwnMe Two](trypwnme-two.md) | Shellcode automodificável, format string, use-after-free e ROP em serviços de exploração binária. |
 | [UltraTech](ultratech.md) | API Node.js, injeção de comandos, SQLite, hash, SSH e Docker. |
 | [Unstable Twin](unstable-twin.md) | API, injeção SQL em SQLite, notas, esteganografia e Base62. |
 | [Uranium CTF](uranium-ctf.md) | Phishing por SMTP, análise de PCAP, chat, sudo, `dd` SUID e monitoramento web. |
