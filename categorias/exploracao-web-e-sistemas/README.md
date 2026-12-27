@@ -78,6 +78,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Racetrack Bank](racetrack-bank.md) | Condição de corrida em transferências, calculadora Node.js e cron de limpeza. |
 | [RazorBlack](razorblack.md) | NFS, Kerberos, WinRM, SeBackupPrivilege e extração de hives. |
 | [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |
+| [Reset](reset.md) | SMB/RID, AS-REP roasting, redefinições de senha em cadeia e delegação Kerberos para CIFS. |
 | [Retro](retro.md) | IIS, WordPress, RDP, credencial em comentário e elevação no Windows. |
 | [Robots](robots.md) | XSS armazenado, sessão administrativa, inclusão `data://`, MD5 duplo e regras sudo para curl e Apache. |
 | [Rocket](rocket.md) | Rocket.Chat, mongo-express, Bolt CMS, AppArmor e Ruby com `cap_setuid`. |
