@@ -242,7 +242,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Critical Condition](https://tryhackme.com/room/criticalcondition) | Pendente |
 | [Cryptosystem](https://tryhackme.com/room/hfb1cryptosystem) | Pendente |
 | [DarkMatter](https://tryhackme.com/room/hfb1darkmatter) | Pendente |
-| [Dead End?](https://tryhackme.com/room/deadend) | Pendente |
 | [Decryptify](https://tryhackme.com/room/decryptify) | Pendente |
 | [Devie](https://tryhackme.com/room/devie) | Pendente |
 | [Disgruntled](https://tryhackme.com/room/disgruntled) | Pendente |
