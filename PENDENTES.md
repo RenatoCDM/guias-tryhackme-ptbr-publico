@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**347 challenges pendentes**: 206 gratuitos, 122 Premium e 19 MAX.
+**346 challenges pendentes**: 206 gratuitos, 121 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -249,7 +249,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Dodge](https://tryhackme.com/room/dodge) | Pendente |
 | [Domino](https://tryhackme.com/room/domino) | Pendente |
 | [DX1: Liberty Island](https://tryhackme.com/room/dx1libertyislandplde) | Pendente |
-| [DX2: Hell's Kitchen](https://tryhackme.com/room/dx2hellskitchen) | Pendente |
 | [Epoch](https://tryhackme.com/room/epoch) | Pendente |
 | [Evil-GPT](https://tryhackme.com/room/hfb1evilgpt) | Pendente |
 | [Evil-GPT v2](https://tryhackme.com/room/hfb1evilgptv2) | Pendente |

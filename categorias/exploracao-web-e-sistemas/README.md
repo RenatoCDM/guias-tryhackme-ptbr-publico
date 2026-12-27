@@ -30,6 +30,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Daily Bugle](daily-bugle.md) | Joomla, SQL injection, hash bcrypt, edição de template e plugin sudo do yum. |
 | [Dave's Blog](daves-blog.md) | NoSQL injection, JWT, execução no Node.js, MongoDB e overflow em binário sudo. |
 | [Different CTF](different-ctf.md) | WordPress, esteganografia, FTP, hospedagem virtual, autenticação local e SUID. |
+| [DX2: Hell's Kitchen](dx2-hells-kitchen.md) | Cookie Base58, SQLi SQLite, WebSocket, troca de usuários e NFS via VPN. |
 | [dogcat](dogcat.md) | LFI, log poisoning, sudo/env e escape de contêiner via backup. |
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |
