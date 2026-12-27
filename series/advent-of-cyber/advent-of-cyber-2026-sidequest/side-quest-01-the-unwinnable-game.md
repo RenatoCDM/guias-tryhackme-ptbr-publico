@@ -4,7 +4,7 @@ Este guia acompanha a sala [SQ1: The Unwinnable Game](https://tryhackme.com/room
 
 Use uma máquina Linux própria conectada à VPN do TryHackMe ou a AttackBox. A primeira opção é recomendada quando você quer conservar o histórico e os arquivos entre sessões; a AttackBox também funciona. Substitua o IP dos exemplos pelo endereço da **Lab Machine** da sua sala. Todos os comandos abaixo são destinados somente a esse alvo laboratorial.
 
-## 1. Reconhecimento
+## Preparação - reconhecimento
 
 Inicie a Lab Machine, aguarde o IP aparecer e verifique os serviços expostos:
 
@@ -22,7 +22,9 @@ curl -s "http://$IP:31337/static/game.js"
 
 Procure `SCORE_SECRET`, `submitScore` e a requisição `POST /api/score`. O navegador calcula uma assinatura HMAC-SHA256 do número de pontos usando uma chave incluída no próprio JavaScript. Assim, a assinatura prova apenas que o cliente conhece essa chave pública. O servidor não consegue distinguir uma pontuação jogada de uma pontuação enviada diretamente.
 
-## 2. Abrir o cofre e obter a primeira prova
+## Tarefa 1, pergunta 1 - Claim the prize the game always promised
+
+### Abrir o cofre e obter a primeira prova
 
 Calcule a assinatura de uma pontuação alta e envie o mesmo formato JSON usado por `game.js`. Substitua o marcador `COLE_AQUI_O_SCORE_SECRET_DE_game.js` pelo valor que você leu no arquivo da sua instância. O exemplo usa 100 pontos. Guarde o cookie de sessão porque ele autoriza o acesso posterior ao cofre:
 
@@ -45,9 +47,13 @@ printf '{"score":100,"sig":"%s"}' "$SIG" |
 curl -s -b cookies.txt "http://$IP:31337/vault"
 ```
 
-A resposta de `/api/score` deve indicar `"won":true`. Na página do cofre, procure o elemento HTML com a classe `flag` e anote a primeira prova.
+A resposta de `/api/score` deve indicar `"won":true`. Na página do cofre, o elemento HTML com a classe `flag` contém a primeira resposta.
 
-## 3. Explorar o formulário de recuperação
+Resposta: `THM{nev...}`
+
+## Tarefa 1, pergunta 2 - Your first foothold on the machine
+
+### Explorar o formulário de recuperação
 
 O cofre oferece recuperação de arquivos por nome de domicílio. O JavaScript da página mostra que o formulário envia `household` a `POST /api/recover`:
 
@@ -75,7 +81,11 @@ python3 scripts/sq1_recuperar.py "$IP" 'cat /home/relay/user.txt'
 
 O segundo comando lê a prova da conta usada pelo processo Web. A falha está no servidor: `app.py` concatena o valor de `household` a um comando de shell e o executa com `shell=True`.
 
-## 4. Examinar as anotações do relay
+Resposta: `THM{the...}`
+
+## Tarefa 1, pergunta 3 - The relay left notes to itself
+
+### Examinar as anotações do relay
 
 Siga o diretório de trabalho informado por `pwd` e examine os arquivos da aplicação e do serviço de recuperação:
 
@@ -90,7 +100,11 @@ python3 scripts/sq1_recuperar.py "$IP" \
 
 `recover.sh` confirma como o nome de domicílio é usado. A anotação `flag_enum.txt` fornece a terceira prova.
 
-## 5. Derivar a senha da conta de manutenção
+Resposta: `THM{the...}`
+
+## Tarefa 1, pergunta 4 - The same recipe, every time
+
+### Derivar a senha da conta de manutenção
 
 Leia `keygen.py` e `relay-maintenance-runner.py` em `/opt/cypher-stream/`. O primeiro define uma senha de `operator` como os 16 primeiros caracteres hexadecimais de SHA-256 sobre o **hostname da VM concatenado ao salt fixo**. Substitua `COLE_AQUI_O_SALT_DE_keygen.py` pelo valor lido na sua instância. O segundo revela que scripts gravados por `operator` em `/home/operator/maintenance` são executados periodicamente por um processo privilegiado.
 
@@ -117,7 +131,11 @@ python3 scripts/sq1_recuperar.py "$IP" \
 
 O SSH desta VM aceita chave pública; para a transição de conta, o exemplo usa `su` dentro do comando já executado pelo serviço. O arquivo `operator.txt` contém a quarta prova. O `README` da conta explica o diretório de manutenção.
 
-## 6. Investigar quem controla o relay
+Resposta: `THM{sam...}`
+
+## Tarefa 1, pergunta 5 - Who really runs the relay
+
+### Investigar quem controla o relay
 
 O processo de manutenção verifica se cada arquivo de `/home/operator/maintenance` pertence a `operator` e, em seguida, executa esse arquivo com `/bin/bash`. Prepare um script curto que copie a prova protegida para uma área temporária legível. A base64 evita problemas de aspas ao passar o script pelo formulário; a criação do arquivo ocorre como `operator`:
 
@@ -133,17 +151,9 @@ python3 scripts/sq1_recuperar.py "$IP" \
   'ls -l /tmp/sq1rootflag; cat /tmp/sq1rootflag'
 ```
 
-Se o arquivo ainda não existir, aguarde alguns segundos e repita somente a leitura. A quinta prova confirma que o processo privilegiado executou a tarefa gravada pela conta de menor privilégio. Depois de enviar as cinco respostas ao TryHackMe, encerre a Lab Machine.
+Se o arquivo ainda não existir, aguarde alguns segundos e repita somente a leitura. A quinta prova confirma que o processo privilegiado executou a tarefa gravada pela conta de menor privilégio. Encerre a Lab Machine após a análise.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Claim the prize the game always promised | `THM{nev...}` |
-| 1 | 2 | Your first foothold on the machine | `THM{the...}` |
-| 1 | 3 | The relay left notes to itself | `THM{the...}` |
-| 1 | 4 | The same recipe, every time | `THM{sam...}` |
-| 1 | 5 | Who really runs the relay | `THM{the...}` |
+Resposta: `THM{the...}`
 
 ## Arquivos auxiliares
 

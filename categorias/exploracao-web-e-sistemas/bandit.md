@@ -49,7 +49,7 @@ curl -I -H 'Host: bandit.escape' \
 
 Uma resposta `200` indica acesso. Sem essa sessão, `upload.php` responde com redirecionamento.
 
-## 3. Executar PHP pelo upload
+## Tarefa 1, pergunta 1 - What is the user flag?
 
 O controle do navegador aceita apenas imagens, mas o servidor confia no `Content-Type` da parte multipart e impõe um limite muito pequeno ao conteúdo. Um script PHP de **15 bytes** passou no teste; uma versão de 48 bytes foi rejeitada com erro de tamanho. Crie o arquivo sem quebra de linha e envie-o com `Content-Type: image/png`:
 
@@ -82,7 +82,9 @@ cat ~/flag.txt
 
 Anote a flag de usuário, preservando pontuação e maiúsculas.
 
-## 4. Atravessar para o Windows por WinRM
+Resposta: `THM{ALL...}`
+
+## Tarefa 1, pergunta 2 - What is the root flag?
 
 O arquivo `/etc/hosts` do Linux aponta `bandit.corp` para o host Windows. A porta 5985 oferece WinRM. O Linux já possui `pwsh` e a biblioteca WSMan necessária. Na nossa Kali, `pwsh` não tinha essa biblioteca, por isso executamos os comandos **dentro do SSH de `safeadmin`**.
 
@@ -119,12 +121,7 @@ Remove-PSSession $s
 
 O conteúdo aparece na mensagem de erro de `Select-Object`, porque a função tenta tratar o resultado como nome de propriedade. Remova o script PHP de teste e qualquer script temporário criado no host ao terminar.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the user flag? | `THM{ALL...}` |
-| 1 | 2 | What is the root flag? | `THM{FUL...}` |
+Resposta: `THM{FUL...}`
 
 ## Arquivos auxiliares
 

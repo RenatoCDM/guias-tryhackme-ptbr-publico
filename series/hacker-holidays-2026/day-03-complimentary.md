@@ -2,7 +2,9 @@
 
 Guia da sala [Complimentary](https://tryhackme.com/room/hh-complimentary-05e0b604). O aplicativo de bem-estar fornece credenciais AWS temporárias a visitantes sem login. A função recebida permite ler todos os registros de uma tabela DynamoDB, embora a interface consulte apenas o registro local do navegador. A sala não exige Lab Machine.
 
-## 1. Identificar o mecanismo de acesso
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Identificar o mecanismo de acesso
 
 Abra o endereço do aplicativo indicado na sala. Examine o HTML e o `app.js` entregue pelo mesmo site:
 
@@ -13,7 +15,7 @@ curl -s "$BASE/app.js"
 
 O código usa `AWS.CognitoIdentityCredentials` e revela `IDENTITY_POOL_ID`, região e nome da tabela. A função `guestId()` cria um ID aleatório no `localStorage`, que o navegador usa na chamada `getItem`. Isso limita apenas a consulta feita pelo cliente; a autorização efetiva depende da função IAM entregue pelo Cognito.
 
-## 2. Obter as credenciais de visitante
+### Obter as credenciais de visitante
 
 Na Kali, com AWS CLI, substitua o valor do pool pelo que aparece no `app.js`. Desative o paginador para manter a saída legível:
 
@@ -36,7 +38,7 @@ export AWS_SESSION_TOKEN=$(python3 -c 'import json;print(json.load(open("credent
 aws sts get-caller-identity
 ```
 
-## 3. Testar o alcance da permissão
+### Testar o alcance da permissão
 
 Use a tabela identificada no JavaScript. A operação `scan` demonstra que a função de visitante consegue ler registros de outros hóspedes:
 
@@ -55,13 +57,9 @@ for item in data['Items']:
 PY
 ```
 
-Na execução testada, a flag estava no campo `notes` de outro registro. Evite imprimir ou publicar os demais dados dos hóspedes. Envie somente a flag na pergunta da sala e confirme a conclusão.
+Na execução testada, a flag estava no campo `notes` de outro registro. Evite imprimir ou publicar os demais dados dos hóspedes. O valor desse campo resolve a pergunta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{fr3...}` |
+Resposta: `THM{fr3...}`
 
 ## Arquivos auxiliares
 

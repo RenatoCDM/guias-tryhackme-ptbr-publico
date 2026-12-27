@@ -2,7 +2,7 @@
 
 Guia da sala [Beach Bar](https://tryhackme.com/room/hh-beachbar-d849f7f7). A aplicação do jukebox permite importar playlists YAML com um carregador inseguro. A execução como `bartender` leva à primeira prova; um segredo exposto nos argumentos de um processo e reutilizado na conta `root` leva à segunda.
 
-## 1. Encontrar a entrada do jukebox
+## Preparação - encontrar a entrada do jukebox
 
 Inicie a Lab Machine e use uma Kali conectada à VPN:
 
@@ -22,7 +22,9 @@ curl -s -c cookies.txt -b cookies.txt -L \
 
 O painel oferece **Export** e **Import** de playlists YAML. Baixe o exemplo de `/export` e confirme o formato esperado.
 
-## 2. Testar o carregamento YAML
+## Tarefa 1, pergunta 1 - What is the user flag?
+
+### Testar o carregamento YAML
 
 O formulário de importação passa o texto a `yaml.load(..., Loader=yaml.Loader)`. Esse carregador permite construir objetos Python e executar expressões. Crie um arquivo de teste:
 
@@ -40,9 +42,13 @@ A página deve mostrar a identidade `bartender`. Para ler a prova de usuário, s
 !!python/object/apply:eval ["open('/home/bartender/user.txt').read()"]
 ```
 
-Envie o YAML da mesma forma e anote a flag exibida no resultado.
+Envie o YAML da mesma forma. A leitura de `/home/bartender/user.txt` produz a primeira resposta.
 
-## 3. Identificar o segredo do processo privilegiado
+Resposta: `THM{y4m...}`
+
+## Tarefa 1, pergunta 2 - What is the root flag?
+
+### Identificar o segredo do processo privilegiado
 
 Use a mesma execução controlada para consultar processos e permissões:
 
@@ -77,14 +83,9 @@ curl -s -b cookies.txt --data-urlencode 'playlist@payload.yml' \
 ssh -i ./beach_key bartender@"$TARGET"
 ```
 
-Na sessão SSH, execute `su root` e forneça o valor observado em `--stream-pass`. Confirme com `id` antes de ler `/root/root.txt`. Envie a segunda flag e confirme 100% de progresso. Remova apenas a chave pública que você acrescentou a `authorized_keys` e encerre a Lab Machine.
+Na sessão SSH, execute `su root` e forneça o valor observado em `--stream-pass`. Confirme com `id` antes de ler `/root/root.txt`; esse arquivo contém a segunda resposta. Remova apenas a chave pública que você acrescentou a `authorized_keys` e encerre a Lab Machine.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the user flag? | `THM{y4m...}` |
-| 1 | 2 | What is the root flag? | `THM{cr3...}` |
+Resposta: `THM{cr3...}`
 
 ## Arquivos auxiliares
 

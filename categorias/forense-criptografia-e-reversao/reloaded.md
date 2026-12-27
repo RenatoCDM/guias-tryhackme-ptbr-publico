@@ -2,35 +2,50 @@
 
 Sala: [REloaded](https://tryhackme.com/room/reloaded) · Categoria: Challenge
 
-Cada tarefa oferece um executável PE de Windows. Baixe os arquivos separadamente, identifique seu tipo com `file` e comece por `strings`. Use Ghidra ou radare2 quando as strings não revelarem a lógica. Os binários podem ser analisados estaticamente na Kali; execute-os apenas em ambiente de teste apropriado.
+## Preparação
 
-## Level 0 e Level 1
+Cada nível fornece um executável PE de Windows. Baixe os arquivos separadamente, identifique-os com `file` e comece por `strings`. Use Ghidra ou radare2 para seguir referências e fluxos condicionais. A análise estática pode ser feita na Kali; execute os binários apenas em ambiente de teste apropriado.
 
-1. No Level 0, extraia strings com `strings Level-0.exe | grep -E '.{10,100}'`. Uma sequência com o formato esperado pela pergunta aparece no arquivo sem codificação adicional.
-2. No Level 1, localize a string sobre o “lucky number” e siga suas referências cruzadas no descompilador. A rotina compara a entrada a um inteiro em hexadecimal; converta-o para decimal antes de responder.
+## Resolução
 
-## Level 2: desvio condicional
+### Pergunta 1 - Level 0
 
-3. Procure a mensagem de sucesso que menciona L4 e siga a referência até a função de validação. O valor esperado é construído em uma variável local; analise a ordem dos bytes para recuperar o texto.
-4. Examine o salto condicional que leva ao ramo de falha. Uma forma de testar a hipótese é fazer uma cópia do binário e alterar o salto no Ghidra para seguir o ramo de sucesso. Registre a instrução modificada na segunda pergunta do nível.
+Execute `strings Level-0.exe | grep -E '.{10,100}'` e procure uma sequência com o formato esperado pela sala. Confira no descompilador que ela é usada pela função principal, sem transformação adicional, antes de copiá-la.
 
-## Level 3 e Level 4
+Resposta: `L3v...`
 
-5. No Level 3, localize `Rooted !!!` e a função que prepara a senha antes do `strcmp`. A rotina monta bytes em uma variável local e aplica XOR. Observe a memória antes da transformação ou reproduza o laço em Python para identificar a entrada aceita.
-6. No Level 4, a string impressa é transformada no próprio programa. Siga referências de `printf` até a função que percorre o buffer. Ela aplica XOR com `0x37` ou com o índice do byte, conforme uma função auxiliar. Para recuperar o texto original, inspecione a sequência de instruções que inicializa o buffer **antes** da chamada à transformação; os bytes estão distribuídos em constantes little-endian na pilha.
-7. Envie as respostas de cada nível, confira o progresso da sala e exclua os executáveis temporários quando terminar.
+### Pergunta 2 - Level 1
 
-## Perguntas e respostas mascaradas
+Em `Level-1.exe`, encontre a mensagem sobre o “lucky number” e siga suas referências cruzadas no Ghidra. A condição compara a entrada a um inteiro codificado em hexadecimal; converta esse literal para decimal e envie o número decimal.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Level 0 | `L3v...` |
-| - | 2 | Level 1 | `17...` |
-| - | 3 | Level 2 | `L3_...` |
-| - | 4 | Instrução | `J...` |
-| - | 5 | Level 3 | `THM...` |
-| - | 6 | Level 4 | `Ala...` |
+Resposta: `1...`
+
+### Pergunta 3 - Level 2
+
+No `Level-2.exe`, procure a mensagem de sucesso que menciona L4 e siga a referência até a rotina de validação. Inspecione como a variável local é preenchida, considerando a ordem little-endian de cada constante, e reconstrua o texto exigido antes da comparação.
+
+Resposta: `L3_...`
+
+### Pergunta 4 - Instrução
+
+Na mesma rotina do Level 2, identifique o salto condicional que envia o fluxo para o ramo de falha. Faça uma cópia do binário e teste a hipótese alterando somente esse salto no Ghidra para executar o ramo de sucesso. A resposta é o mnemônico da instrução condicional original, não a instrução colocada no patch.
+
+Resposta: `J...`
+
+### Pergunta 5 - Level 3
+
+Em `Level-3.exe`, siga a referência da string `Rooted !!!` até a função que chama `strcmp`. Observe a rotina que monta bytes em uma variável local e aplica XOR; inspecione a memória antes da comparação ou reproduza o laço em Python para obter a entrada aceita. Preserve o formato e a capitalização do texto.
+
+Resposta: `THM...`
+
+### Pergunta 6 - Level 4
+
+No `Level-4.exe`, siga referências de `printf` até a função que transforma um buffer por XOR com `0x37` ou com o índice do byte. Inspecione as instruções que inicializam o buffer **antes** da transformação: constantes little-endian na pilha compõem a frase pedida. Reordene os bytes, mantenha os espaços e copie inclusive a grafia exibida pelo programa.
+
+Resposta: `Ala...`
+
+Confirme as respostas de todos os níveis e exclua os executáveis temporários ao terminar.
 
 ## Arquivos auxiliares
 
-Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+Este guia não requer arquivos auxiliares; os procedimentos estão no próprio texto.

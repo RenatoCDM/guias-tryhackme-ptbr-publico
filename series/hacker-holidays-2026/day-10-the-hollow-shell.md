@@ -2,7 +2,9 @@
 
 Guia da sala [The Hollow Shell](https://tryhackme.com/room/hh-thehollowshell-ddb582ac). O portal aceita ZIPs com caminhos fora do diretório de extração. Um processo em segundo plano executa arquivos Python enviados para `hooks/`.
 
-## 1. Entrar e entender o upload
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Entrar e entender o upload
 
 Inicie apenas a Lab Machine. Na Kali conectada à VPN, confirme o serviço HTTP na porta 5000 e leia o HTML de `/login`. Um comentário revela o login inicial da equipe. Use o par encontrado para guardar a sessão:
 
@@ -24,7 +26,7 @@ curl --path-as-is -s "http://$TARGET:5000/shells/../theme_worker.py"
 
 O código confirma duas falhas: `extract_shell` junta o diretório destino ao nome da entrada ZIP sem validar o caminho final; o worker procura `hooks/*.py` periodicamente e executa o conteúdo.
 
-## 2. Construir uma entrada Zip Slip
+### Construir uma entrada Zip Slip
 
 Crie um ZIP na Kali com um manifesto válido e uma entrada que escape de `shells/<id>/` até `hooks/`. Este exemplo faz o worker procurar a flag de laboratório e escrever uma prova temporária no diretório base, acessível pela rota de arquivos:
 
@@ -60,13 +62,9 @@ sleep 22
 curl --path-as-is -s "http://$TARGET:5000/shells/../hh10-result.txt"
 ```
 
-O resultado indica `/home/roomservice/flag.txt` e a flag. Envie-a na sala, confirme 100% e encerre a Lab Machine.
+O resultado indica `/home/roomservice/flag.txt` e a resposta. Encerre a Lab Machine após a análise.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{z1p...}` |
+Resposta: `THM{z1p...}`
 
 ## Arquivos auxiliares
 

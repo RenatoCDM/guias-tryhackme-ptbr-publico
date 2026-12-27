@@ -2,24 +2,58 @@
 
 Sala: [Block](https://tryhackme.com/room/blockroom) · Categoria: Challenge
 
-1. Baixe o ZIP da tarefa, valide o MD5 informado e extraia `traffic.pcapng` e `lsass.DMP` em uma área isolada da Kali. Não execute o conteúdo da captura ou do dump.
-2. Identifique as autenticações SMB na captura: `tshark -r traffic.pcapng -Y 'ntlmssp.auth.username' -T fields -e frame.number -e ntlmssp.auth.domain -e ntlmssp.auth.username`. A ordem dos quadros distingue a primeira e a segunda pessoa que acessaram o servidor.
-3. Analise o minidump com `pypykatz lsa minidump lsass.DMP` e localize, em **MSV**, os hashes NT das duas contas. Para a primeira, salve o hash em arquivo temporário e use `hashcat -m 1000 -a 0 HASH rockyou.txt` para descobrir a senha. Para a segunda, a pergunta pede o hash NT diretamente.
-4. O restante da troca usa SMB3 com *Transform Headers* criptografados. Extraia de cada autenticação o desafio do servidor, `NTProofStr`, nome, domínio, resposta NTLMv2 e chave de sessão aleatória criptografada. Derive `NTLMv2 = HMAC-MD5(NT_HASH, UTF16LE(UPPER(usuario) + domínio))`, depois `SessionBaseKey = HMAC-MD5(NTLMv2, NTProofStr)` e decifre a chave aleatória por RC4 para obter `ExportedSessionKey`. Verifique o `NTProofStr` antes de prosseguir.
-5. Configure a lista de chaves SMB2 do Wireshark com uma linha por sessão, contendo o ID de sessão na ordem de bytes da rede, a chave exportada e os dois campos de chaves direcionais vazios. O Wireshark aplica a derivação SMB 3.1.1 para decifrar o tráfego AES-GCM. Reabra a captura e confira se os registros `fdSMB` passaram a mostrar os comandos SMB.
-6. Filtre `smb2.cmd==5 && smb2.filename` para associar cada sessão ao CSV lido. Use **File → Export Objects → SMB** ou inspecione os *Read Responses* para recuperar o conteúdo. Cada CSV contém uma flag; relacione-a à conta e à ordem de autenticação antes de responder.
-7. Apague o ZIP, o PCAP, o minidump e os hashes temporários depois da análise.
+## Preparação
 
-## Perguntas e respostas mascaradas
+Baixe o ZIP da tarefa, confirme o MD5 indicado na sala e extraia `traffic.pcapng` e `lsass.DMP` em uma área isolada da Kali. Não execute conteúdo da captura nem do dump. Abra o PCAP no Wireshark e mantenha o dump para análise com `pypykatz`.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Usuário 1 | `mre...` |
-| - | 2 | Senha | `Blo...` |
-| - | 3 | Flag 1 | `THM{SmB...}` |
-| - | 4 | Usuário 2 | `esh...` |
-| - | 5 | Hash | `3f2...` |
-| - | 6 | Flag 2 | `THM{No_...}` |
+## Resolução
+
+### Pergunta 1 - Usuário 1
+
+Liste as autenticações SMB/NTLM da captura em ordem de quadro:
+
+```bash
+tshark -r traffic.pcapng -Y 'ntlmssp.auth.username' \
+  -T fields -e frame.number -e ntlmssp.auth.domain -e ntlmssp.auth.username
+```
+
+A primeira autenticação ao servidor identifica a primeira conta. Anote domínio e nome, mas envie apenas o usuário pedido.
+
+Resposta: `mre...`
+
+### Pergunta 2 - Senha
+
+Analise `lsass.DMP` com `pypykatz lsa minidump lsass.DMP`. Na seção **MSV** da primeira conta, copie o hash NT para um arquivo temporário e teste o formato NTLM contra `rockyou.txt` com `hashcat -m 1000 -a 0 HASH rockyou.txt`. Use `hashcat --show -m 1000 HASH` para ler a senha descoberta, sem confundi-la com o hash.
+
+Resposta: `Blo...`
+
+### Pergunta 3 - Flag 1
+
+Correlacione a primeira autenticação da pergunta 1 com seu `SessionId` SMB. No PCAP, extraia desafio do servidor, `NTProofStr`, nome, domínio, resposta NTLMv2 e chave de sessão aleatória criptografada. Com o hash NT da pergunta 2, derive `NTLMv2 = HMAC-MD5(NT_HASH, UTF16LE(UPPER(usuario) + domínio))` e `SessionBaseKey = HMAC-MD5(NTLMv2, NTProofStr)`; use RC4 para decifrar a chave aleatória e obter `ExportedSessionKey`. Verifique o `NTProofStr` antes de prosseguir.
+
+Na lista de chaves SMB2 do Wireshark, cadastre `SessionId` na ordem de bytes da rede e `ExportedSessionKey`, deixando vazios os campos direcionais. O Wireshark deriva as chaves SMB 3.1.1 e passa a decifrar os `Transform Headers` AES-GCM. Filtre `smb2.cmd==5 && smb2.filename`, identifique o CSV lido nessa primeira sessão e use **File → Export Objects → SMB** ou os `Read Responses` para recuperar seu conteúdo. Leia a flag do CSV.
+
+Resposta: `THM{SmB...}`
+
+### Pergunta 4 - Usuário 2
+
+Volte à lista de `ntlmssp.auth.username` ordenada por `frame.number`. A autenticação posterior, em outra sessão SMB, identifica a segunda conta. Confira o domínio no evento e anote somente o nome de usuário.
+
+Resposta: `esh...`
+
+### Pergunta 5 - Hash
+
+Na saída de `pypykatz lsa minidump lsass.DMP`, localize a seção **MSV** da segunda conta e o campo `NT`. Copie o hash NT de 32 caracteres hexadecimais; esta pergunta pede o hash, sem etapa de quebra de senha.
+
+Resposta: `3f2...`
+
+### Pergunta 6 - Flag 2
+
+Repita a derivação da pergunta 3 com o usuário e o hash NT da segunda conta, usando o desafio, `NTProofStr`, resposta NTLMv2 e chave criptografada da **segunda** autenticação. Cadastre uma segunda linha na lista de chaves SMB2 do Wireshark com o `SessionId` correspondente. Depois de confirmar que a segunda sessão foi decifrada, filtre `smb2.cmd==5 && smb2.filename`, exporte o CSV acessado por essa conta e leia a flag nele.
+
+Resposta: `THM{No_...}`
+
+Ao terminar, apague ZIP, PCAP, minidump e hashes temporários.
 
 ## Arquivos auxiliares
 

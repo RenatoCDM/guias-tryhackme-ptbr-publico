@@ -2,23 +2,55 @@
 
 Sala: [kiba](https://tryhackme.com/room/kiba) · Categoria: Challenge
 
-1. Inicie a Lab Machine, aguarde a configuração dos serviços e enumere as portas. O Kibana fica na porta `5601`. Consulte a versão no painel ou nos arquivos da instalação.
-2. Pesquise as vulnerabilidades da versão identificada do painel e encontre a falha da interface Timelion que permite execução de código. Registre a técnica e a CVE exibidas no aviso para as perguntas da sala. Revise o payload de prova de conceito antes de usá-lo e configure o endereço da interface VPN da Kali para receber um shell.
-3. Com acesso como o usuário da aplicação, leia `user.txt` em seu diretório. Use `man capabilities` e a ajuda da ferramenta de consulta de capabilities para localizar a opção de busca recursiva; execute-a a partir de `/` e descarte erros de permissão.
-4. Analise o executável Python localizado em `.hackmeplease`: ele possui `cap_setuid`. Invoque esse binário para chamar `os.setuid(0)` e abrir um shell. Confirme `id` e leia `/root/root.txt`.
-5. Encerre a VM e limpe arquivos temporários do exploit.
+## Kibana e execução
 
-## Perguntas e respostas mascaradas
+Inicie a Lab Machine, aguarde os serviços e enumere as portas. O Kibana fica na porta `5601`.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Q1 - técnica | `pro...` |
-| - | 2 | Q2 - versão | `6.5...` |
-| - | 3 | Q3 - CVE | `CVE...` |
-| - | 4 | Q4 - flag do usuário | `THM{1s_...}` |
-| - | 5 | Q5 | Sem resposta; clique em **Check** |
-| - | 6 | Q6 - comando | `get...` |
-| - | 7 | Q7 - flag de root | `THM{pr1...}` |
+### Pergunta 1 - técnica
+
+Pesquise os avisos da versão observada do Kibana e identifique a falha da interface Timelion que executa código. A descrição do aviso nomeia a técnica explorada; confirme-a no payload de prova de conceito.
+
+Resposta: `pro...`
+
+### Pergunta 2 - versão
+
+Abra o painel Kibana ou examine seus arquivos de instalação e copie a versão completa exibida. Compare-a com a faixa afetada no aviso antes de executar qualquer payload.
+
+Resposta: `6.5...`
+
+### Pergunta 3 - CVE
+
+Na mesma pesquisa de avisos para a interface Timelion, copie o identificador CVE da falha de execução de código correspondente à versão local.
+
+Resposta: `CVE...`
+
+Revise o payload de prova de conceito e configure o endereço da interface VPN da Kali para receber uma shell. Confirme o usuário do processo com `id` após a conexão.
+
+### Pergunta 4 - flag do usuário
+
+Na shell da aplicação, localize `user.txt` no diretório pessoal do usuário e leia o arquivo. Copie a flag inteira antes de tentar elevação.
+
+Resposta: `THM{1s_...}`
+
+## Capabilities e root
+
+### Pergunta 5 - estudar capabilities
+
+Leia `man capabilities` e confira como capabilities de arquivo podem conceder troca de UID a um executável. A etapa da sala só pede confirmação dessa leitura.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 6 - comando
+
+Consulte a ajuda de `getcap` para achar sua opção recursiva e execute `getcap -r / 2>/dev/null`. Localize o Python em `.hackmeplease` com `cap_setuid` e copie o nome do comando utilizado na enumeração.
+
+Resposta: `get...`
+
+### Pergunta 7 - flag de root
+
+Invoque o Python encontrado para executar `os.setuid(0)` e abrir uma shell. Confirme `id` como root, leia `/root/root.txt`, encerre a VM e limpe os arquivos temporários.
+
+Resposta: `THM{pr1...}`
 
 ## Arquivos auxiliares
 

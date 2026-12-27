@@ -18,7 +18,7 @@ O site principal indica o domínio `incognito.com`. Suas avaliações de jogos e
 
 Confirme na ferramenta de rede do navegador ou em um proxy a estrutura da requisição de avaliação. Como a aplicação usa *virtual hosts*, os comandos e o script abaixo enviam o cabeçalho `Host` explicitamente; não exigem alteração em `/etc/hosts`.
 
-## 2. Upload e shell inicial
+## Pergunta 1 - user.txt
 
 Na Kali, abra um terminal para receber a conexão, escolha a porta e identifique seu IP da VPN:
 
@@ -44,6 +44,10 @@ id
 cat /home/dev2/user.txt
 ```
 
+O conteúdo de `/home/dev2/user.txt` resolve a primeira pergunta.
+
+Resposta: `d14...`
+
 ## 3. Acesso a `dev1`
 
 Inspecione as contas, o correio local e as configurações de *port knocking*:
@@ -65,7 +69,7 @@ ssh dev1@"$IP"
 
 Se a porta continuar filtrada, repita a sequência após confirmar que a Lab Machine terminou de iniciar. A conta `dev2` também pode ser acessível a partir da shell inicial; a primeira flag já está legível sem essa troca.
 
-## 4. Elevação para root
+## Pergunta 2 - root.txt
 
 Como `dev1`, veja as permissões do usuário e a ACL do arquivo de configuração:
 
@@ -96,14 +100,11 @@ id
 cat /root/root.txt
 ```
 
+O conteúdo de `/root/root.txt` resolve a segunda pergunta.
+
+Resposta: `9dc...`
+
 Após registrar a flag, restaure a configuração original e remova a cópia temporária dentro da máquina do laboratório. Encerre a Lab Machine ao terminar.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | user.txt | `d14...` |
-| - | 2 | root.txt | `9dc...` |
 
 ## Arquivos auxiliares
 

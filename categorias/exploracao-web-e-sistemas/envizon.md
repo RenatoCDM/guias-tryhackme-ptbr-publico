@@ -4,7 +4,7 @@ Sala: [envizon](https://tryhackme.com/room/envizon) · Challenge · Hard
 
 Inicie a Lab Machine e use a Kali local na VPN. Substitua `<IP>` pelo endereço do alvo e `<VPN_IP>` pelo IP da Kali. A sala informa o código-fonte da versão de laboratório em [envizon_thm](https://gitlab.com/evait-security/envizon_thm); a análise dos controladores, modelos e fluxo de scans ajuda a localizar cada etapa.
 
-## 1. Nota pública e senha da aplicação
+## Pergunta 1 - What password is used by the current envizon instance?
 
 ```bash
 export IP=<IP>
@@ -30,7 +30,9 @@ PY
 
 Abra `https://<IP>:3000/notes/<HASHID_DA_NOTA_380>` e leia a senha. Use-a na página inicial do envizon e responda à primeira pergunta.
 
-## 2. Upload de script NSE e flag local
+Resposta: `rE8...`
+
+## Pergunta 2 - local.txt
 
 Na aplicação autenticada, inspecione a opção de importar scans Nmap em XML. O upload aceita o conteúdo mesmo quando não é XML válido; a tarefa de importação falha, mas deixa o arquivo salvo no servidor. O formulário de scan manual também permite incluir opções do Nmap, inclusive `--script`. Esses dois caminhos se encontram na execução de um script NSE enviado pelo usuário.
 
@@ -62,7 +64,9 @@ id
 cat /root/local.txt
 ```
 
-## 3. Backup Borg e flag do host
+Resposta: `795...`
+
+## Pergunta 3 - root.txt
 
 Dentro do contêiner, a presença de `/.dockerenv` diferencia o root atual do root da máquina hospedeira. A pasta `/var/backup` é um repositório Borg. A configuração do `borgmatic` informa o caminho e a senha desse repositório:
 
@@ -94,13 +98,7 @@ cat /root/root.txt
 
 Apague a cópia local da chave ao terminar, limpe os arquivos temporários da VM e encerre a Lab Machine.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | What password is used by the current envizon instance? | `rE8...` |
-| - | 2 | local.txt | `795...` |
-| - | 3 | root.txt | `409...` |
+Resposta: `409...`
 
 ## Arquivos auxiliares
 

@@ -22,7 +22,7 @@ curl -u 'rascal:<SENHA_WEB>' http://<IP>/
 
 Se `rockyou.txt` estiver comprimido, descompacte uma cópia antes do teste. Ajuste a concorrência conforme a resposta do laboratório.
 
-## 2. Explorar a busca e ler a flag web
+## Tarefa 1, pergunta 1 - What is the web flag?
 
 A página autenticada chama `/assets/php/search.php` com um objeto JSON como `{"target":""}`. Uma busca vazia lista três arquivos. O JavaScript da página filtra caracteres especiais no navegador, mas é possível enviar a requisição diretamente ao serviço. O [cliente de busca](fox-search.py) prepara a requisição com autenticação básica:
 
@@ -36,7 +36,9 @@ python3 fox-search.py http://<IP> rascal '<SENHA_WEB>' \
 
 O programa injeta `";<COMANDO> "` no campo `target`. O comando `pwd` confirma execução dentro de `/var/www/html/assets/php`, e o arquivo em `/var/www` fornece a primeira flag.
 
-## 3. Encaminhar o SSH interno
+Resposta: `THM{Nzg...}`
+
+## Tarefa 1, pergunta 2 - What is the user flag?
 
 O serviço SSH escuta em `127.0.0.1:22` dentro da VM, portanto não aparece no Nmap externo. Para conferir isso em uma shell de `www-data`, deixe um listener aberto e acione o [cliente de conexão reversa](fox-reverse-shell.py), com o IP da sua interface VPN:
 
@@ -74,7 +76,11 @@ id
 cat ~/user-flag.txt
 ```
 
-## 4. Desviar o `PATH` de `shutdown`
+O conteúdo de `~/user-flag.txt` na conta `fox` resolve a segunda pergunta.
+
+Resposta: `THM{Njg...}`
+
+## Tarefa 1, pergunta 3 - What is the root flag?
 
 ```bash
 sudo -l
@@ -100,13 +106,7 @@ cat /home/rascal/.did-you-think-I-was-useless.root
 
 Leia somente a expressão `THM{...}` no início do arquivo, desconsiderando o texto do prêmio abaixo dela.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the web flag? | `THM{Nzg...}` |
-| 1 | 2 | What is the user flag? | `THM{Njg...}` |
-| 1 | 3 | What is the root flag? | `THM{ODM...}` |
+Resposta: `THM{ODM...}`
 
 ## Arquivos auxiliares
 

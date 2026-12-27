@@ -2,9 +2,9 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/set)
 
-Esta sala combina enumeração de conteúdo web, acesso a um compartilhamento SMB, captura de autenticação NTLMv2 e execução de comandos no Veeam ONE Agent. Substitua `<IP>` pelo endereço da VM e `<VPN_IP>` pelo endereço da interface VPN da sua máquina. Uma Kali conectada diretamente à VPN facilita a captura e o túnel; a AttackBox do TryHackMe também serve.
+Esta sala combina enumeração de conteúdo web, acesso a um compartilhamento SMB, captura de autenticação NTLMv2 e execução de comandos no Veeam ONE Agent. Substitua `<IP>` pelo endereço da VM e `<VPN_IP>` pelo endereço da interface VPN da Kali local.
 
-## 1. Encontrar a primeira flag
+## Tarefa 1, pergunta 1 - Flag 1
 
 Verifique os serviços e o site HTTPS. A página carrega uma relação de funcionários em XML; consulte o arquivo diretamente:
 
@@ -23,7 +23,9 @@ cat /tmp/set-info.txt
 
 O conteúdo de `Info.txt` fornece a primeira flag e indica que o compartilhamento aceita gravação.
 
-## 2. Capturar uma credencial pelo compartilhamento
+Resposta: `THM{4c6...}`
+
+## Tarefa 1, pergunta 2 - Flag 2
 
 Crie um atalho Windows com um ícone remoto que aponte para sua máquina. Quando um usuário abrir a pasta que contém o atalho, o Windows tentará buscar o ícone via SMB e enviará uma autenticação NTLMv2. O IP da URL UNC precisa ser alcançável a partir da VM.
 
@@ -61,7 +63,11 @@ No desktop de MichelleWat, leia `Flag2.txt`:
 Get-Content C:\Users\MichelleWat\Desktop\Flag2.txt
 ```
 
-## 3. Explorar o Veeam ONE Agent
+O conteúdo de `Flag2.txt` resolve a segunda pergunta.
+
+Resposta: `THM{690...}`
+
+## Tarefa 1, pergunta 3 - Flag 3
 
 A porta 2805 do agente está acessível pela própria VM, mas pode não responder diretamente pela VPN. Encaminhe-a por um túnel SSH reverso. Gere uma chave temporária na Kali, autorize a chave pública para o usuário Kali e transfira a privada para a sessão WinRM de MichelleWat. O comando abaixo usa o cliente OpenSSH do Windows; ajuste os caminhos conforme sua instância.
 
@@ -96,13 +102,14 @@ Get-Content C:\Users\MichelleWat\Desktop\set-proof.txt
 
 Depois de confirmar o contexto privilegiado, execute novamente o módulo com um comando que copie ou leia `C:\Users\Administrator\Desktop\Flag3.txt` para um caminho legível por MichelleWat. A execução desse serviço pode interromper a sessão; se a porta 2805 deixar de responder, restabeleça o túnel e aguarde o agente reiniciar antes da próxima tentativa.
 
-## Perguntas e respostas mascaradas
+```text
+set CMD cmd.exe /c type C:/Users/Administrator/Desktop/Flag3.txt > C:/Users/MichelleWat/Desktop/set-flag3.txt
+exploit
+```
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Flag 1 | `THM{4c6...}` |
-| 1 | 2 | Flag 2 | `THM{690...}` |
-| 1 | 3 | Flag 3 | `THM{934...}` |
+Na sessão WinRM, leia `C:\Users\MichelleWat\Desktop\set-flag3.txt` para obter a terceira resposta.
+
+Resposta: `THM{934...}`
 
 ## Arquivos auxiliares
 

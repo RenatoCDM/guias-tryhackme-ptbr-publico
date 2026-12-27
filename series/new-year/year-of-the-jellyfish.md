@@ -2,7 +2,7 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/yearofthejellyfish)
 
-O desafio passa por enumeração de serviços, descoberta de um Monitorr vulnerável, contorno do filtro de upload e escalada local pela versão antiga do `snapd`. Substitua `<IP>` pelo endereço da Lab Machine. Uma Kali própria conectada à VPN conserva ferramentas e histórico, mas a AttackBox do TryHackMe também funciona.
+O desafio passa por enumeração de serviços, descoberta de um Monitorr vulnerável, contorno do filtro de upload e escalada local pela versão antiga do `snapd`. Substitua `<IP>` pelo endereço da Lab Machine e use a Kali local conectada à VPN.
 
 ## 1. Localizar o Monitorr
 
@@ -22,7 +22,7 @@ curl -ksSi --resolve monitorr.robyns-petshop.thm:443:<IP> \
 
 A interface informa a versão `1.7.6m`; o segundo endereço é o endpoint de upload. Uma requisição sem arquivo retorna erros próprios do aplicativo, confirmando que o PHP está ativo.
 
-## 2. Contornar a validação do upload
+## Tarefa 1, pergunta 1 - Flag 1
 
 O upload verifica o cookie `isHuman=1`, rejeita nomes que contenham `php` e trata a extensão inicial como imagem. Um nome com dupla extensão `.jpg.phtml` passa pelos filtros e ainda é interpretado como PHP pelo servidor. Para um teste curto, crie o seguinte arquivo na Kali:
 
@@ -58,7 +58,11 @@ curl -ksSG --resolve monitorr.robyns-petshop.thm:443:<IP> \
   https://monitorr.robyns-petshop.thm/assets/data/usrimg/jelly-probe.jpg.phtml
 ```
 
-## 3. Verificar a falha local do snapd
+O retorno de `cat /var/www/flag1.txt` resolve a primeira pergunta.
+
+Resposta: `THM{MjB...}`
+
+## Tarefa 1, pergunta 2 - Root Flag
 
 Use o canal de comando já confirmado para consultar a versão e o socket:
 
@@ -103,12 +107,9 @@ sudo cat /root/root.txt
 
 O `sudo id` deve mostrar `uid=0(root)`.
 
-## Perguntas e respostas mascaradas
+O comando `sudo cat /root/root.txt` entrega a resposta da segunda pergunta.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Flag 1 | `THM{MjB...}` |
-| 1 | 2 | Root Flag | `THM{YjM...}` |
+Resposta: `THM{YjM...}`
 
 ## Arquivos auxiliares
 

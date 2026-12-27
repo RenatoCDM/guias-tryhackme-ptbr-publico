@@ -2,7 +2,7 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/yearoftheowl)
 
-Esta sala combina enumeração SNMP, uma pista cultural para a senha, WinRM e recuperação de credenciais de backups do Registro do Windows. Substitua `<IP>` pelo endereço da Lab Machine. Uma Kali própria conectada à VPN facilita manter ferramentas e histórico, mas a AttackBox do TryHackMe também serve.
+Esta sala combina enumeração SNMP, uma pista cultural para a senha, WinRM e recuperação de credenciais de backups do Registro do Windows. Substitua `<IP>` pelo endereço da Lab Machine e use a Kali local conectada à VPN.
 
 ## 1. Enumerar a máquina
 
@@ -14,7 +14,7 @@ snmpwalk -v2c -c openview <IP> 1.3.6.1.4.1.77.1.2.25
 
 Se os primeiros testes mostrarem todas as portas filtradas, aguarde a inicialização da VM e repita a enumeração. A porta UDP 161 expõe SNMP com a comunidade `openview`. A lista de usuários revela a conta **Jareth**. A porta 5985 oferece WinRM.
 
-## 2. Interpretar a pista e acessar a conta
+## Tarefa 1, pergunta 1 - User Flag
 
 O enunciado menciona um *labirinto*. Jareth é o personagem de *Labyrinth*; a protagonista é Sarah. Teste o primeiro nome dela, em minúsculas, como senha da conta encontrada:
 
@@ -25,6 +25,10 @@ Get-Content C:\Users\Jareth\Desktop\user.txt
 ```
 
 O `whoami` deve confirmar `year-of-the-owl\jareth`.
+
+O conteúdo de `C:\Users\Jareth\Desktop\user.txt` é a resposta desta pergunta.
+
+Resposta: `THM{Y2I...}`
 
 ## 3. Recuperar os backups na Lixeira
 
@@ -64,7 +68,7 @@ Na Kali, extraia o arquivo. Se o próprio ZIP ainda exceder o limite prático da
 unzip -o /tmp/owl-system.zip -d /tmp/owl-registry
 ```
 
-## 4. Obter acesso de administrador
+## Tarefa 1, pergunta 2 - Admin Flag
 
 O hive `SYSTEM` fornece a chave necessária para interpretar o hive `SAM`. Extraia os hashes locais na Kali:
 
@@ -87,12 +91,9 @@ Get-Content C:\Users\Administrator\Desktop\admin.txt
 
 O `whoami` deve mostrar `year-of-the-owl\administrator`.
 
-## Perguntas e respostas mascaradas
+O conteúdo de `C:\Users\Administrator\Desktop\admin.txt` resolve a segunda pergunta.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | User Flag | `THM{Y2I...}` |
-| 1 | 2 | Admin Flag | `THM{YWF...}` |
+Resposta: `THM{YWF...}`
 
 ## Arquivos auxiliares
 

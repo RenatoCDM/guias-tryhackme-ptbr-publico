@@ -14,6 +14,12 @@ curl -s http://<IP>/ | tail -25
 
 Compare a versão indicada no HTML com a [falha de confusão de extensão do PickleScan](https://github.com/advisories/GHSA-jgw4-cr84-mqxg): uma carga *pickle* comum nomeada com extensão de modelo PyTorch pode passar pela verificação e ser desserializada. O problema foi corrigido em versões posteriores do scanner.
 
+### Tarefa 1, pergunta 1 - Deploy ModelForge
+
+Inicie a Lab Machine e confirme que a aplicação responde em `http://<IP>/`. Esta etapa da sala só exige marcar a conclusão após abrir o serviço.
+
+Resposta: Sem resposta; clique em **Mark as complete**.
+
 ## 2. Execução no contêiner
 
 O auxiliar [`modelforge_probe.py`](scripts/modelforge_probe.py) cria uma classe cujo `__reduce__` devolve `eval` e um argumento. Ele serializa a classe com extensão `.bin` e a envia a `POST /api/models/upload` no campo multipart `file`. Para provar execução, use primeiro `id`:
@@ -30,6 +36,12 @@ python3 scripts/modelforge_probe.py <IP> 'cat /srv/app/flag1.txt'
 ```
 
 O nome do arquivo enviado precisa usar a extensão que reproduz a falha; um `.pkl` malicioso é detectado pelo scanner. Execute a carga somente na Lab Machine desta sala.
+
+### Tarefa 2, pergunta 1 - What is flag 1?
+
+Execute `modelforge_probe.py` com `cat /srv/app/flag1.txt` conforme o bloco acima. A flag aparece em `loaded_type`; confirme antes que `id` retornou `uid=1500(app)`.
+
+Resposta: `THM{p1c...}`
 
 ## 3. Saída do contêiner
 
@@ -52,6 +64,12 @@ python3 scripts/modelforge_probe.py <IP> \
 python3 scripts/modelforge_probe.py <IP> 'cat /srv/app/registry/flag2_output.txt'
 ```
 
+### Tarefa 3, pergunta 1 - What is flag 2?
+
+Após enviar `modelforge_host_flag2.sh`, leia `flag2_output.txt` pelo comando acima. A saída deve vir do hook no host com identidade `modelsvc`, não do processo `app` do contêiner.
+
+Resposta: `THM{h0s...}`
+
 ## 4. Escalada para root
 
 O resultado de `sudo -n -l` mostra a regra `NOPASSWD` para `/usr/bin/rsync -rlptD /opt/modelforge/shared-registry/etc/ /etc/`. Prepare no registro compartilhado o arquivo `etc/sudoers.d/modelsvc` com permissão `0440`; o [arquivo auxiliar](scripts/modelforge_modelsvc_sudoers) concede `NOPASSWD: ALL` ao usuário de serviço deste laboratório. O hook de root executa o `rsync` com **exatamente** os argumentos autorizados, verifica `sudo -n -l` e lê `/root/flag3.txt`.
@@ -68,16 +86,13 @@ python3 scripts/modelforge_probe.py <IP> 'cat /srv/app/registry/root_check.txt'
 
 O problema é a combinação de um diretório gravável pelo usuário menos privilegiado com uma cópia privilegiada para `/etc/`. Se a saída ainda não estiver pronta, espere a execução assíncrona do hook e consulte o mesmo arquivo novamente. Finalize a sala após validar as três provas e encerre a Lab Machine.
 
+### Tarefa 4, pergunta 1 - What is flag 3?
+
+Leia `root_check.txt` depois que o hook tiver concluído o `rsync`. Confirme na saída que a regra de sudo ampliada foi aplicada e que a leitura de `/root/flag3.txt` ocorreu como root; copie somente a flag.
+
+Resposta: `THM{rsy...}`
+
 [Voltar ao índice](README.md)
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Deploy ModelForge | Sem resposta; clique em **Mark as complete** |
-| 2 | 1 | What is flag 1? | `THM{p1c...}` |
-| 3 | 1 | What is flag 2? | `THM{h0s...}` |
-| 4 | 1 | What is flag 3? | `THM{rsy...}` |
 
 ## Arquivos auxiliares
 

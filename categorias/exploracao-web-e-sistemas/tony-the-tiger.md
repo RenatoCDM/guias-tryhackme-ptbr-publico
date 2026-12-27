@@ -2,33 +2,71 @@
 
 Sala: [Tony the Tiger](https://tryhackme.com/room/tonythetiger) · Categoria: Challenge
 
-## Reconhecimento e primeira flag
+## Tarefa 1 - Deploy!
 
-1. Inicie a Lab Machine, conecte a Kali local à VPN e enumere as portas com `nmap -sC -sV -p- IP`. Inspecione o serviço web e identifique o servidor Java JBoss.
-2. Siga a referência a *Frosted Flakes* no conteúdo web. Baixe a imagem indicada e examine seus metadados e sequências legíveis com `file`, `exiftool` e `strings`. Uma flag aparece nesse material.
+Inicie a Lab Machine e confirme que a Kali local alcança o IP pela VPN. Marque a etapa de implantação.
 
-## Desserialização e privilégios
+Resposta: sem entrada; clique em **Check**.
 
-3. Pesquise a versão do JBoss e a CVE-2015-7501. O material da tarefa Exploit inclui um exemplo de payload para desserialização Java. Ajuste os endereços de callback e confirme primeiro uma execução simples com um listener da Kali. Analise o código antes de executá-lo no laboratório.
-4. Com o shell obtido, enumere `/home`, arquivos ocultos e permissões. A pista para o usuário `jboss` está em um arquivo oculto de seu diretório; use-a para acessar a conta e localizar a flag do usuário.
-5. Execute `sudo -l`. A permissão de `find` permite executar um comando como root: `sudo find . -exec /bin/sh \; -quit`. Leia o arquivo de root. Seu conteúdo está codificado; decodifique Base64 e identifique o hash antes de pesquisar a senha correspondente em uma lista local, por exemplo com John.
-6. Encerre a Lab Machine ao terminar. As respostas variam por etapa; confira o formato solicitado antes de enviá-las.
+## Tarefa 2 - LAMP
 
-## Perguntas e respostas mascaradas
+Leia a explicação introdutória da tarefa sobre o conjunto Linux, servidor web, banco e linguagem de aplicação. A sigla solicitada é formada pelas iniciais dessas quatro camadas.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Task 1 - Deploy! | Sem resposta; clique em **Check** |
-| - | 2 | Task 2 - LAMP | `la...` |
-| - | 3 | Task 2 - sigla de negação de serviço | `D...` |
-| - | 4 | Task 2 - representação serializada | `byt...` |
-| - | 5 | Task 3 - servidor/engine JSP | `Apa...` |
-| - | 6 | Task 3 - plataforma Java | `JBo...` |
-| - | 7 | Task 4 - flag de Tony | `THM{Ton...}` |
-| - | 8 | Task 5 - Exploit! | Sem resposta; clique em **Check** |
-| - | 9 | Task 6 - flag de JBoss | `THM{50c...}` |
-| - | 10 | Task 7 - senha final | `zxc...` |
-| - | 11 | Task 8 - Final Remarks | Sem resposta; clique em **Check** |
+Resposta: `l...`
+
+## Tarefa 2 - Sigla de negação de serviço
+
+Na mesma introdução, identifique o termo inglês para ataque que torna um serviço indisponível e use sua sigla, preservando maiúsculas e minúsculas.
+
+Resposta: `D...`
+
+## Tarefa 2 - Representação serializada
+
+Leia a definição de serialização na tarefa: um objeto é convertido em uma sequência transmissível de bytes. Envie o termo inglês usado para essa representação.
+
+Resposta: `byt...`
+
+## Tarefa 3 - Servidor/engine JSP
+
+Varra os serviços com `nmap -sC -sV -p- IP` e examine o banner HTTP do servidor Java. Copie o nome completo da engine JSP e sua versão mostrados pelo serviço.
+
+Resposta: `Apa...`
+
+## Tarefa 3 - Plataforma Java
+
+No mesmo reconhecimento, abra a interface web e identifique a plataforma de aplicação Java exibida no cabeçalho ou nas páginas de administração. Não confunda a plataforma com a engine JSP da pergunta anterior.
+
+Resposta: `JBo...`
+
+## Tarefa 4 - Flag de Tony
+
+Siga a referência a *Frosted Flakes* no site, baixe a imagem indicada e examine `file`, `exiftool` e `strings`. Procure a flag nas sequências legíveis do arquivo.
+
+Resposta: `THM{Ton...}`
+
+## Tarefa 5 - Exploit!
+
+Confira a versão do JBoss e a CVE-2015-7501. Leia o código de exemplo da tarefa, ajuste o callback para o IP da Kali e confirme execução no laboratório com um listener. Após validar a etapa de exploração, marque a pergunta informativa.
+
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 6 - Flag de JBoss
+
+Na shell obtida pela desserialização, enumere `/home` e arquivos ocultos. A pista no diretório de `jboss` permite acessar essa conta; localize e leia a flag de usuário em seu diretório pessoal.
+
+Resposta: `THM{50c...}`
+
+## Tarefa 7 - Senha final
+
+Execute `sudo -l`. A regra de `find` permite uma shell privilegiada com `sudo find . -exec /bin/sh \; -quit`. Confirme `id`, leia o arquivo final em `/root`, decodifique o conteúdo em Base64 e identifique o hash. Teste-o com John e uma lista local; a senha recuperada é a resposta.
+
+Resposta: `zxc...`
+
+## Tarefa 8 - Final Remarks
+
+Depois de conferir as respostas e encerrar a Lab Machine, marque a tarefa final.
+
+Resposta: sem entrada; clique em **Check**.
 
 ## Arquivos auxiliares
 

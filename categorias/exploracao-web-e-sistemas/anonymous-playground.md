@@ -4,7 +4,7 @@ Sala: [Anonymous Playground](https://tryhackme.com/room/anonymousplayground) · 
 
 Inicie a Lab Machine da sala e conecte sua Kali local à VPN. Substitua `<IP>` pelo endereço da máquina. O caminho encadeia um cookie de acesso, uma cifra de pares de letras, exploração de binário e uma tarefa de backup executada por root.
 
-## 1. Página restrita e primeiro usuário
+## Pergunta 1 - User 1 Flag
 
 ```bash
 export IP=<IP>
@@ -29,7 +29,9 @@ cat ~/flag.txt
 
 O nome decodificado também aparece na página dos integrantes. Registre a primeira flag antes de avançar.
 
-## 2. Binário SUID e segundo usuário
+Resposta: `918...`
+
+## Pergunta 2 - User 2 Flag
 
 Na conta inicial, examine os arquivos e permissões do diretório pessoal:
 
@@ -63,7 +65,9 @@ cat /home/spooky/flag.txt
 
 O `cat` final mantém a entrada padrão aberta para a shell gerada pelo binário. Se os endereços diferirem na instância, substitua-os pelos valores medidos localmente. A segunda flag está no diretório de `spooky`.
 
-## 3. Backup do root
+Resposta: `69e...`
+
+## Pergunta 3 - Root Flag
 
 Com a shell do segundo usuário, consulte a tarefa periódica:
 
@@ -93,13 +97,7 @@ cat /root/flag.txt
 
 Depois de registrar a terceira flag, remova os arquivos de checkpoint e o script de `/home/spooky`, além da cópia em `/tmp`. Encerre a Lab Machine.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | User 1 Flag | `918...` |
-| - | 2 | User 2 Flag | `69e...` |
-| - | 3 | Root Flag | `bc5...` |
+Resposta: `bc5...`
 
 ## Arquivos auxiliares
 

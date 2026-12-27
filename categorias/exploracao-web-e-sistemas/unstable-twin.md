@@ -2,30 +2,47 @@
 
 Sala: [Unstable Twin](https://tryhackme.com/room/unstabletwin) · Categoria: Challenge
 
-## Reconhecimento e API
+## Pergunta 1 - Q1, versão
 
-1. Inicie a Lab Machine e use a Kali na VPN. Enumere as portas com `nmap -sC -sV -p- IP` e visite a aplicação web.
-2. Consulte `/info` e compare os cabeçalhos e respostas das requisições repetidas. A aplicação alterna entre as instâncias de Vincent e Mary Ann, com versões diferentes.
-3. Enumere os caminhos da API. A rota `/api/login` aceita credenciais em JSON. Teste o parâmetro de usuário para injeção SQL e descubra o número de colunas antes de usar `UNION SELECT`.
+Inicie a Lab Machine, enumere as portas com `nmap -sC -sV -p- IP` e consulte `/info` na aplicação web. Leia o valor de versão apresentado pela instância que respondeu.
 
-## Credenciais e arquivos
+Resposta: `1.3...`
 
-4. Consulte a estrutura SQLite e extraia as linhas das tabelas de usuários e notas. Relacione a nota de Mary Ann ao hash de senha e recupere a credencial com uma ferramenta de quebra de hashes adequada ao formato encontrado.
-5. Entre por SSH como Mary Ann, leia as notas do diretório pessoal e a primeira flag. As notas apontam para imagens servidas pela aplicação em `/get_image?name=...`.
-6. Baixe as imagens e procure dados escondidos com `steghide info` e `steghide extract`. Use as pistas nas notas para selecionar a senha e ordenar os fragmentos pelas cores do arco-íris.
-7. Una os fragmentos na ordem indicada e decodifique a string em Base62. O resultado contém a flag final. Encerre a Lab Machine ao concluir.
+## Pergunta 2 - Q2, comportamento das instâncias
 
-## Perguntas e respostas mascaradas
+Repita a consulta a `/info` várias vezes e compare cabeçalhos, versão e identidade retornada. A aplicação alterna entre Vincent e Mary Ann; use essa evidência para responder à pergunta da sala sobre o comportamento do serviço.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Q1 - versão | `1.3...` |
-| - | 2 | Q2 | `N...` |
-| - | 3 | Q3 | `...` |
-| - | 4 | Q4 | `Ora...` |
-| - | 5 | Q5 | `exp...` |
-| - | 6 | Q6 - flag 1 | `THM{Mar...}` |
-| - | 7 | Q7 - flag 2 | `THM{The...}` |
+Resposta: `N...`
+
+## Pergunta 3 - Q3, número de colunas
+
+Enumere os caminhos da API e envie JSON a `/api/login`. Teste a injeção SQL no usuário com `ORDER BY` crescente até encontrar a primeira coluna inválida; o número anterior é a quantidade de colunas exigida pelo `UNION SELECT`.
+
+Resposta: `...`
+
+## Pergunta 4 - Q4, pista da nota
+
+Com a quantidade de colunas confirmada, consulte o esquema SQLite e extraia as linhas das tabelas de usuários e notas. Leia a pista associada a Mary Ann e confira o valor pedido pela quarta pergunta no próprio registro.
+
+Resposta: `Ora...`
+
+## Pergunta 5 - Q5, credencial
+
+Relacione a nota de Mary Ann ao hash de senha extraído do banco. Identifique o formato do hash e recupere a senha com uma ferramenta de quebra e uma lista de palavras apropriada ao laboratório. O texto recuperado responde à quinta pergunta e permite o SSH.
+
+Resposta: `exp...`
+
+## Pergunta 6 - Q6, primeira flag
+
+Entre por SSH como Mary Ann com a senha recuperada, leia as notas no diretório pessoal e o arquivo da primeira flag. As notas também indicam as imagens da próxima etapa em `/get_image?name=...`.
+
+Resposta: `THM{Mar...}`
+
+## Pergunta 7 - Q7, segunda flag
+
+Baixe as imagens indicadas nas notas e examine cada uma com `steghide info` e `steghide extract`. Use as pistas para a senha da esteganografia, ordene os fragmentos pelas cores do arco-íris e decodifique a string resultante em Base62. Envie a flag final e encerre a Lab Machine.
+
+Resposta: `THM{The...}`
 
 ## Arquivos auxiliares
 

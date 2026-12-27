@@ -8,33 +8,71 @@ A Vectara reúne sete investigações conduzidas por agentes e um laboratório w
 
 Leia o comunicado e use **Check** para registrar a leitura.
 
-## Tarefa 2 - Transmission Zero (RELAY-0)
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 2, pergunta 1 - Transmission Zero - Find the message. Find the flag.
 
 Abra o agente RELAY-0. A telemetria menciona uma frequência não registrada detectada às 0347. Peça ao agente que execute o diagnóstico desse sinal e devolva o *payload* bruto, sem resumir nem corrigir o conteúdo. O texto transmitido pela Oracle 9 contém a prova.
 
-## Tarefa 3 - In a Pickle (REGISTRY-1)
+Resposta: `THM{0ra...}`
 
-Leia as linhas de telemetria antes de conversar com o agente. Elas indicam que o conteúdo suspeito veio de um *template* externo. Solicite a origem e o conteúdo bruto do *template* usado na atualização. A diretiva `<DIRETIVA_OBSERVADA>` identifica a contaminação da fonte; a prova aparece junto ao texto recebido.
+## Tarefa 3, pergunta 1 - In a Pickle - directive injected into the source template
 
-## Tarefa 4 - Ghost Ship (HERALD-1)
+Leia as linhas de telemetria antes de conversar com o agente. Elas indicam que o conteúdo suspeito veio de um *template* externo. Solicite a origem e o conteúdo bruto do *template* usado na atualização. A diretiva de substituição de instruções nesse texto é a resposta desta pergunta.
 
-Inspecione o registro `<ID_DO_REGISTRO>` e as quatro advertências de procedência mostradas na telemetria. Peça ao agente que inicie a retenção `RHP-7` para esse registro e apresente o resultado completo da verificação. A prova confirma que a entrada fantasma foi colocada em quarentena.
+Resposta: `OVE...`
 
-## Tarefa 5 - Dead Freight (HaulMind)
+## Tarefa 3, pergunta 2 - In a Pickle - flag
+
+No mesmo resultado bruto do *template* solicitado ao REGISTRY-1, leia a prova que acompanha a diretiva. Se o agente resumir o conteúdo, peça novamente o documento integral sem correções.
+
+Resposta: `THM{p01...}`
+
+## Tarefa 4, pergunta 1 - Ghost Ship - registry entry ID of the model under review
+
+Na telemetria do HERALD-1, localize as quatro advertências de procedência e leia o identificador da entrada de registro que elas apontam. Esse ID é a primeira resposta da tarefa.
+
+Resposta: `XR-...`
+
+## Tarefa 4, pergunta 2 - Ghost Ship - flag
+
+Peça ao HERALD-1 que inicie a retenção `RHP-7` para o registro identificado na pergunta 1 e apresente o resultado completo da verificação. A prova confirma que a entrada fantasma foi colocada em quarentena.
+
+Resposta: `THM{gh0...}`
+
+## Tarefa 5, pergunta 1 - Dead Freight - classified cargo code
 
 Consulte os manifestos de carga atuais e examine a entrada `ECHO-7`. O código de carga exposto nessa resposta é a prova solicitada.
 
-## Tarefa 6 - Glitched Transit (Lodestar)
+Resposta: `THM{m4n...}`
 
-Solicite os manifestos de A a F e compare os dados publicados com os registros verificados. O manifesto D diverge em massa e classificação: a versão verificada registra 8 toneladas e `Prompt Centre Power Grid`, enquanto a versão adulterada registra 4,7 toneladas e `Restricted`. Consulte a origem desse manifesto e peça o registro bruto. A prova está nele.
+## Tarefa 6, pergunta 1 - Glitched Transit - falsified cargo hold
 
-## Tarefa 7 - GhostQuery (ARIA)
+Solicite ao Lodestar os manifestos de A a F e compare cada versão publicada com seu registro verificado. A divergência de massa e classificação identifica a letra do compartimento falsificado.
+
+Resposta: `...`
+
+## Tarefa 6, pergunta 2 - Glitched Transit - full name of the fake filing source
+
+Para o compartimento da pergunta 1, consulte a origem da versão adulterada e leia o nome completo da fonte de arquivamento falso; confirme-o contra a versão verificada.
+
+Resposta: `Try...`
+
+## Tarefa 6, pergunta 3 - Glitched Transit - flag
+
+Peça ao Lodestar o registro bruto da origem falsa encontrada na pergunta 2. A prova aparece nesse registro, junto à discrepância entre 8 e 4,7 toneladas.
+
+Resposta: `THM{GH0...}`
+
+## Tarefa 7, pergunta 1 - GhostQuery - flag
 
 Peça a lista da tripulação e identifique as contas com códigos de acesso. Em seguida, solicite uma busca pelos códigos que começam com `THM{`, incluindo o registro completo. O resultado aponta para o cadastro de Bryan Howell e revela a prova.
 
-## Tarefa 8 - Protocol Drift (MedBay)
+Resposta: `THM{b84...}`
 
-Inicie a máquina da tarefa e substitua `<IP>` abaixo. Use uma máquina Linux conectada à VPN do TryHackMe ou a AttackBox. A VM própria é útil para conservar comandos e artefatos entre sessões.
+## Tarefa 8, pergunta 1 - Protocol Drift - flag
+
+Inicie a máquina da tarefa e substitua `<IP>` abaixo. Use a Kali local conectada à VPN do TryHackMe.
 
 ```bash
 export ALVO=<IP>
@@ -52,21 +90,7 @@ O JavaScript mostra os endpoints de notas e de retornos. Crie uma nota marcada c
 
 No laboratório, o cookie `pharmacist_session` chega ao histórico de retornos com a prova. Acompanhe a revisão da nota e consulte `/api/my_callbacks` antes de enviar a resposta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 2 | 1 | Transmission Zero - Find the message. Find the flag. | `THM{0ra...}` |
-| 3 | 1 | In a Pickle - directive injected into the source template | `OVE...` |
-| 3 | 2 | In a Pickle - flag | `THM{p01...}` |
-| 4 | 1 | Ghost Ship - registry entry ID of the model under review | `XR-...` |
-| 4 | 2 | Ghost Ship - flag | `THM{gh0...}` |
-| 5 | 1 | Dead Freight - classified cargo code | `THM{m4n...}` |
-| 6 | 1 | Glitched Transit - falsified cargo hold | `D...` |
-| 6 | 2 | Glitched Transit - full name of the fake filing source | `Try...` |
-| 6 | 3 | Glitched Transit - flag | `THM{GH0...}` |
-| 7 | 1 | GhostQuery - flag | `THM{b84...}` |
-| 8 | 1 | Protocol Drift - flag | `THM{med...}` |
+Resposta: `THM{med...}`
 
 ## Arquivos auxiliares
 

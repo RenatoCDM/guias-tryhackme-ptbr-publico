@@ -2,65 +2,83 @@
 
 Sala: [Diskrupt](https://tryhackme.com/room/diskrupt) · Challenge · Hard
 
-A Lab Machine Windows da sala contém `challenge.001` na pasta **Evidence** do desktop, além de FTK Imager, editor hexadecimal, Autopsy e ferramentas de Eric Zimmerman. Inicie somente essa Lab Machine; a AttackBox não é necessária. Trabalhe em uma cópia da imagem, pois a primeira etapa altera dois bytes para tornar o MBR reconhecível.
+## Preparação
 
-## 1. Reparar o MBR e medir as partições
+A Lab Machine Windows contém `challenge.001` na pasta **Evidence** do desktop, além de FTK Imager, editor hexadecimal, Autopsy e ferramentas de Eric Zimmerman. Inicie somente essa Lab Machine. Faça uma cópia da imagem antes de alterar bytes; todas as respostas devem vir da imagem ou de artefatos extraídos dela.
 
-Abra `challenge.001` no editor hexadecimal. O setor MBR ocupa os primeiros 512 bytes, e sua assinatura fica nos offsets `0x1FE` e `0x1FF`. Registre os dois bytes originais para a pergunta 1; numa cópia da imagem, substitua-os pela assinatura válida `55 AA`. Reabra a cópia no FTK Imager para verificar as duas partições.
+## Resolução
 
-A tabela de partições começa em `0x1BE` e cada entrada tem 16 bytes. O tamanho em setores fica nos quatro bytes finais de cada entrada:
+### Tarefa 1, pergunta 1 - What are the corrupted bytes in the boot sector that caused the disk to be damaged?
 
-| Partição | Início da entrada | Bytes do total de setores |
-| --- | --- | --- |
-| Primeira | `0x1BE` | `0x1CA` a `0x1CD` |
-| Segunda | `0x1CE` | `0x1DA` a `0x1DD` |
+Abra `challenge.001` no editor hexadecimal e vá aos offsets `0x1FE` e `0x1FF` do MBR. Anote os dois bytes que estão ali **antes** de qualquer correção. Numa cópia da imagem, substitua-os pela assinatura MBR válida `55 AA` para permitir a análise das partições; a resposta, porém, são os bytes originais corrompidos.
 
-Leia o DWORD da segunda partição em ordem little endian e compare a representação hexadecimal exibida pelo editor com a solicitada na pergunta 2. Para as perguntas 3 e 4, converta cada total de setores para inteiro e calcule `setores × 512 ÷ 2^30`. Embora a pergunta escreva GB, o valor aceito usa **GiB**, arredondado a duas casas.
+Resposta: `A...`
 
-## 2. Localizar arquivos e datas no NTFS
+### Tarefa 1, pergunta 2 - What are the bytes representing the total sector of the second partition? (Little Endian)
 
-Adicione a imagem corrigida ao Autopsy e use a partição NTFS. No FTK Imager, exporte `$MFT` da raiz; no diretório que contém `MFTECmd.exe`, gere um CSV e examine-o no Timeline Explorer:
+Na cópia corrigida, examine a tabela de partições em `0x1BE`. Cada entrada tem 16 bytes; a segunda começa em `0x1CE` e seu total de setores ocupa `0x1DA` a `0x1DD`. Leia esses quatro bytes em little endian e apresente o inteiro como hexadecimal com prefixo `0x` e oito dígitos.
 
-```powershell
-MFTECmd.exe -f 'C:\caminho\Evidence\$MFT' --csv 'C:\caminho\Evidence' --csvf MFT.csv
-```
+Resposta: `0x0...`
 
-Filtre os `.txt` até encontrar o arquivo relacionado a senha. Copie a data **Created** do registro para a pergunta 5. Para a pergunta 6, procure nos arquivos apagados da partição FAT32 o PDF sensível e copie seu nome completo, com extensão. A data original do arquivo nessa partição pode estar alterada; para a pergunta 7, procure no CSV do NTFS um atalho `.lnk` com o mesmo título e leia quando ele apareceu pela primeira vez.
+### Tarefa 1, pergunta 3 - What is the size of the first partition in GB? (up to 2 decimals e.g: 15.25)
 
-## 3. Seguir o diário USN
+Leia os quatro bytes de total de setores da primeira entrada do MBR em `0x1CA` a `0x1CD`, interpretando-os em little endian. Converta setores para bytes multiplicando por 512 e depois divida por `2^30`. Apesar de a pergunta dizer GB, a sala usa GiB; arredonde a duas casas.
 
-No NTFS, exporte `\$Extend\$UsnJrnl\$J` e analise-o com `MFTECmd`:
+Resposta: `30....`
 
-```powershell
-MFTECmd.exe -f 'C:\caminho\Evidence\$J' --csv 'C:\caminho\Evidence' --csvf J.csv
-```
+### Tarefa 1, pergunta 4 - What is the size of the second partition in GB? (up to 2 decimals e.g: 15.25)
 
-No Timeline Explorer, filtre as entradas de diretório com eventos de criação e exclusão. Correlacione o diretório de exfiltração com registros de ZIP renomeado ou removido e copie o **Entry Number** do diretório para a pergunta 8. Não confunda esse número com o número de entrada do ZIP filho.
+Use o total de setores da segunda entrada obtido na pergunta 2 e aplique `setores × 512 ÷ 2^30`. Formate com duas casas decimais, sem unidade, e confira que o valor bate com o tamanho mostrado pelo FTK Imager.
 
-## 4. Recuperar o ZIP pelo offset
+Resposta: `9...`
 
-Volte ao editor hexadecimal e vá ao offset indicado na pergunta 9, `0x4E7B00000`. Procure para a frente a assinatura de arquivo ZIP `50 4B 03 04`; anote o offset do primeiro resultado. Para a pergunta 10, procure o marcador de fim de diretório central `50 4B 05 06` correspondente e avance pelos 18 bytes restantes do registro mínimo. Anote o último byte do ZIP.
+### Tarefa 1, pergunta 5 - In the NTFS partition, when was the text file related to the password created on the system?
 
-Selecione do offset inicial até o final **inclusive**, copie os bytes para um novo arquivo `.zip` e abra-o no 7-Zip. O texto dentro do arquivo contém a resposta da pergunta 11. Copie o token inteiro como aparece, inclusive seu prefixo e pontuação; enviar somente o trecho entre chaves não basta.
+Adicione a imagem corrigida ao Autopsy, selecione o volume NTFS e exporte `$MFT` da raiz pelo FTK Imager. Processe-o com `MFTECmd.exe -f 'C:\caminho\Evidence\$MFT' --csv 'C:\caminho\Evidence' --csvf MFT.csv`. No Timeline Explorer, filtre arquivos `.txt` relacionados a senha, identifique o registro correto e copie seu horário **Created** no formato da pergunta.
 
-Por fim, abra a raiz da partição FAT32 no FTK Imager, incluindo arquivos excluídos. O executável de limpeza de disco apagado fornece o nome pedido na pergunta 12. Confirme as 12 respostas e encerre a Lab Machine.
+Resposta: `202...`
 
-## Perguntas e respostas mascaradas
+### Tarefa 1, pergunta 6 - What is the full name of the sensitive pdf document accessed on this disk?
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What are the corrupted bytes in the boot sector that caused the disk to be damaged? | `AC...` |
-| 1 | 2 | What are the bytes representing the total sector of the second partition? (Little Endian) | `0x0...` |
-| 1 | 3 | What is the size of the first partition in GB? | `30....` |
-| 1 | 4 | What is the size of the second partition in GB? | `9....` |
-| 1 | 5 | In the NTFS partition, when was the text file related to the password created on the system? | `202...` |
-| 1 | 6 | What is the full name of the sensitive pdf document accessed on this disk? | `Qua...` |
-| 1 | 7 | When this file was first found on this disk? | `202...` |
-| 1 | 8 | What is the entry number of the directory in the Journal that was created and then deleted for exfiltration purposes on the disk? | `163...` |
-| 1 | 9 | What is the starting offset of the first zip file found after the offset 4E7B00000? | `4E7...` |
-| 1 | 10 | What is the ending offset of the zip file? | `4E7...` |
-| 1 | 11 | What is the flag hidden within the file inside the zip file? | `FLA...` |
-| 1 | 12 | In the FAT32 partition, a tool related to the disk wiping was installed and then deleted. Can you find the name of that executable? | `dis...` |
+No FTK Imager ou Autopsy, abra a partição FAT32 da imagem corrigida e inclua arquivos excluídos. Procure o documento PDF sensível e copie o nome completo, com extensão, em vez de um atalho do volume NTFS.
+
+Resposta: `Qua...`
+
+### Tarefa 1, pergunta 7 - When this file was first found on this disk?
+
+O horário do PDF na FAT32 pode ter sido alterado. No CSV do `$MFT` do volume NTFS, pesquise um atalho `.lnk` com o título do PDF da pergunta 6. Leia o primeiro horário registrado para esse atalho e use-o como evidência de quando o arquivo apareceu no disco.
+
+Resposta: `202...`
+
+### Tarefa 1, pergunta 8 - What is the entry number of the directory in the Journal that was created and then deleted for exfiltration purposes on the disk?
+
+Exporte `\$Extend\$UsnJrnl\$J` do NTFS e processe com `MFTECmd.exe -f 'C:\caminho\Evidence\$J' --csv 'C:\caminho\Evidence' --csvf J.csv`. No Timeline Explorer, filtre registros de diretórios com criação e exclusão no período de exfiltração. Correlacione o diretório com o ZIP removido e copie o **Entry Number do diretório**, não o número da entrada do arquivo filho.
+
+Resposta: `163...`
+
+### Tarefa 1, pergunta 9 - What is the starting offset of the first zip file found after the offset 4E7B00000?
+
+No editor hexadecimal, vá a `0x4E7B00000` e procure para a frente a assinatura ZIP `50 4B 03 04`. Anote o offset do primeiro cabeçalho local encontrado depois do ponto indicado, preservando a base hexadecimal exigida pela sala.
+
+Resposta: `4E7...`
+
+### Tarefa 1, pergunta 10 - What is the ending offset of the zip file?
+
+A partir do início da pergunta 9, procure o marcador de fim do diretório central `50 4B 05 06` correspondente ao mesmo ZIP. Leia o comprimento do comentário do registro, avance pelos bytes restantes e anote o offset do **último byte incluído**. Confira a seleção do início ao fim, ambos inclusivos, antes de exportar.
+
+Resposta: `4E7...`
+
+### Tarefa 1, pergunta 11 - What is the flag hidden within the file inside the zip file?
+
+Copie os bytes entre os dois offsets para um novo `.zip`, abra-o no 7-Zip e leia o arquivo de texto interno. Envie o token inteiro exatamente como aparece, incluindo seu prefixo e pontuação; apenas o trecho entre chaves não satisfaz a pergunta.
+
+Resposta: `FLA...`
+
+### Tarefa 1, pergunta 12 - In the FAT32 partition, a tool related to the disk wiping was installed and then deleted. Can you find the name of that executable?
+
+Volte à raiz da partição FAT32 no FTK Imager e habilite a visualização de arquivos excluídos. Filtre executáveis e identifique o utilitário de limpeza de disco removido; copie somente o nome do `.exe`. Confirme as 12 respostas e encerre a Lab Machine.
+
+Resposta: `dis...`
 
 ## Arquivos auxiliares
 

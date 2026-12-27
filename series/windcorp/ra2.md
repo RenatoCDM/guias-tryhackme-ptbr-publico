@@ -4,7 +4,7 @@
 
 Nesta sequência da Ra, o controlador de domínio expõe um registro DNS informativo, um certificado em backup e um portal de PowerShell. A exploração passa por uma atualização DNS insegura, captura NTLMv2 e abuso de `SeImpersonatePrivilege`. Substitua `<IP>` pelo endereço da sua instância e `<VPN_IP>` pelo IP da interface que recebe conexões da VPN.
 
-## 1. Consultar o DNS
+## Tarefa 1, pergunta 1 - Flag 1
 
 Espere o servidor iniciar completamente. Verifique os serviços e consulte o registro TXT do domínio no próprio DNS da VM:
 
@@ -14,6 +14,8 @@ dig @<IP> windcorp.thm TXT +short
 ```
 
 O valor TXT é a primeira flag. Ele também indica que o servidor aceita atualizações dinâmicas sem autenticação, informação necessária para a próxima etapa.
+
+Resposta: `THM{All...}`
 
 ## 2. Obter o certificado do serviço
 
@@ -100,7 +102,7 @@ john /usr/share/responder/logs/HTTP-NTLMv2-<IP>.txt \
 netexec smb <IP> -d windcorp.thm -u edwardle -p '<SENHA_ENCONTRADA>' --shares
 ```
 
-## 4. Ler a segunda flag
+## Tarefa 1, pergunta 2 - Flag 2
 
 O compartilhamento `Users` permite à conta `edwardle` ler o seu próprio perfil:
 
@@ -110,7 +112,9 @@ smbclient //<IP>/Users -U 'windcorp/edwardle%<SENHA_ENCONTRADA>'
 
 Entre em `edwardle.WINDCORP/Desktop` e leia `Flag 2.txt`. O mesmo arquivo também pode ser consultado pelo portal PowerShell em `https://fire.windcorp.thm/powershell/`, usando `windcorp\edwardle` e `fire.windcorp.thm` como computador de destino.
 
-## 5. Abusar de `SeImpersonatePrivilege`
+Resposta: `THM{8a1...}`
+
+## Tarefa 1, pergunta 3 - Flag 3
 
 No portal PowerShell, verifique o privilégio:
 
@@ -131,13 +135,7 @@ python3 scripts/ra2_pswa.py PrintSpoofer64.exe
 
 O script pede a senha de `edwardle` sem mostrá-la no terminal. O comando elevado copia os arquivos de texto do Desktop do administrador para o Desktop de `edwardle`; no final, a flag também pode ser lida com `smbclient` em `edwardle.WINDCORP/Desktop/Flag 3.txt`.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Flag 1 | `THM{All...}` |
-| 1 | 2 | Flag 2 | `THM{8a1...}` |
-| 1 | 3 | Flag 3 | `THM{9a8...}` |
+Resposta: `THM{9a8...}`
 
 ## Arquivos auxiliares
 

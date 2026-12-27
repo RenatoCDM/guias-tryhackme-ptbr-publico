@@ -26,6 +26,12 @@ smbclient //<IP>/Home -U '<VISITANTE>'
 # Dentro do smbclient: ls; more user.txt
 ```
 
+### Tarefa 2, pergunta 1 - User flag
+
+Na sessão `smbclient` autenticada como visitante, execute `ls` no compartilhamento `Home` e abra `user.txt` com `more user.txt`. Copie a flag integral desse arquivo; essa etapa dispensa acesso administrativo.
+
+Resposta: `THM{Gu3...}`
+
 Consulte o LDAP autenticado. Procure contas com nomes incompatíveis com a lista comum de funcionários: uma delas identifica o backdoor plantado. Examine também contas de serviço com `servicePrincipalName`, `TRUSTED_TO_AUTH_FOR_DELEGATION` e `msDS-AllowedToDelegateTo`.
 
 ```bash
@@ -34,6 +40,12 @@ ldapsearch -x -H ldap://<IP> -D '<DOMINIO>\<VISITANTE>' -W \
   -b 'DC=COOCTUS,DC=CORP' \
   '(objectClass=user)' sAMAccountName servicePrincipalName msDS-AllowedToDelegateTo
 ```
+
+### Tarefa 2, pergunta 2 - conta plantada
+
+Compare os `sAMAccountName` da consulta LDAP com as contas normais de funcionários e de serviço. A conta de nome administrativo incompatível com o padrão é o backdoor plantado; confirme-a também nos relatórios de `ldapdomaindump`.
+
+Resposta: `adm...`
 
 ## 3. Recuperar a senha da conta de serviço
 
@@ -74,15 +86,23 @@ Get-Content C:\PerfLogs\Admin\root.txt
 
 O arquivo `user.txt` contém a flag de usuário. A conta plantada vem da enumeração LDAP. Os dois arquivos `priv-esc` contêm as flags dos usuários privilegiados; `root.txt` encerra a sala. Copie cada valor integralmente, preservando maiúsculas, pontuação e os três pontos quando aparecerem.
 
-## Perguntas e respostas mascaradas
+### Tarefa 2, pergunta 3 - Privileged User's flag
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | T2 - User flag | `THM{Gu3...}` |
-| - | 2 | T2 - conta plantada | `adm...` |
-| - | 3 | T2 - Privileged User's flag | `THM{0n-...}` |
-| - | 4 | T2 - Second Privileged User's flag | `THM{Wh4...}` |
-| - | 5 | T2 - Root flag | `THM{Cr0...}` |
+Na sessão WinRM validada por `whoami`, leia `C:\Shares\Home\priv-esc.txt`. Copie apenas a flag deste primeiro arquivo privilegiado.
+
+Resposta: `THM{0n-...}`
+
+### Tarefa 2, pergunta 4 - Second Privileged User's flag
+
+Leia `C:\Shares\Home\priv-esc-2.txt` na mesma sessão. Compare o nome do arquivo com o da pergunta anterior para não inverter as duas respostas.
+
+Resposta: `THM{Wh4...}`
+
+### Tarefa 2, pergunta 5 - Root flag
+
+Leia `C:\PerfLogs\Admin\root.txt` após obter o ticket delegado e a sessão WinRM administrativa. Envie a flag completa e encerre a Lab Machine.
+
+Resposta: `THM{Cr0...}`
 
 ## Arquivos auxiliares
 

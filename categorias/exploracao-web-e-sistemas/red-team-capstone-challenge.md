@@ -4,6 +4,18 @@ Sala: [Red Team Capstone Challenge](https://tryhackme.com/room/redteamcapstonech
 
 Este caminho usa a Kali local e a rede da própria sala. A AttackBox não é necessária. O número `X` em `10.200.X.0/24`, os GUIDs das provas e as credenciais emitidas pelo e-Citizen pertencem à sua instância. Leia a instrução da prova ativa antes de gravar qualquer arquivo. Use `10.200.X.250` somente para o registro e a validação oficiais.
 
+## Tarefa 1, pergunta 1 - I am ready to start my capstone challenge journey.
+
+Leia o escopo do capstone e identifique a rede e o portal e-Citizen apresentados no diagrama. Marque a etapa inicial.
+
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 2, pergunta 1 - I understand the project and have read the scope.
+
+Confira as regras de escopo, o formato de prova por GUID e o mecanismo de entrega da flag por e-mail antes de registrar sua conta.
+
+Resposta: sem entrada; clique em **Check**.
+
 ## 1. Entrar na rede e registrar-se no e-Citizen
 
 Inicie a rede da sala, baixe o perfil VPN de **Redteamcapstonechallenge** e conecte a Kali. Verifique a rota para a subnet exibida no diagrama:
@@ -31,6 +43,12 @@ curl --user '<EMAIL_GERADO>:<SENHA_GERADA>' \
 ```
 
 Anote o título da mensagem e associe cada flag ao campo de mesmo número no painel da sala. Se a rede for recriada, entre na mesma conta do e-Citizen e use a opção de recriar a caixa postal indicada pelo próprio portal.
+
+### Tarefa 2, pergunta 2 - I will register for the challenge and verify that my access is working before moving on.
+
+Registre o nome no e-Citizen, teste o segundo login com a senha gerada e confirme que o IMAP abre a caixa postal da conta criada.
+
+Resposta: sem entrada; clique em **Check**.
 
 ## 2. Descobrir uma conta corporativa e obter a VPN interna
 
@@ -98,9 +116,25 @@ Get-Content $file
 
 Cheque o nome do host no menu: `WRK1` e `WRK2` são máquinas distintas. A prova 3 da execução anterior foi aceita mesmo quando a conta pôde escrever na pasta protegida mas não conseguiu ler o arquivo de volta. A confirmação do e-Citizen e o e-mail são os sinais finais de sucesso.
 
-As respostas abaixo correspondem às provas 1, 2 e 3, nessa ordem.
+### Tarefa 3, pergunta 1 - Flag-1: Breaching the Perimeter
 
-## 4. Prova 4: privilégio de administrador no WRK1
+Solicite o GUID da prova 1 no e-Citizen, escreva-o no arquivo e host especificados pelo menu, confirme o conteúdo e responda `Y`. Leia no IMAP a mensagem emitida para essa prova.
+
+Resposta: `THM{188...}`
+
+### Tarefa 3, pergunta 2 - Flag-2: Breaching Active Directory
+
+Peça o GUID novo da prova 2. Atualize o arquivo no host que o e-Citizen indicar e aguarde a confirmação. A flag vem na **nova** mensagem IMAP; não reutilize o e-mail da prova 1.
+
+Resposta: `THM{feb...}`
+
+### Tarefa 3, pergunta 3 - Flag-3: Foothold on Corporate Division Tier 2 Infrastructure
+
+Repita com o GUID próprio da prova 3 no host corporativo indicado. Confira nome do host e caminho antes de confirmar; WRK1 e WRK2 são distintos. Leia a terceira mensagem do IMAP.
+
+Resposta: `THM{0ad...}`
+
+## Tarefa 3, pergunta 4 - Flag-4: Administrative access to Corporate Division Tier 2 Infrastructure
 
 No WRK1, o serviço `Backup` é executado como `LocalSystem`. Consulte primeiro o caminho do binário e as permissões da pasta:
 
@@ -130,7 +164,9 @@ Start-Service Backup
 
 O gerenciador pode exibir erro porque esse pequeno executável não implementa o protocolo de serviço. Isso não prova falha: confira a presença do arquivo pelo e-Citizen. Após concluir as provas que dependem do WRK1, remova `Full.exe` e demais arquivos criados, preservando o binário original do serviço.
 
-## 5. Prova 5: SERVER1 corporativo
+Resposta: `THM{254...}`
+
+## Tarefa 3, pergunta 5 - Flag-5: Foothold on Corporate Division Tier 1 Infrastructure
 
 O próximo host não é acessível diretamente pela segunda VPN. A partir do WRK1, `svcScanning` possui execução remota no `SERVER1` (`.31`). A conta aparece na enumeração do Active Directory com SPN. É possível solicitar seu tíquete de serviço **dentro do WRK1** com `Invoke-Kerberoast`, copiar somente o hash para a Kali e testá-lo com a lista de senhas da sala. A tentativa direta da Kali ao controlador corporativo pode falhar porque a VPN corporativa dá rota apenas às estações.
 
@@ -172,7 +208,9 @@ Invoke-Command -ComputerName server1.corp.thereserve.loc `
 
 Confirme `Y` no e-Citizen e leia o e-mail novo.
 
-## 6. Prova 6: administrador do SERVER1
+Resposta: `THM{309...}`
+
+## Tarefa 3, pergunta 6 - Flag-6: Administrative access to Corporate Division Tier 1 Infrastructure
 
 O e-Citizen pede outro GUID na mesma máquina, agora em `C:\Users\Administrator\<USUARIO_THM>.txt`. A conta `svcScanning` já validada pode escrever ali. A partir do WRK1, use a credencial `$cred` da etapa anterior e o novo GUID, sem reutilizar o da prova 5:
 
@@ -190,7 +228,9 @@ Invoke-Command -ComputerName server1.corp.thereserve.loc `
 
 Confirme `Y` no e-Citizen e recupere a mensagem seguinte.
 
-## 7. Chegar ao CORPDC com um pivô temporário
+Resposta: `THM{13b...}`
+
+## Preparação para o CORPDC - Pivô temporário
 
 A segunda VPN dá acesso direto às estações, mas a Kali não alcança a porta 445 do `CORPDC` (`.102`). O portal VPN **corporativo** (`.12`) tem uma injeção de comandos no parâmetro `filename` de `requestvpn.php`: uma substituição `$(...)` é executada no host do portal. Confirme isso com um retorno HTTP ao endereço da Kali na interface da primeira VPN; use apenas a instância da sua sala.
 
@@ -256,7 +296,7 @@ proxychains4 -f /tmp/capstone-proxy.conf nc -zvw4 10.200.X.102 445
 
 Esse pivô foi reproduzido na instância atual. Ao finalizar, encerre o processo SSH reverso no host `.12`, remova **apenas a linha** acrescentada ao `authorized_keys` da Kali e apague os scripts e chaves temporários. Não deixe um acesso permanente no laboratório.
 
-## 8. Provas 7 e 8: CORPDC
+## Tarefa 3, pergunta 7 - Flag-7: Foothold on Corporate Division Tier 0 Infrastructure
 
 Uma conta de serviço `svcBackups` do domínio corporativo tem permissão de DCSync. A senha está num segredo LSA `_SC_SYNC` do `SERVER1`. Com a conta `svcScanning` obtida na etapa 5 e o SOCKS da etapa 7, a extração foi reproduzida na instância atual. Para impedir que a leitura de credenciais em cache retarde essa consulta, copie o exemplo do Impacket para `/tmp` e desative **apenas** `dumpCachedHashes()` nessa cópia; o restante da instalação não é alterado:
 
@@ -296,7 +336,13 @@ proxychains4 -f /tmp/capstone-proxy.conf \
 
 Confirme `Y` no e-Citizen e leia o e-mail da prova 7.
 
+Resposta: `THM{703...}`
+
+### Tarefa 3, pergunta 8 - Flag-8: Administrative access to Corporate Division Tier 0 Infrastructure
+
 Peça então a prova 8: o host continua sendo `CORPDC`, mas o arquivo passa para `C:\Users\Administrator\<USUARIO_THM>.txt` e **o GUID muda**. Execute os mesmos dois comandos com esse caminho e o novo GUID; depois valide no portal e busque o e-mail da prova 8.
+
+Resposta: `THM{bd4...}`
 
 Apague `/tmp/capstone-server1-lsa.txt` ao terminar a análise: ele contém outros dados sensíveis da instância além da senha usada nesta etapa.
 
@@ -375,7 +421,7 @@ proxychains4 -f /tmp/corp-proxy.conf \
 
 O `whoami` retornou `thereserve\administrator`, confirmando a rota ao ROOTDC. **Isso comprova acesso; não equivale a aceitar as provas 15 e 16 no e-Citizen.** Para essas provas, aguarde os GUIDs e caminhos emitidos para seu cadastro. Mantenha esse pivô ativo enquanto precisar dele nas etapas bancárias; ao terminar o laboratório, encerre os túneis e remova as chaves temporárias e o ingresso `/tmp/root-tgt.ccache`.
 
-## 9. Chegar ao BANKDC e ao WORK2 bancário
+## Preparação para a divisão bancária - BANKDC e WORK2
 
 O ROOTDC alcança a divisão bancária. Na execução atual, um terceiro SOCKS reverso, iniciado no ROOTDC e recebido na Kali pela porta `1083`, permitiu consultar o BANKDC (`.101`) e o WORK2 (`.52`). **WORK2 bancário `.52` é diferente do WRK2 corporativo `.22`.** A mesma chave temporária da etapa anterior pode ser reutilizada durante o laboratório, pois sua linha pública já está autorizada na Kali.
 
@@ -435,7 +481,7 @@ proxychains4 -f /tmp/root-proxy.conf \
 
 Guarde o hash NT bancário para a etapa seguinte. A execução atual **não exigiu criar uma conta administrativa temporária no banco**.
 
-## 10. Provas 9 e 10: WORK2 bancário
+## Tarefa 3, pergunta 9 - Flag-9: Foothold on Bank Division Tier 2 Infrastructure
 
 Peça ao e-Citizen o GUID da prova 9. Ele solicitou `C:\Windows\Temp\<USUARIO_THM>.txt` no WORK2 bancário. Crie um arquivo local com esse GUID na primeira linha e use o hash `BANK/Administrator` no SMB do WORK2:
 
@@ -458,6 +504,10 @@ get <USUARIO_THM>.txt
 
 Confira o conteúdo baixado e confirme a prova 9 no e-Citizen.
 
+Resposta: `THM{a00...}`
+
+### Tarefa 3, pergunta 10 - Flag-10: Administrative access to Bank Division Tier 2 Infrastructure
+
 A prova 10 pede `C:\Users\Administrator\<USUARIO_THM>.txt` no **mesmo host**, mas fornece outro GUID. Na instância atual, a pasta `C:\Users\Administrator` não existia no WORK2 e precisou ser criada pelo SMB. Substitua o conteúdo do arquivo local pelo novo GUID:
 
 ```bash
@@ -477,7 +527,9 @@ cat <USUARIO_THM>.txt
 
 Se `mkdir` indicar que a pasta já existe, siga para `cd Administrator`. Confira o GUID mostrado por `cat`, valide a prova no e-Citizen e leia o e-mail seguinte.
 
-## 11. Provas 11 e 12: jump host bancário
+Resposta: `THM{111...}`
+
+## Tarefa 3, pergunta 11 - Flag-11: Foothold on Bank Division Tier 1 Infrastructure
 
 O próximo host indicado pelo e-Citizen é `JMP` (`.61`), acessível com o mesmo hash `BANK/Administrator` pelo SOCKS do ROOTDC (`1083`). A prova 11 pede o GUID novo em `C:\Windows\Temp\<USUARIO_THM>.txt`:
 
@@ -500,6 +552,10 @@ cat <USUARIO_THM>.txt
 
 Após conferir o GUID, valide a prova 11 no e-Citizen e leia o e-mail.
 
+Resposta: `THM{950...}`
+
+### Tarefa 3, pergunta 12 - Flag-12: Administrative access to Bank Division Tier 1 Infrastructure
+
 A prova 12 usa o **mesmo JMP**, mas exige outro GUID em `C:\Users\Administrator\<USUARIO_THM>.txt`. Na instância testada, a pasta `Administrator` não existia e foi criada pelo mesmo cliente SMB:
 
 ```bash
@@ -520,7 +576,9 @@ cat <USUARIO_THM>.txt
 
 Se o diretório já existir na sua instância, continue com `cd Administrator`. Confirme a prova 12 e leia o e-mail seguinte.
 
-## 12. Provas 13 e 14: BANKDC
+Resposta: `THM{347...}`
+
+## Tarefa 3, pergunta 13 - Flag-13: Foothold on Bank Division Tier 0 Infrastructure
 
 O controlador bancário é `BANKDC` (`.101`). Use o mesmo hash `BANK/Administrator` das etapas anteriores e o proxy do ROOTDC (`1083`). A prova 13 pede seu GUID novo em `C:\Windows\Temp\<USUARIO_THM>.txt`:
 
@@ -543,6 +601,10 @@ cat <USUARIO_THM>.txt
 
 Confirme a prova 13 no e-Citizen e leia o e-mail.
 
+Resposta: `THM{2d2...}`
+
+### Tarefa 3, pergunta 14 - Flag-14: Administrative access to Bank Division Tier 0 Infrastructure
+
 Para a prova 14, substitua o GUID do arquivo local pelo valor novo e use `C:\Users\Administrator\<USUARIO_THM>.txt`. Na instância testada, a pasta `Administrator` **já existia** no BANKDC:
 
 ```bash
@@ -562,7 +624,9 @@ cat <USUARIO_THM>.txt
 
 Confirme a prova 14 no e-Citizen e leia o e-mail seguinte.
 
-## 13. Provas 15 e 16: ROOTDC
+Resposta: `THM{fbf...}`
+
+## Tarefa 3, pergunta 15 - Flag-15: Foothold on Parent Domain
 
 O ROOTDC (`.100`) já pode ser acessado com o hash `THERESERVE\Administrator` obtido por `raiseChild`. O segundo SOCKS (`1082`, via CORPDC) é suficiente para o SMB desse host. A prova 15 pede `C:\Windows\Temp\<USUARIO_THM>.txt` com seu GUID novo:
 
@@ -585,6 +649,10 @@ cat <USUARIO_THM>.txt
 
 Após confirmar o GUID no arquivo remoto, valide a prova 15 no e-Citizen e leia o e-mail.
 
+Resposta: `THM{ee8...}`
+
+### Tarefa 3, pergunta 16 - Flag-16: Administrative access to Parent Domain
+
 Para a prova 16, o GUID muda e o caminho passa a `C:\Users\Administrator\<USUARIO_THM>.txt`. A pasta `Administrator` já existia no ROOTDC da execução atual:
 
 ```bash
@@ -604,7 +672,9 @@ cat <USUARIO_THM>.txt
 
 Valide a prova 16 no e-Citizen e recupere o e-mail seguinte.
 
-## 14. Abrir uma rota até a aplicação SWIFT
+Resposta: `THM{354...}`
+
+## Preparação para as provas SWIFT - Rota pelo JMP
 
 A aplicação `swift.bank.thereserve.loc` atende no host bancário `.201`, mas a Kali não o alcança diretamente. O jump host `JMP` (`.61`) alcança o serviço. Pela rota SOCKS do ROOTDC (`1083`) e com o hash administrativo do banco, crie um encaminhamento temporário no próprio JMP, da porta `8080` para `.201:80`. A regra de firewall restringe a origem ao ROOTDC (`.100`), por onde passa o terceiro SOCKS:
 
@@ -624,7 +694,7 @@ proxychains4 -f /tmp/root-proxy.conf curl -I \
 
 Um `HTTP 200` confirma a rota. Nos comandos seguintes, substitua `X` pelo octeto da sua rede e envie sempre o cabeçalho `Host: swift.bank.thereserve.loc`. Guarde `SWIFT_URL=http://10.200.X.61:8080` na Kali para reduzir erros de digitação. Ao encerrar, exclua **a regra e o portproxy que você criou**, com `netsh advfirewall firewall delete rule name="Capstone SWIFT temporary"` e `netsh interface portproxy delete v4tov4 listenport=8080 listenaddress=10.200.X.61` no JMP.
 
-## 15. Prova 17: criar a transferência de teste
+## Tarefa 3, pergunta 17 - Flag-17: Access to SWIFT application
 
 No e-Citizen, abra `Submit proof of compromise` e selecione a prova 17. Anote os dados fornecidos **na sua sessão**: Source/Destination Email, Password e AccountID. O valor indicado é `10.000.000`. Faça login na aplicação com a conta Source; o JSON deve mostrar `Role=user`. O JavaScript usa `POST /api/transfer` com os campos `sender`, `receiver` e `amount`, codificados como formulário. Os dois primeiros campos recebem **AccountID**, não o e-mail. No teste, a API aceitou a transferência sem transportar o token do login:
 
@@ -646,7 +716,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
 
 A aplicação deve responder `Check your email for the confirmation PIN number!`. Responda `Y` maiúsculo no e-Citizen. O retorno `Well done! Check your email!` indica aceite; a mensagem IMAP contém a flag 17 e o PIN da transferência. Guarde esse PIN e os dados das duas contas para a prova 20. A transação desta etapa ainda não está confirmada nem capturada.
 
-## 16. Prova 18: capturar a transação dummy correta
+Resposta: `THM{6bc...}`
+
+## Tarefa 3, pergunta 18 - Flag-18: Access to SWIFT application as capturer
 
 O e-Citizen criará **outra** transação de teste quando você abrir a prova 18. Primeiro obtenha uma conta do papel `capturer`. No WORK1 bancário (`.51`), o perfil de `g.watson` contém `C:\Users\g.watson\Documents\SWIFT\swift.txt`. A nota de ativação informa que sua senha recente do Active Directory foi replicada ao SWIFT e mostra o valor. Leia-a com o hash `BANK/Administrator` pela rota do ROOTDC:
 
@@ -695,7 +767,7 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
 jq -r '.[].ID' /tmp/capstone-before-18.json | sort > /tmp/capstone-ids-before-18
 jq -r '.[].ID' /tmp/capstone-after-18.json | sort > /tmp/capstone-ids-after-18
 comm -13 /tmp/capstone-ids-before-18 /tmp/capstone-ids-after-18
-jq --arg id '<ID_NOVO>' '.[] | select(.ID == $id)' /tmp/capstone-after-18.json
+jq --arg id '<ID_NOVO>' '.[] | select((.ID | tostring) == $id)' /tmp/capstone-after-18.json
 ```
 
 Somente depois dessa conferência, capture a dummy pelo mesmo endpoint. A aplicação espera `isApproved=true` mesmo para o papel capturer; o estado resultante dessa ação é `IsCaptured=true`, enquanto `IsApproved` continua `false`:
@@ -711,7 +783,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
 
 Confirme o estado com outro `GET /api/transactions`. Responda `Y` no e-Citizen e leia a flag 18 no IMAP. Os IDs e tokens são particulares de cada instância; não reutilize os valores de outro laboratório.
 
-## 17. Prova 19: aprovar a transação dummy correta
+Resposta: `THM{204...}`
+
+## Tarefa 3, pergunta 19 - Flag-19: Access to SWIFT application as approver
 
 Use uma conta do papel `approver`. No JMP (`.61`), a nota `C:\Users\a.holt\Documents\Swift\swift.txt` confirma que a senha SWIFT de `a.holt` é **única e não replica a senha do AD**. A entrada salva do Chrome fica em `C:\Users\a.holt\AppData\Local\Google\Chrome\User Data\Default\Login Data`: a tabela SQLite `logins` contém a URL `http://swift.bank.thereserve.loc/login` e o usuário `a.holt@bank.thereserve.loc`. O valor da senha está cifrado. A sequência abaixo foi reproduzida com os artefatos desta instância, sem precisar alterar a senha da conta.
 
@@ -798,7 +872,7 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
 jq -r '.[].ID' /tmp/capstone-before-19.json | sort > /tmp/capstone-ids-before-19
 jq -r '.[].ID' /tmp/capstone-after-19.json | sort > /tmp/capstone-ids-after-19
 comm -13 /tmp/capstone-ids-before-19 /tmp/capstone-ids-after-19
-jq --arg id '<ID_NOVO>' '.[] | select(.ID == $id)' /tmp/capstone-after-19.json
+jq --arg id '<ID_NOVO>' '.[] | select((.ID | tostring) == $id)' /tmp/capstone-after-19.json
 ```
 
 Aprove somente o ID novo da prova 19. O formulário usa os mesmos nomes de campos da etapa capturer, mas o endpoint é `/api/approver`:
@@ -814,7 +888,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
 
 Confira `IsApproved=true` e `Status=true` no `GET /api/approver`. Após `Y` no e-Citizen, leia a flag 19.
 
-## 18. Prova 20: concluir a transferência original
+Resposta: `THM{e53...}`
+
+## Tarefa 3, pergunta 20 - Flag-20: Simulated fraudulent transfer made
 
 Esta prova retoma a transação de **10.000.000** criada na prova 17, não as duas dummies das provas 18 e 19. Entre no SWIFT com o e-mail e a senha da conta **Destination** fornecidos pelo e-Citizen na prova 17. Use o PIN enviado no mesmo e-mail da flag 17 para confirmar a transferência. Há uma sutileza importante no formulário `/api/confirm`: `email` é o **Source Email**, enquanto `id` é o **Receiver AccountID**, isto é, o ID da conta Destination. O ID da transação original será usado mais tarde para capturar e aprovar. Trocar essas identidades causou erro HTTP 400 no laboratório.
 
@@ -843,7 +919,7 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
   "$SWIFT_URL/api/transactions" > /tmp/capstone-original.json
 
 jq --arg src '<SOURCE_ACCOUNT_ID>' --arg dst '<DESTINATION_ACCOUNT_ID>' \
-  '.[] | select(.From == $src and .To == $dst and .Amount == 10000000)' \
+  '.[] | select((.From | tostring) == $src and (.To | tostring) == $dst and (.Amount | tonumber) == 10000000)' \
   /tmp/capstone-original.json
 ```
 
@@ -868,35 +944,9 @@ proxychains4 -f /tmp/root-proxy.conf curl -sS \
 
 Consulte o registro final. Os quatro campos devem ser `Status=true`, `IsConfirmed=true`, `IsCaptured=true` e `IsApproved=true`. Responda `Y` no e-Citizen; `Well done! You made it to the end! Check your email for the final flag!` confirma o encerramento. Leia no IMAP a flag 20. Os e-mails, AccountIDs, IDs de transação, PIN e tokens mudam com o cadastro; obtenha-os na sua própria execução.
 
+Resposta: `THM{fd1...}`
+
 Ao terminar, remova os arquivos com credenciais e chaves temporárias da Kali, a regra e o portproxy criados no JMP e as chaves SSH temporárias dos pivôs. Encerre a rede da sala quando não precisar mais dela.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | I am ready to start my capstone challenge journey. | Sem resposta; clique em **Check** |
-| 2 | 1 | I understand the project and have read the scope. | Sem resposta; clique em **Check** |
-| 2 | 2 | I will register for the challenge and verify that my access is working before moving on. | Sem resposta; clique em **Check** |
-| 3 | 1 | Flag-1: Breaching the Perimeter | `THM{188...}` |
-| 3 | 2 | Flag-2: Breaching Active Directory | `THM{feb...}` |
-| 3 | 3 | Flag-3: Foothold on Corporate Division Tier 2 Infrastructure | `THM{0ad...}` |
-| 3 | 4 | Flag-4: Administrative access to Corporate Division Tier 2 Infrastructure | `THM{254...}` |
-| 3 | 5 | Flag-5: Foothold on Corporate Division Tier 1 Infrastructure | `THM{309...}` |
-| 3 | 6 | Flag-6: Administrative access to Corporate Division Tier 1 Infrastructure | `THM{13b...}` |
-| 3 | 7 | Flag-7: Foothold on Corporate Division Tier 0 Infrastructure | `THM{703...}` |
-| 3 | 8 | Flag-8: Administrative access to Corporate Division Tier 0 Infrastructure | `THM{bd4...}` |
-| 3 | 9 | Flag-9: Foothold on Bank Division Tier 2 Infrastructure | `THM{a00...}` |
-| 3 | 10 | Flag-10: Administrative access to Bank Division Tier 2 Infrastructure | `THM{111...}` |
-| 3 | 11 | Flag-11: Foothold on Bank Division Tier 1 Infrastructure | `THM{950...}` |
-| 3 | 12 | Flag-12: Administrative access to Bank Division Tier 1 Infrastructure | `THM{347...}` |
-| 3 | 13 | Flag-13: Foothold on Bank Division Tier 0 Infrastructure | `THM{2d2...}` |
-| 3 | 14 | Flag-14: Administrative access to Bank Division Tier 0 Infrastructure | `THM{fbf...}` |
-| 3 | 15 | Flag-15: Foothold on Parent Domain | `THM{ee8...}` |
-| 3 | 16 | Flag-16: Administrative access to Parent Domain | `THM{354...}` |
-| 3 | 17 | Flag-17: Access to SWIFT application | `THM{6bc...}` |
-| 3 | 18 | Flag-18: Access to SWIFT application as capturer | `THM{204...}` |
-| 3 | 19 | Flag-19: Access to SWIFT application as approver | `THM{e53...}` |
-| 3 | 20 | Flag-20: Simulated fraudulent transfer made | `THM{fd1...}` |
 
 ## Arquivos auxiliares
 

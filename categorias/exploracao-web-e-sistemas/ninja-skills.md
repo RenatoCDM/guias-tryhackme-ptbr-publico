@@ -4,23 +4,49 @@ Sala: [Ninja Skills](https://tryhackme.com/room/ninjaskills) · Categoria: Chall
 
 ## Localizar e examinar arquivos
 
-1. Inicie a Lab Machine e acesse por SSH com as credenciais indicadas na sala. Copie a lista dos 12 nomes para um arquivo, um por linha.
-2. Localize cada nome no sistema com `while read -r nome; do find / -name "$nome" 2>/dev/null; done < nomes.txt`. Guarde os caminhos encontrados em `caminhos.txt` e compare os nomes localizados com a lista original.
-3. Use `xargs -d '\n' stat -c '%n %G %u %A' < caminhos.txt` para ver grupo, UID e permissões. Ordene alfabeticamente os arquivos pertencentes ao grupo pedido. O UID identifica o proprietário da quinta pergunta; o último caractere `x` da representação de permissões indica execução para todos.
-4. Procure um IPv4 nos arquivos localizados com `xargs -d '\n' grep -nE '([0-9]{1,3}\.){3}[0-9]{1,3}' < caminhos.txt`.
-5. Calcule `sha1sum` para cada caminho e compare com o hash indicado na pergunta. Para a contagem de linhas, use `xargs -d '\n' wc -l < caminhos.txt`; se nenhum arquivo possuir a quantidade pedida, examine o nome da lista original que não apareceu na busca.
-6. Envie as seis respostas na ordem solicitada e encerre a Lab Machine.
+Inicie a Lab Machine e acesse por SSH com as credenciais indicadas na sala. Copie os 12 nomes fornecidos para `nomes.txt`, um por linha. Localize cada nome e guarde os caminhos em `caminhos.txt`:
 
-## Perguntas e respostas mascaradas
+```bash
+while IFS= read -r nome; do find / -type f -name "$nome" 2>/dev/null; done < nomes.txt > caminhos.txt
+```
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Q1 | `D8B...` |
-| - | 2 | Q2 | `oi...` |
-| - | 3 | Q3 | `c4...` |
-| - | 4 | Q4 | `bn...` |
-| - | 5 | Q5 | `X1...` |
-| - | 6 | Q6 | `8V...` |
+Compare os nomes localizados com a lista original; a ausência de um deles é importante para a pergunta sobre linhas.
+
+### Pergunta 1 - arquivos do grupo `best-group`
+
+Execute `xargs -d '\n' stat -c '%n %G %u %A' < caminhos.txt`, filtre as linhas cujo grupo é `best-group` e ordene alfabeticamente os nomes base. Envie todos os nomes solicitados separados por espaços.
+
+Resposta: `D8B...`
+
+### Pergunta 2 - arquivo que contém um IP
+
+Procure um IPv4 apenas nos arquivos localizados com `xargs -d '\n' grep -nE '([0-9]{1,3}\.){3}[0-9]{1,3}' < caminhos.txt`. Copie o nome base do arquivo indicado pela linha encontrada.
+
+Resposta: `o...`
+
+### Pergunta 3 - arquivo com o SHA-1 indicado
+
+Calcule `sha1sum` para cada caminho de `caminhos.txt` e compare com o hash fornecido na pergunta da sala. Copie o nome base da linha cujo digest é idêntico, sem usar o hash como resposta.
+
+Resposta: `c...`
+
+### Pergunta 4 - arquivo com 230 linhas
+
+Execute `xargs -d '\n' wc -l < caminhos.txt` e procure 230 linhas. Se nenhum dos arquivos encontrados tiver essa contagem, compare `nomes.txt` com os nomes base de `caminhos.txt`: o nome ausente da lista original é a resposta desta instância.
+
+Resposta: `b...`
+
+### Pergunta 5 - proprietário com UID 502
+
+Leia o UID numérico com `stat -c '%n %u'` para cada caminho. Selecione o arquivo cujo dono tem UID `502` e registre apenas seu nome base.
+
+Resposta: `X...`
+
+### Pergunta 6 - executável por todos
+
+Use `stat -c '%n %A'` nos caminhos encontrados e procure `x` na posição de execução de proprietário, grupo e outros. Confirme com `test -x <CAMINHO>` usando uma conta comum, copie o nome base, envie as seis respostas e encerre a Lab Machine.
+
+Resposta: `8...`
 
 ## Arquivos auxiliares
 

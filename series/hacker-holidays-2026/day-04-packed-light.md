@@ -2,7 +2,9 @@
 
 Guia da sala [Packed Light](https://tryhackme.com/room/hh-packedlight-02e5330c). A captura de rede registra um programa que envia teclas digitadas em requisições HTTP periódicas. Cada caractere passa por XOR e Base64 antes de ser colocado em um cookie. Não há Lab Machine.
 
-## 1. Inspecionar a captura
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Inspecionar a captura
 
 Baixe **Download Task Files** e extraia `traffic.pcapng`. Na Kali, use o Tshark para localizar as conversas e as requisições ao serviço na porta 8080:
 
@@ -21,7 +23,7 @@ tshark -r traffic.pcapng -q -z follow,tcp,ascii,NUMERO_DO_FLUXO
 
 O corpo da resposta contém um script Python. Ele mostra como o programa registra teclas, constrói a chave de XOR a partir de duas partes e coloca o resultado Base64 no cookie `hotel_sess_state`. A função processa **um caractere por chamada**, reiniciando a posição da chave em cada requisição.
 
-## 2. Reconstituir os caracteres
+### Reconstituir os caracteres
 
 Filtre as requisições enviadas pelo cliente do script, preservando a ordem da captura:
 
@@ -47,13 +49,9 @@ for line in open("cookies.txt"):
 print("".join(result))
 ```
 
-O texto reconstruído contém a flag. Envie-a na pergunta da sala e confirme a conclusão.
+O texto reconstruído contém a resposta da pergunta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{V3r...}` |
+Resposta: `THM{V3r...}`
 
 ## Arquivos auxiliares
 

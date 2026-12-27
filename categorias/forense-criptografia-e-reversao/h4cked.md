@@ -2,62 +2,108 @@
 
 [Sala na TryHackMe](https://tryhackme.com/room/h4cked) · Challenge · PCAP, FTP, shell reverso e escalada Linux
 
-## Reconstruir o ataque pelo PCAP
+## Preparação
 
-Baixe a captura da Task 1 e abra-a no Wireshark local. Use o filtro `ftp` para localizar as tentativas repetidas de autenticação. As mensagens `USER`, `PASS` e as respostas do servidor permitem separar as falhas do login aceito. A ferramenta de força bruta é reconhecida pelo padrão de tentativas e pela pista da pergunta.
+Baixe a captura da tarefa 1 e abra-a no Wireshark da Kali. Responda primeiro às perguntas sobre o incidente histórico; só depois inicie a Lab Machine para a flag final. A credencial FTP da máquina atual pode diferir da senha observada na captura.
 
-Depois de localizar a sessão aceita, use **Follow → TCP Stream** para acompanhar os comandos FTP. Procure `PWD` para o diretório de trabalho e `STOR` para o nome do arquivo enviado. O conteúdo transferido pode ser visto em `ftp-data`; nele aparece um comentário com a URL de origem do shell PHP.
+## Resolução
 
-Continue pelos fluxos TCP da conexão reversa. A sequência de comandos mostra o primeiro comando manual, o hostname, a criação de um TTY, a elevação de privilégios e o repositório Git clonado. O nome do projeto e seu propósito também podem ser conferidos no repositório indicado pelo tráfego.
+### Pergunta 1 - Serviço alvo
 
-Uma forma de localizar eventos relevantes pela Kali, se `tshark` estiver instalado, é:
+Filtre a captura por `ftp` e observe o protocolo das tentativas repetidas de login, a porta de destino e os comandos `USER`/`PASS`. Envie o nome do serviço atacado, não o número da porta.
 
-```bash
-tshark -r Capture.pcapng -Y 'ftp.request.command == "USER" || ftp.request.command == "PASS" || ftp.request.command == "PWD" || ftp.request.command == "STOR"' -T fields -e frame.number -e ftp.request.command -e ftp.request.arg
-```
+Resposta: `F...`
 
-Não publique a senha capturada: use-a apenas para responder à sala e para entender a sequência do incidente.
+### Pergunta 2 - Ferramenta de força bruta
 
-## Reproduzir a cadeia na Lab Machine
+Examine a frequência das tentativas `USER`/`PASS` e a sequência de senhas candidatas. Identifique a ferramenta de automação de logins indicada pelo padrão de força bruta e pela pista da própria pergunta; confirme o nome usado no relatório do incidente.
 
-Inicie a Lab Machine somente quando a captura já tiver sido analisada. Conecte a Kali local à VPN da mesma região. A senha FTP da máquina atual foi alterada em relação à captura; teste uma wordlist somente contra a conta identificada no PCAP:
+Resposta: `Hyd...`
 
-```bash
-IP=<IP_DA_SALA>
-hydra -l <USUARIO_DO_PCAP> -P /usr/share/wordlists/rockyou.txt "$IP" ftp
-```
+### Pergunta 3 - Nome de usuário
 
-Entre por FTP com a credencial descoberta. Prepare um shell reverso PHP para o IP **da interface VPN da Kali** e uma porta escolhida por você. Envie o arquivo ao diretório publicado pelo servidor web; depois, crie um listener local e acesse o arquivo pelo navegador para iniciar a conexão.
+Liste as requisições `USER` do FTP e correlacione cada uma com a resposta de autenticação. O usuário da sessão que termina em login aceito é o pedido; descarte nomes testados sem sucesso.
 
 ```bash
-nc -lvnp <PORTA>
+tshark -r Capture.pcapng \
+  -Y 'ftp.request.command == "USER" || ftp.request.command == "PASS"' \
+  -T fields -e frame.number -e ftp.request.command -e ftp.request.arg
 ```
 
-No shell recebido, confirme a identidade com `id`. O comando enviado pelo invasor no PCAP é uma pergunta da sala: leia-o no fluxo TCP reconstituído antes de responder. Se necessário, crie um TTY com Python. Troque para a conta FTP usando a senha atual, verifique `sudo -l` e execute apenas a elevação permitida pela configuração do laboratório. Leia `flag.txt` no diretório do projeto sob `/root` e envie o valor encontrado na última pergunta. Encerre a Lab Machine após a confirmação de 100%.
+Resposta: `jen...`
 
-## Referência complementar
+### Pergunta 4 - Senha no PCAP
 
-- [Análise de h4cked no aldeid](https://www.aldeid.com/wiki/TryHackMe-h4cked) — sequência do PCAP e do acesso Linux.
+No mesmo fluxo TCP da autenticação aceita, leia o `PASS` imediatamente posterior ao `USER` da pergunta 3. Esta é a senha vista na captura histórica, que pode não funcionar na VM atual.
 
-## Perguntas e respostas mascaradas
+Resposta: `pas...`
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Serviço alvo | `F...` |
-| - | 2 | Ferramenta de força bruta | `Hyd...` |
-| - | 3 | Nome de usuário | `jen...` |
-| - | 4 | Senha no PCAP | `pas...` |
-| - | 5 | Diretório FTP após o login | `/va...` |
-| - | 6 | Nome do backdoor | `she...` |
-| - | 7 | URL do backdoor | `htt...` |
-| - | 8 | Comando após o shell reverso | `who...` |
-| - | 9 | Hostname | `wi...` |
-| - | 10 | Comando para abrir TTY | `pyt...` |
-| - | 11 | Comando para obter shell root | `sud...` |
-| - | 12 | Projeto no GitHub | `Rep...` |
-| - | 13 | Tipo do backdoor | `roo...` |
-| - | 14 | flag.txt | `ebc...` |
+### Pergunta 5 - Diretório FTP após o login
+
+Use **Follow → TCP Stream** na sessão FTP aceita e encontre `PWD` após o login. A resposta do servidor informa o diretório de trabalho; copie o caminho absoluto, com barras.
+
+Resposta: `/va...`
+
+### Pergunta 6 - Nome do backdoor
+
+Continue o fluxo FTP até o comando `STOR` que envia um arquivo para o diretório publicado. O argumento de `STOR` é o nome do backdoor, com extensão.
+
+Resposta: `she...`
+
+### Pergunta 7 - URL do backdoor
+
+Siga o fluxo `ftp-data` da transferência anterior e exporte o conteúdo PHP para análise, sem executá-lo. Um comentário no arquivo identifica a página de origem do shell reverso; copie a URL completa.
+
+Resposta: `htt...`
+
+### Pergunta 8 - Comando após o shell reverso
+
+Localize a conexão TCP de retorno provocada pelo arquivo PHP e use **Follow TCP Stream**. Após a abertura do shell, anote o primeiro comando manual enviado pelo invasor, antes da consulta de hostname.
+
+Resposta: `who...`
+
+### Pergunta 9 - Hostname
+
+No mesmo fluxo do shell, encontre a execução de `hostname` e leia sua saída imediata. Envie o nome da máquina mostrado no PCAP, não o endereço IP.
+
+Resposta: `w...`
+
+### Pergunta 10 - Comando para abrir TTY
+
+Procure no fluxo reverso o comando Python que importa `pty` e invoca `spawn` para criar um Bash interativo. Copie a linha completa com aspas e parênteses exatamente como transmitida.
+
+Resposta: `pyt...`
+
+### Pergunta 11 - Comando para obter shell root
+
+Após o TTY, siga os comandos de mudança de usuário e `sudo` até o primeiro shell de root. Envie o comando que efetivamente abre esse shell, não a verificação posterior com `id`.
+
+Resposta: `sud...`
+
+### Pergunta 12 - Projeto no GitHub
+
+No fluxo do shell de root, localize `git clone` e extraia o nome final do repositório indicado pela URL. Confira o nome no projeto público, sem copiar o endereço inteiro.
+
+Resposta: `Rep...`
+
+### Pergunta 13 - Tipo do backdoor
+
+Leia a descrição e o código do projeto identificado na pergunta 12. Classifique o mecanismo de persistência que ele instala no sistema; a resposta é o tipo de ferramenta, não o nome do projeto.
+
+Resposta: `roo...`
+
+### Pergunta 14 - flag.txt
+
+Inicie a Lab Machine e conecte a Kali à VPN. Descubra a **senha atual** apenas da conta FTP identificada no PCAP, por exemplo `hydra -l <USUARIO_DO_PCAP> -P /usr/share/wordlists/rockyou.txt IP ftp`. Entre por FTP, envie um shell reverso PHP para o diretório publicado e abra `nc -lvnp <PORTA>` na Kali antes de visitar o arquivo pelo HTTP. No shell, confirme `id`, estabilize com Python se necessário, troque para a conta FTP usando a senha atual e examine `sudo -l`. Use a elevação permitida pelo laboratório, leia `flag.txt` no diretório do projeto sob `/root` e envie o conteúdo.
+
+Resposta: `ebc...`
+
+Encerre a Lab Machine após confirmar a conclusão da sala.
 
 ## Arquivos auxiliares
 
 Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+
+## Referência complementar
+
+- [Sequência do PCAP e do acesso Linux](https://www.aldeid.com/wiki/TryHackMe-h4cked).

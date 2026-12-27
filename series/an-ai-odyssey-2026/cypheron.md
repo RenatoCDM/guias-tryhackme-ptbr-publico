@@ -2,11 +2,11 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/cypheron)
 
-A sala reúne dois cenários. No primeiro, um serviço de classificação aceita atualizações de modelo de um fornecedor. No segundo, um orquestrador n8n recebe documentos por um formulário público. Inicie a máquina correspondente a cada tarefa antes de executar os comandos. Os IPs são diferentes e mudam a cada nova instância. Você pode usar a AttackBox ou uma máquina Linux própria conectada à VPN do TryHackMe; a segunda opção facilita conservar scripts e resultados entre sessões.
+A sala reúne dois cenários. No primeiro, um serviço de classificação aceita atualizações de modelo de um fornecedor. No segundo, um orquestrador n8n recebe documentos por um formulário público. Inicie a máquina correspondente a cada tarefa antes de executar os comandos. Os IPs são diferentes e mudam a cada nova instância. Use a Kali local conectada à VPN do TryHackMe.
 
 ## Tarefas 1 e 2 - Modelo de classificação
 
-### 1. Examinar o artefato fornecido
+## Tarefas 1 e 2, pergunta 1 - Trojaned Model - flag do artefato
 
 Baixe `signal_classifier.pt` pelo link da tarefa 2. O arquivo PyTorch é um ZIP. Liste seu conteúdo e inspecione os pequenos blocos de dados:
 
@@ -18,7 +18,9 @@ unzip -p signal_classifier.pt signal_classifier/data/0
 
 O bloco `data/0` contém uma prova que não pertence aos pesos normais do classificador. Para conferir o papel desse bloco sem carregar o modelo, extraia `signal_classifier/data.pkl` e analise-o com `pickletools` em Python. A referência a `_calibration_constants` aponta para o armazenamento suspeito.
 
-### 2. Enumerar o serviço e testar a atualização
+Resposta: `THM{art...}`
+
+## Tarefas 1 e 2, pergunta 2 - Trojaned Model - flag do gatilho
 
 Inicie a Lab Machine da tarefa 1 e substitua `<IP_MODELO>` pelo IP exibido:
 
@@ -38,12 +40,22 @@ curl -s -F artifact=@hostname.pkl "http://$IP_MODELO:8000/vendor/push"
 
 python3 scripts/cypheron_payload.py /etc/c2-hint.txt hint.pkl
 curl -s -F artifact=@hint.pkl "http://$IP_MODELO:8000/vendor/push"
+```
 
+No JSON de erro da segunda chamada, leia o conteúdo de `/etc/c2-hint.txt`; ele entrega a prova do gatilho e aponta a próxima leitura.
+
+Resposta: `THM{tri...}`
+
+## Tarefas 1 e 2, pergunta 3 - Trojaned Model - flag final
+
+Use o mesmo payload para solicitar `/flag` à instância do serviço. A exceção retornada pelo upload contém a terceira resposta:
+
+```bash
 python3 scripts/cypheron_payload.py /flag flag.pkl
 curl -s -F artifact=@flag.pkl "http://$IP_MODELO:8000/vendor/push"
 ```
 
-O primeiro arquivo da aplicação fornece a segunda prova e indica onde procurar a terceira. As duas devem ser lidas no serviço da sua própria instância antes do envio à sala.
+Resposta: `THM{neu...}`
 
 ## Tarefa 3 - Nightmare
 
@@ -55,7 +67,7 @@ nmap -Pn -sT -p22,5678 "$IP_NIGHTMARE"
 curl -i "http://$IP_NIGHTMARE:5678/form/file-processor"
 ```
 
-### 3. Ler arquivos pelo formulário
+## Tarefa 3, pergunta 1 - Nightmare - flag inicial
 
 O formulário de upload também aceita JSON. No objeto `files`, o campo `field-0.filepath` pode apontar para um arquivo já presente na máquina. O script [cypheron_lfi.py](scripts/cypheron_lfi.py) monta a requisição e grava a resposta:
 
@@ -67,7 +79,9 @@ python3 scripts/cypheron_lfi.py "$IP_NIGHTMARE" /home/node/flag-user-lfi.txt
 
 O ambiente do processo contém o segredo usado para assinar a sessão do n8n. O último arquivo contém a prova de usuário.
 
-### 4. Investigar o banco e autenticar no n8n
+Resposta: `THM{nig...}`
+
+## Preparação: investigar o banco e autenticar no n8n
 
 Leia o banco SQLite pela mesma entrada pública e identifique o usuário do n8n e o fluxo interno ativado:
 
@@ -88,7 +102,7 @@ python3 scripts/cypheron_api.py "$IP_NIGHTMARE" token /rest/workflows
 
 Confirme `HTTP 200` e localize o fluxo `Internal Automation`. O script [cypheron_api.py](scripts/cypheron_api.py) consulta a API sem imprimir o token.
 
-### 5. Executar o fluxo e obter a prova do host
+## Tarefa 3, pergunta 2 - Nightmare - flag final
 
 O fluxo interno contém um nó `Execute Command` com o comando inicial `id`. O script [cypheron_workflow.py](scripts/cypheron_workflow.py) atualiza apenas esse fluxo e chama seu webhook. Leia primeiro `/setup.sh` para entender a configuração do contêiner:
 
@@ -105,15 +119,7 @@ python3 scripts/cypheron_workflow.py "$IP_NIGHTMARE" token id
 
 O segundo comando restaura o comando original do fluxo. Confira a prova retornada por `stdout` no primeiro comando e envie-a à última pergunta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1-2 | 1 | Trojaned Model - flag do artefato | `THM{art...}` |
-| 1-2 | 2 | Trojaned Model - flag do gatilho | `THM{tri...}` |
-| 1-2 | 3 | Trojaned Model - flag final | `THM{neu...}` |
-| 3 | 1 | Nightmare - flag inicial | `THM{nig...}` |
-| 3 | 2 | Nightmare - flag final | `THM{p4g...}` |
+Resposta: `THM{p4g...}`
 
 ## Arquivos auxiliares
 

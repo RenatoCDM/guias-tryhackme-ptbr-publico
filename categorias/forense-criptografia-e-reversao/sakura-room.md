@@ -2,60 +2,102 @@
 
 [Sala na TryHackMe](https://tryhackme.com/room/sakura) · Challenge · OSINT, Git, PGP, blockchain e geolocalização
 
-Esta investigação usa uma identidade fictícia criada para a sala. Trabalhe apenas com fontes públicas e técnicas passivas, como a própria sala exige. Não é necessário iniciar máquinas.
+## Preparação
 
-## Da imagem ao pseudônimo
+A investigação usa uma identidade fictícia criada para a sala. Trabalhe apenas com fontes públicas e técnicas passivas; não contate proprietários de contas nem tente redefinir senhas. Não é necessário iniciar máquinas. Salve a origem de cada pista para confirmar que os perfis encontrados pertencem à mesma personagem.
 
-Abra o SVG vinculado na Task 2 como texto: ele é XML. Procure atributos do Inkscape como `export-filename`. Um caminho absoluto de exportação aponta para um diretório `/home/<usuario>/...`; diferencie esse caminho daquele de um adesivo embutido no arquivo. O nome do diretório do usuário é a primeira pista.
+## Resolução
 
-## Reutilização de identidade
+### Tarefa 1, pergunta 1 - Are you ready to begin?
 
-Pesquise o pseudônimo exato em plataformas públicas. No GitHub, examine o perfil, repositórios próprios e o arquivo de chave pública no repositório PGP. Use `gpg --show-keys <ARQUIVO>` para mostrar o UID da chave sem importá-la; o UID fornece o e-mail. Cruze o primeiro nome do perfil com o nome de exibição do perfil social para obter o nome completo. Confirme que as contas se referem à mesma personagem antes de usar os dados.
+Leia as instruções da introdução. O texto da própria tarefa informa a frase de prontidão a digitar para iniciar a investigação; copie-a com apóstrofo e exclamação.
 
-## Histórico Git e carteira
+Resposta: `Let...`
 
-No repositório de mineração, abra **History** e compare as versões do script. A versão anterior revela o endereço da carteira substituído em um commit posterior. Identifique a moeda pelo formato do endereço e consulte um explorador de blockchain para verificar:
+### Tarefa 2, pergunta 1 - What username does the attacker go by?
 
-1. O endereço completo, preservando todos os caracteres.
-2. A transferência recebida na data UTC pedida pela sala e o nome do pool de mineração.
-3. As transferências de tokens para identificar a outra moeda negociada.
+Abra o SVG fornecido na tarefa como texto XML e procure atributos do Inkscape, especialmente `export-filename`. Um caminho absoluto de exportação contém `/home/<usuario>/...`; extraia o nome desse diretório, distinguindo-o de caminhos de imagens embutidas no SVG.
 
-Use a data UTC da pergunta, pois o explorador pode exibir outro fuso horário por padrão.
+Resposta: `Sak...`
 
-## Conta social e rede Wi-Fi
+### Tarefa 3, pergunta 1 - What is the full email address used by the attacker?
 
-A captura da mensagem na Task 5 mostra um identificador social antigo. Procure a conta correspondente e confira o identificador atual e suas publicações. A pista sobre a rede doméstica está em uma captura arquivada do paste associado ao caso; use o SSID em uma base de redes como WiGLE e leia o **BSSID**, no formato `xx:xx:xx:xx:xx:xx`.
+Pesquise o pseudônimo da tarefa 2 em plataformas públicas e encontre o repositório GitHub ligado à mesma identidade. No repositório que publica a chave PGP, baixe somente a chave pública e execute `gpg --show-keys <ARQUIVO>`. O UID da chave contém o e-mail completo; copie-o sem os delimitadores do UID.
 
-O serviço onion citado em análises antigas da sala pode estar indisponível, e o WiGLE pode exigir conta ou verificação humana. Quando isso ocorrer, consulte a captura preservada no [repositório público do OSINT Dojo](https://github.com/OsintDojo/public) e registre que o BSSID veio de uma fonte secundária se não puder reproduzir a busca.
+Resposta: `Sak...`
 
-## Reconstruir o trajeto
+### Tarefa 3, pergunta 2 - What is the attacker's full real name?
 
-Compare as imagens de viagem com mapas e imagens de satélite. Na primeira, use monumentos, rios, trilhos e a trajetória do avião para localizar o aeroporto; a resposta pede o **código IATA**. Na segunda, identifique a sala de espera e o aeroporto da escala final. Na imagem de mapa vista do avião, use o contorno de ilhas e da costa para posicionar a região antes de nomear o lago. Finalmente, combine as publicações com as pistas de Wi-Fi e da rota para inferir a cidade de origem.
+Compare o primeiro nome mostrado no GitHub com o nome de exibição do perfil social vinculado ao mesmo pseudônimo. Verifique fotos, links e publicações para descartar homônimos e combine nome e sobrenome da personagem.
 
-Envie as 14 respostas individualmente e confirme 100% na sala.
+Resposta: `Aik...`
 
-## Referência complementar
+### Tarefa 4, pergunta 1 - What cryptocurrency does the attacker own a cryptocurrency wallet for?
 
-- [Investigação de Sakura por Animesh Roy](https://classroom.anir0y.in/post/thm-room-sakura/) — discute a disponibilidade atual das fontes e os pontos que dependem de registros preservados.
+No GitHub, abra o histórico de commits do repositório de mineração. Uma versão anterior do script mostra uma carteira substituída depois; reconheça a criptomoeda pelo formato do endereço e confirme-o em um explorador de blockchain.
 
-## Perguntas e respostas mascaradas
+Resposta: `Eth...`
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Apelido do atacante | `Sak...` |
-| - | 2 | E-mail completo | `Sak...` |
-| - | 3 | Nome real | `Aik...` |
-| - | 4 | Criptomoeda da carteira | `Eth...` |
-| - | 5 | Endereço da carteira | `0xa...` |
-| - | 6 | Pool de mineração em 23/01/2021 | `Eth...` |
-| - | 7 | Outra criptomoeda negociada | `Tet...` |
-| - | 8 | Identificador atual no Twitter | `Sak...` |
-| - | 9 | BSSID da rede doméstica | `84:...` |
-| - | 10 | Aeroporto próximo à foto antes do voo | `D...` |
-| - | 11 | Aeroporto da última conexão | `H...` |
-| - | 12 | Lago visto no mapa | `Lak...` |
-| - | 13 | Cidade considerada lar | `Hir...` |
+### Tarefa 4, pergunta 2 - What is the attacker's cryptocurrency wallet address?
+
+No diff do commit que alterou o script de mineração, copie o endereço **anterior** da carteira, não o valor atual do arquivo. Confirme sua sintaxe no explorador da moeda e preserve todas as letras maiúsculas/minúsculas.
+
+Resposta: `0xa...`
+
+### Tarefa 4, pergunta 3 - What mining pool did the attacker receive payments from on January 23, 2021 UTC?
+
+Consulte o endereço da pergunta anterior em um explorador de blockchain e filtre as transferências **recebidas** em 23/01/2021 UTC. Abra a transação correspondente, identifique o remetente rotulado como pool e copie o nome do pool; confirme que o explorador mostra UTC, não seu fuso local.
+
+Resposta: `Eth...`
+
+### Tarefa 4, pergunta 4 - What other cryptocurrency did the attacker exchange with using their cryptocurrency wallet?
+
+No histórico de tokens e transferências do mesmo endereço, procure trocas além da moeda principal da carteira. Abra a transação relevante e leia o nome do token negociado, sem usar apenas seu ticker se a pergunta pedir o nome.
+
+Resposta: `Tet...`
+
+### Tarefa 5, pergunta 1 - What is the attacker's current Twitter handle?
+
+Abra a captura da mensagem enviada ao OSINT Dojo na tarefa 5. Pesquise o identificador antigo exibido nela, siga a conta pública correspondente e confira seu identificador **atual** no perfil e nas publicações. Envie o handle pedido pela sala, não o nome de exibição.
+
+Resposta: `Sak...`
+
+### Tarefa 5, pergunta 2 - What is the BSSID for the attacker's Home WiFi?
+
+Siga a pista sobre Wi-Fi nas publicações e no paste associado ao caso. Consulte o SSID em uma base de redes como WiGLE e copie o **BSSID** do ponto de acesso, no formato de seis pares hexadecimais separados por dois-pontos. Se o serviço antigo estiver indisponível ou exigir verificação humana, confira o artefato preservado no [repositório público do OSINT Dojo](https://github.com/OsintDojo/public) e contraste-o com as demais pistas.
+
+Resposta: `84:...`
+
+### Tarefa 6, pergunta 1 - What airport is closest to the location the attacker shared a photo from prior to getting on their flight?
+
+Na foto anterior ao embarque, identifique monumentos, rio, vias ou trilhos e posicione o ponto em um mapa. Compare aeroportos próximos à localização demonstrada pela imagem e envie o **código IATA** do aeroporto mais próximo, não o nome por extenso.
+
+Resposta: `D...`
+
+### Tarefa 6, pergunta 2 - What airport did the attacker have their last layover in?
+
+Siga as fotos e publicações da viagem em ordem temporal. Na última imagem de conexão, compare sinalização, arquitetura do terminal e rotas de voos com imagens públicas de aeroportos. Envie o código IATA da escala final.
+
+Resposta: `H...`
+
+### Tarefa 6, pergunta 3 - What lake can be seen in the map shared by the attacker as they were on their final flight home?
+
+Na imagem do mapa de bordo, use contornos da costa, ilhas e o trajeto do avião para localizar a região. Compare a forma do lago visível com mapas e imagens de satélite e copie seu nome completo.
+
+Resposta: `Lak...`
+
+### Tarefa 6, pergunta 4 - What city does the attacker likely consider "home"?
+
+Combine a rota final, o lago da pergunta 3, as postagens sobre a volta e a pista da rede doméstica. Compare as cidades plausíveis da região com essas evidências antes de escolher a que a personagem chama de lar.
+
+Resposta: `Hir...`
+
+Confirme as respostas na sala. Se uma fonte externa não estiver disponível, registre a limitação e use o artefato preservado sem supor dados ausentes.
 
 ## Arquivos auxiliares
 
-Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+Este guia não requer arquivos auxiliares; os procedimentos estão no próprio texto.
+
+## Referência complementar
+
+- [Investigação de Sakura e disponibilidade das fontes](https://classroom.anir0y.in/post/thm-room-sakura/).

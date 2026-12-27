@@ -2,7 +2,7 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/osiris)
 
-A VM Windows desta sala recebe programas Rubber Ducky em arquivos de texto por TFTP. O serviço pode levar cerca de cinco minutos para ficar pronto. Use o IP mostrado na sua instância e uma AttackBox ou máquina própria conectada à VPN. A máquina própria é útil para conservar os scripts, os resultados e o histórico entre sessões; a AttackBox também funciona.
+A VM Windows desta sala recebe programas Rubber Ducky em arquivos de texto por TFTP. O serviço pode levar cerca de cinco minutos para ficar pronto. Use o IP mostrado na sua instância e a Kali local conectada à VPN.
 
 ## 1. Confirmar a execução dos scripts
 
@@ -36,7 +36,7 @@ tftp -v -m binary "$IP" -c put probe.txt
 
 A requisição `GET /probe` no listener confirma que a VM executou o script. Se não aparecer, aguarde a inicialização do Windows e repita o teste. Escolha um endereço de retorno alcançável pela VM; em WSL com VPN no Windows, esse endereço pode ser o IP do adaptador VPN no host, e não o IP privado do WSL.
 
-## 2. Obter a primeira prova
+## Tarefa 1, pergunta 1 - Flag 1
 
 O usuário em sessão é `alcrez`. O arquivo da primeira prova está na área de trabalho dele. Envie outro programa Rubber Ducky para fazer o próprio Windows ler o arquivo e devolver seu conteúdo por HTTP:
 
@@ -56,6 +56,8 @@ tftp -v -m binary "$IP" -c put flag1.txt
 ```
 
 Leia o corpo da requisição recebida e insira a prova na primeira pergunta.
+
+Resposta: `THM{89b...}`
 
 ## 3. Investigar o caminho até SYSTEM
 
@@ -82,7 +84,7 @@ icacls C:\temp
 
 Confirme a cadeia primeiro com um marcador inofensivo: crie `C:\temp\check.txt` pela Ducky, execute `cscript //nologo C:\script\update.vbs` e, depois de a tarefa de atualização terminar, consulte `dir "C:\Program Files\IVPN Client\check.txt"`.
 
-## 4. Executar um coletor como SYSTEM e obter a segunda prova
+## Tarefa 1, pergunta 2 - Flag 2
 
 O código [osiris_service.c](scripts/osiris_service.c) copia apenas arquivos locais necessários para a análise e registra qual conta o executou. Compile-o em uma máquina Linux com MinGW:
 
@@ -103,7 +105,11 @@ type C:\temp\flag2.txt
 
 A atualização precisa terminar antes do reinício. Confirme a presença de `C:\Program Files\IVPN Client\ivpn.exe`. Em `service_status.txt`, `user=SYSTEM` mostra que o executável rodou com os privilégios do serviço, e `copied=1` confirma a cópia da segunda prova. O erro 1053 ao iniciar é esperado para este programa curto, que não implementa o protocolo completo de serviço. Se o arquivo for removido pelo Defender da VM, verifique sua presença e use um programa benigno de cópia como o fornecido, em vez de um shell reverso.
 
-## 5. Investigar o KeePass da terceira prova
+O conteúdo de `C:\temp\flag2.txt` é a resposta da segunda pergunta.
+
+Resposta: `THM{d9c...}`
+
+## Tarefa 1, pergunta 3 - Flag 3
 
 O mesmo programa copia `KeePass.config.xml` e a base `.kdbx` do perfil de `chajoh` para `C:\temp`. Recolha os arquivos pela VM e confirme no XML a opção `<UserAccount>true</UserAccount>`. Ela indica que a chave mestra do KeePass depende da conta Windows. Abrir a base somente com o arquivo `.kdbx`, em outro usuário ou computador, não basta.
 
@@ -115,13 +121,7 @@ dir C:\temp\database.kdbx
 
 Para recuperar a chave da conta, obtenha acesso administrativo ao controlador do domínio Windcorp no laboratório da série e exporte a chave de backup DPAPI do domínio. Com essa chave e o arquivo de chave mestra DPAPI do perfil de `chajoh`, recupere a chave de usuário ou restaure o acesso à conta com a chave mestra recriptografada. Abra o KeePass como `chajoh`, selecione a base `Database.kdbx` e a opção **Windows User Account**, e examine a entrada que contém a terceira prova. A chave de backup DPAPI é necessária porque trocar apenas a senha da conta não desbloqueia automaticamente os segredos protegidos pela senha anterior.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Flag 1 | `THM{89b...}` |
-| 1 | 2 | Flag 2 | `THM{d9c...}` |
-| 1 | 3 | Flag 3 | `THM{a77...}` |
+Resposta: `THM{a77...}`
 
 ## Arquivos auxiliares
 

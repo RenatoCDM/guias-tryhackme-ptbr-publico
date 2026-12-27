@@ -4,32 +4,55 @@ Sala: [Hamlet](https://tryhackme.com/room/hamlet) · Categoria: Challenge
 
 ## Reconhecimento
 
-1. Inicie a Lab Machine e use a Kali local na VPN. Enumere TCP com `nmap -sC -sV -p- IP`. Há serviços em 21 (FTP), 80, 501, 8000 e 8080, além do SSH.
-2. Em `http://IP/robots.txt`, procure a primeira flag. O FTP permite login anônimo; leia `password-policy.md` e `ufw.status`. A política descreve senhas minúsculas de 12 a 14 caracteres, pista para o acesso ao WebAnno.
-3. Converse com o serviço da porta 501 via `nc IP 501`. A resposta à charada do coveiro de *Hamlet* envolve o objeto construído pelo enforcador; continue o diálogo para obter a segunda flag.
+Inicie a Lab Machine e use a Kali local na VPN. Enumere TCP com `nmap -sC -sV -p- <IP>`. Há serviços em 21 (FTP), 80, 501, 8000 e 8080, além do SSH. O FTP permite login anônimo; leia `password-policy.md` e `ufw.status`. A política descreve senhas minúsculas de 12 a 14 caracteres, pista para o acesso ao WebAnno.
+
+### Pergunta 2 - Flag 1
+
+Consulte `curl -s http://<IP>/robots.txt`. A primeira flag aparece nesse arquivo; copie a linha completa, incluindo a numeração dentro das chaves.
+
+Resposta: `THM{1_m...}`
+
+### Pergunta 3 - Flag 2
+
+Converse com `nc <IP> 501`. Procure a charada do coveiro no texto de *Hamlet*, envie o objeto construído pelo enforcador e continue o diálogo até o serviço devolver a segunda flag.
+
+Resposta: `THM{2_o...}`
 
 ## WebAnno e acesso inicial
 
-4. O site revela o usuário `ghost` e oferece o texto `hamlet.txt`. Gere candidatos a senha a partir das palavras do texto, filtrando tamanho e letras minúsculas conforme a política do FTP. Teste-os com baixa concorrência contra o WebAnno na porta 8080. A resposta correta abre uma conta com privilégios de administração.
-5. Explore usuários e anotações do WebAnno. Uma anotação de Ophelia contém credencial reutilizável no FTP; a terceira flag está no diretório dela.
-6. O serviço da porta 8000 serve arquivos do repositório interno de documentos do WebAnno. Envie um arquivo PHP pela interface de projeto e identifique seu ID de documento. Acesse-o pela porta 8000 em `/repository/project/ID_PROJETO/document/ID_DOCUMENTO/source/ARQUIVO.php`. A execução ocorre no contêiner `web`.
+### Pergunta 1 - senha de Michael
+
+O site revela o usuário `ghost` e oferece `hamlet.txt`. Gere candidatos das palavras desse texto, filtre apenas letras minúsculas com 12 a 14 caracteres conforme `password-policy.md` e teste-os com baixa concorrência no login WebAnno da porta 8080. A senha que abre a conta de Michael é a resposta.
+
+Resposta: `vns...`
+
+### Pergunta 4 - Flag 3
+
+Explore usuários e anotações do WebAnno com a conta de Michael. Uma anotação de Ophelia contém credencial reutilizável no FTP; entre com ela, liste o diretório da usuária e leia a terceira flag.
+
+Resposta: `THM{3_i...}`
+
+O serviço da porta 8000 serve arquivos do repositório interno de documentos do WebAnno. Envie um arquivo PHP pela interface de projeto e identifique seu ID de documento. Acesse-o pela porta 8000 em `/repository/project/ID_PROJETO/document/ID_DOCUMENTO/source/ARQUIVO.php`. A execução ocorre no contêiner `web`.
 
 ## Root do contêiner e host
 
-7. No contêiner, enumere SUID. `cat` possui privilégio que permite ler `/etc/shadow`; extraia o hash `yescrypt` (`$y$`) de root e tente `john --format=crypt --wordlist=... HASH`. Com a senha, acesse root no contêiner. As quarta e quinta flags estão em `/stage/flag` e `/root/.flag`.
-8. Examine os dispositivos de bloco do host visíveis no contêiner. A configuração permite montar o sistema de arquivos do host, por exemplo em `/mnt/host`, e localizar a sexta flag em `/root/flag`. Confira o dispositivo correto com `ls -la /dev` antes de montar. Desmonte e encerre a Lab Machine ao terminar.
+### Pergunta 5 - Flag 4
 
-## Perguntas e respostas mascaradas
+No contêiner `web`, confirme `id` e leia `/stage/flag` pelo PHP enviado. Esse arquivo contém a quarta flag; copie-a antes de tentar a elevação local.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Michael | `vns...` |
-| - | 2 | Flag 1 | `THM{1_m...}` |
-| - | 3 | Flag 2 | `THM{2_o...}` |
-| - | 4 | Flag 3 | `THM{3_i...}` |
-| - | 5 | Flag 4 | `THM{4_t...}` |
-| - | 6 | Flag 5 | `THM{5_m...}` |
-| - | 7 | Flag 6 | `THM{6_t...}` |
+Resposta: `THM{4_t...}`
+
+### Pergunta 6 - Flag 5
+
+No contêiner, enumere SUID. `cat` permite ler `/etc/shadow`; extraia o hash `yescrypt` (`$y$`) de root e tente `john --format=crypt --wordlist=<LISTA> <HASH>`. Com a senha recuperada, use `su root`, confirme `id` e leia `/root/.flag`.
+
+Resposta: `THM{5_m...}`
+
+### Pergunta 7 - Flag 6
+
+Examine os dispositivos de bloco do host visíveis no contêiner com `ls -la /dev`. Monte o dispositivo que contém o sistema do host, por exemplo em `/mnt/host`, e leia o arquivo `root/flag` dessa montagem, não o `/root` do contêiner. Desmonte e encerre a Lab Machine ao terminar.
+
+Resposta: `THM{6_t...}`
 
 ## Arquivos auxiliares
 

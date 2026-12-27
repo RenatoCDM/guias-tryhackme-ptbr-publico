@@ -73,7 +73,7 @@ mail('a', 'a', 'a', 'a');
 
 A chamada a `mail` inicia outro programa com `LD_PRELOAD`, executando o construtor da biblioteca. Confirme o shell como `www-data` no contêiner.
 
-## 3. Escape do contêiner e flag de usuário
+## Pergunta 1 - What is the value of the user flag?
 
 `sudo -l` concede `NOPASSWD: ALL` a `www-data` **dentro do contêiner**. Entre como root nele e confirme a capacidade `cap_sys_admin`. Identifique o dispositivo que contém a raiz do host antes de montá-lo; na configuração documentada da sala é `/dev/nvme0n1p1`:
 
@@ -89,7 +89,9 @@ cat /mnt/host/root/user.txt
 
 A primeira flag está em `/root/user.txt` **do host**, visível em `/mnt/host/root/user.txt` a partir do contêiner.
 
-## 4. Voltar ao banco para a flag de root
+Resposta: `THM{ddb...}`
+
+## Pergunta 2 - What is the value of the root flag?
 
 O nome Moebius indica o retorno ao ponto inicial. No sistema de arquivos do host, examine `/root/challenge/docker-compose.yml` e `/root/challenge/db/db.env`. O segundo arquivo contém a senha de root do MariaDB, em outro contêiner. Com acesso ao host via SSH ou pelas ferramentas Docker disponíveis, entre no contêiner do banco e consulte a tabela `secret.secrets`:
 
@@ -107,12 +109,7 @@ SELECT * FROM secrets;
 
 Se precisar de shell no host, adicione sua **chave pública** a `/mnt/host/root/.ssh/authorized_keys` pelo acesso que já possui ao disco e entre por SSH com a chave privada correspondente. Remova a chave e os arquivos temporários da instância ao terminar.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | What is the value of the user flag? | `THM{ddb...}` |
-| - | 2 | What is the value of the root flag? | `THM{2ba...}` |
+Resposta: `THM{2ba...}`
 
 ## Arquivos auxiliares
 

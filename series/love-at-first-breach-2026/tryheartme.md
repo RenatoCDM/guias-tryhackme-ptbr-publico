@@ -9,7 +9,9 @@ export TARGET='IP_DA_LAB_MACHINE'
 curl -i "http://$TARGET:5000/"
 ```
 
-## 1. Criar uma conta e examinar o cookie
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Criar uma conta e examinar o cookie
 
 Abra `/register`. O formulário usa os campos `email` e `password`. Crie uma conta de teste, guardando o cookie em um arquivo:
 
@@ -31,23 +33,20 @@ O JWT tem três partes separadas por pontos: cabeçalho, payload e assinatura. D
 curl -s -b "$COOKIE" "http://$TARGET:5000/" | grep -E 'Credits:|valenflag'
 ```
 
-## 2. Alterar os campos do JWT
+### Alterar os campos do JWT
 
 Troque `role` por `admin` e `credits` por um valor acima do preço do produto. Codifique novamente o payload em Base64 URL-safe, sem os caracteres `=` finais. Monte o token com o cabeçalho e a assinatura **originais**. A assinatura agora é inválida; se o servidor aceitar o token, a validação de integridade está ausente.
 
 O [script que usamos no laboratório](scripts/tryheartme_jwt.py) executa essa transformação, verifica se o item oculto apareceu e faz a compra:
 
 ```bash
+cd series/love-at-first-breach-2026
 python3 scripts/tryheartme_jwt.py "http://$TARGET:5000" "$COOKIE"
 ```
 
-O teste deve mostrar `/product/valenflag` no catálogo, papel `admin` e créditos suficientes. O produto custa 777 créditos. O script envia `POST /buy/valenflag`; a resposta redireciona para `/receipt/valenflag`, onde aparece a flag. Copie-a do recibo para o campo da sala.
+O teste deve mostrar `/product/valenflag` no catálogo, papel `admin` e créditos suficientes. O produto custa 777 créditos. O script envia `POST /buy/valenflag`; a resposta redireciona para `/receipt/valenflag`, onde aparece a resposta da pergunta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{v4l...}` |
+Resposta: `THM{v4l...}`
 
 ## Arquivos auxiliares
 

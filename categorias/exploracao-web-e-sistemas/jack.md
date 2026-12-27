@@ -26,7 +26,7 @@ wpscan --url http://jack.thm --usernames jack_users.txt \
 
 Entre em `/wp-admin/` como `wendy`. Verifique a versão do plugin **User Role Editor** no próprio site ou no arquivo `wp-content/plugins/user-role-editor/readme.txt`. Na versão vulnerável, a edição do próprio perfil aceita o parâmetro `ure_other_roles`. Intercepte o POST de atualização do perfil e acrescente `ure_other_roles=administrator` ao corpo codificado como formulário. Depois de salvar, confirme que o menu administrativo e o editor de plugins ficaram disponíveis.
 
-## 2. Obter a flag de usuário
+## Tarefa 1, pergunta 1 - Gain initial access and obtain the user flag.
 
 No editor de plugins, abra `Hello Dolly` (`hello.php`) e acrescente ao PHP um comando de retorno à Kali. Em outro terminal local, escute a porta escolhida antes de abrir o arquivo do plugin no navegador:
 
@@ -52,7 +52,9 @@ cat /home/jack/user.txt
 
 A saída de `user.txt` é a resposta da primeira pergunta.
 
-## 3. Identificar a tarefa de root e elevar privilégios
+Resposta: `005...`
+
+## Tarefa 1, pergunta 2 - Escalate your privileges to root. Whats the root flag?
 
 Na sessão de `jack`, confira seus grupos, os logs de cron acessíveis ao grupo `adm` e os arquivos graváveis pelo grupo `family`:
 
@@ -81,12 +83,7 @@ cat /root/root.txt
 
 Restaure `os.py` a partir da cópia e remova a cópia SUID quando terminar. Apague `jack.key` da Kali, retire a entrada temporária de `jack.thm` do arquivo `hosts` e encerre a Lab Machine.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Gain initial access and obtain the user flag. | `005...` |
-| 1 | 2 | Escalate your privileges to root. Whats the root flag? | `b8b...` |
+Resposta: `b8b...`
 
 ## Arquivos auxiliares
 

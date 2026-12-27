@@ -2,11 +2,13 @@
 
 Guia da sala [Overheard at Breakfast](https://tryhackme.com/room/hh-overheardatbreakfast-6f01793c). Uma captura de conversa revela um endereço de e-mail e uma pista sobre um serviço de perfil. O caminho usa o hash MD5 normalizado do e-mail para localizar um perfil Gravatar e decodificar a mensagem encontrada nele. Não há Lab Machine.
 
-## 1. Ler a conversa
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Ler a conversa
 
 Baixe **Download Task Files**, extraia `conversation.png` e leia as mensagens com atenção. Um dos participantes menciona uma ferramenta gratuita de perfil que começa com **G** e deixa um endereço de e-mail para contato. A pista indica o Gravatar.
 
-## 2. Consultar o perfil
+### Consultar o perfil
 
 O Gravatar usa o MD5 do e-mail em minúsculas e sem espaços nas bordas. Substitua o endereço abaixo pelo que está na imagem:
 
@@ -24,7 +26,7 @@ PY
 
 Confirme que o nome do perfil corresponde à conversa. O campo `aboutMe` termina com um texto codificado em Base64.
 
-## 3. Decodificar a prova
+### Decodificar a prova
 
 Copie somente a sequência codificada, sem o restante da descrição:
 
@@ -32,13 +34,9 @@ Copie somente a sequência codificada, sem o restante da descrição:
 printf '%s' 'COLE_AQUI_O_TEXTO_BASE64' | base64 -d
 ```
 
-Envie a flag obtida na pergunta da sala e confirme a conclusão.
+O valor decodificado resolve a pergunta da sala.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{S3c...}` |
+Resposta: `THM{S3c...}`
 
 ## Arquivos auxiliares
 

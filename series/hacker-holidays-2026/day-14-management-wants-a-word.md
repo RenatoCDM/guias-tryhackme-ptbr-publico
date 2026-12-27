@@ -2,7 +2,9 @@
 
 Guia da sala [Management Wants a Word](https://tryhackme.com/room/hh-managementwantsaword-6bf3cc41). A triagem KAPE contém os hives do Windows, uma chave DPAPI, o perfil Chrome de Vera e um volume VeraCrypt. A senha salva no navegador abre o volume; um PDF em imagem contém a flag.
 
-## 1. Mapear os artefatos
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Mapear os artefatos
 
 Marque a história da sala como concluída e baixe **Task Files**. Extraia o ZIP na Kali local. Não há Lab Machine neste dia. O diretório `KAPE/C/` reproduz a árvore do Windows. Identifique:
 
@@ -14,7 +16,7 @@ Marque a história da sala como concluída e baixe **Task Files**. Extraia o ZIP
 
 O arquivo `backup` não tem extensão nem assinatura reconhecida e mede cerca de 100 MB. A pista `1.26.29` aponta para VeraCrypt.
 
-## 2. Recuperar a senha de Vera e a chave DPAPI
+### Recuperar a senha de Vera e a chave DPAPI
 
 O hive `SECURITY` contém um segredo de autologon `DefaultPassword`. Use a ferramenta Impacket instalada na Kali:
 
@@ -39,9 +41,9 @@ master = mkf.masterkey.key
 print(len(master))  # 64 bytes no teste
 ```
 
-## 3. Abrir a senha salva no Chrome
+### Abrir a senha salva no Chrome
 
-`Local State` guarda a chave AES do Chrome dentro de um blob DPAPI codificado em Base64. Remova os cinco bytes `DPAPI` e decifre com a masterkey. Em seguida, leia `Login Data` com SQLite e decifre `password_value` com AES GCM; o formato começa por `v10`, seguido por nonce de 12 bytes, ciphertext e tag de 16 bytes:
+`Local State` guarda a chave AES do Chrome dentro de um blob DPAPI codificado em Base64. Remova os cinco bytes `DPAPI` e decifre com a masterkey. Execute este bloco Python **na mesma sessão ou no mesmo arquivo** do bloco anterior, pois ele usa as variáveis `vera` e `master`. Em seguida, leia `Login Data` com SQLite e decifre `password_value` com AES GCM; o formato começa por `v10`, seguido por nonce de 12 bytes, ciphertext e tag de 16 bytes:
 
 ```python
 import base64
@@ -71,7 +73,7 @@ for origin, user, value in db.execute(
 
 No teste, a credencial salva era de `VeraSecretVault`. Guarde a senha apenas no ambiente de análise. O endereço `bytelotus.thm:8080` no registro é contexto do navegador; o artefato que ela abre está no próprio ZIP.
 
-## 4. Montar o volume e examinar o PDF
+### Montar o volume e examinar o PDF
 
 Na Kali, use a senha recuperada no prompt de `cryptsetup`. O arquivo não exige uma máquina Windows nem AttackBox:
 
@@ -89,18 +91,16 @@ pdftoppm -f 1 -singlefile -png -r 150 \
   '/mnt/vera_vault/secret_financial_documents/important_invoice_byte_lotus.pdf' invoice
 ```
 
-Transcreva a flag com atenção aos caracteres `1` e `l`, envie-a e confirme 100% da sala. Ao terminar, desmonte o volume:
+Transcreva a resposta com atenção aos caracteres `1` e `l`.
+
+Resposta: `THM{1t_...}`
+
+Ao terminar, desmonte o volume:
 
 ```bash
 sudo umount /mnt/vera_vault
 sudo cryptsetup close vera_vault
 ```
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{1t_...}` |
 
 ## Arquivos auxiliares
 

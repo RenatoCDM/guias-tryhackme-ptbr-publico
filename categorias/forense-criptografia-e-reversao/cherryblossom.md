@@ -4,7 +4,9 @@ Sala: [CherryBlossom](https://tryhackme.com/room/cherryblossom) · Challenge · 
 
 Inicie a máquina alvo e use a Kali local conectada à VPN. Substitua `<IP>` pelo endereço mostrado na sala. O desafio encadeia análise de arquivos, quebra de senhas e elevação de privilégios; as três flags aparecem no diário, no usuário comum e no root.
 
-## 1. Compartilhamento e imagem oculta
+## Resolução
+
+### Pergunta 1 - Journal Flag
 
 ```bash
 export IP=<IP>
@@ -55,7 +57,9 @@ find journal -type f
 grep -RaoE 'THM\{[^}]+\}' journal/
 ```
 
-## 2. Credenciais e flag de usuário
+Resposta: `THM{054...}`
+
+### Pergunta 2 - User Flag
 
 O diário menciona `lily` e inclui o anexo `cherry-blossom.list`, uma lista de senhas. Exporte-o pelo CherryTree ou use [cherryblossom_wordlist.py](scripts/cherryblossom_wordlist.py) sobre o XML extraído:
 
@@ -81,7 +85,9 @@ su - johan
 cat ~/user.txt
 ```
 
-## 3. Elevação para root
+Resposta: `THM{cb0...}`
+
+### Pergunta 3 - Root Flag
 
 Ao executar `sudo -l` como Johan, observe se a digitação da senha mostra asteriscos. Isso revela a opção `pwfeedback`, associada nessa versão do `sudo` à vulnerabilidade **CVE-2019-18634**. Confira a versão e o comportamento antes de usar uma prova de conceito no laboratório:
 
@@ -107,15 +113,9 @@ id
 cat /root/root.txt
 ```
 
+Resposta: `THM{d4b...}`
+
 Encerre a máquina alvo ao concluir.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Journal Flag | `THM{054...}` |
-| - | 2 | User Flag | `THM{cb0...}` |
-| - | 3 | Root Flag | `THM{d4b...}` |
 
 ## Arquivos auxiliares
 

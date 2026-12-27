@@ -2,7 +2,7 @@
 
 Guia da sala [Do Not Disturb](https://tryhackme.com/room/hh-donotdisturb-84a45644). A cadeia passa por injeção NoSQL no login, SSTI em EJS, um Node Inspector acessível localmente e leitura do disco pelo grupo `disk`.
 
-## 1. Entrar no painel de funcionários
+## Preparação - entrar no painel de funcionários
 
 Inicie apenas a Lab Machine. Na Kali conectada à VPN, identifique os serviços:
 
@@ -23,7 +23,9 @@ curl -b cookies.txt "http://$TARGET/staff"
 
 O redirecionamento para `/staff` e o cookie `connect.sid` confirmam o acesso ao painel.
 
-## 2. Explorar a prévia EJS e obter a flag de usuário
+## Tarefa 1, pergunta 1 - What is the user flag?
+
+### Explorar a prévia EJS
 
 O painel renderiza o campo `template` diretamente com EJS. Confirme a avaliação e, depois, a execução de comandos:
 
@@ -36,9 +38,13 @@ curl -s -b cookies.txt \
   "http://$TARGET/staff/preview" | grep -A3 'Preview</label>'
 ```
 
-O resultado aparece como `poolside`, seguido da primeira flag. Envie-a na pergunta de usuário.
+O resultado aparece como `poolside`, seguido da primeira flag lida em `/home/poolside/user.txt`.
 
-## 3. Alcançar o processo de telemetria pelo Node Inspector
+Resposta: `THM{w4r...}`
+
+## Tarefa 1, pergunta 2 - What is the root flag?
+
+### Alcançar o processo de telemetria pelo Node Inspector
 
 Ainda pelo mesmo campo EJS, consulte `http://127.0.0.1:9229/json/list`. A porta 9229 está fechada externamente, mas responde a partir da própria máquina. A lista revela o `webSocketDebuggerUrl` de `processor.js`. O protocolo aceita o método `Runtime.evaluate`, que executa JavaScript no contexto de `pipelinesvc`.
 
@@ -66,14 +72,9 @@ const fs = require('fs');
 
 Transfira o script à máquina por meio da SSTI, por exemplo codificando-o em Base64 na Kali, decodificando em `/tmp/inspector.js` e executando `node /tmp/inspector.js` pelo `execSync`. Leia `/tmp/inspector-result.txt` pela mesma prévia EJS. A identidade retornada deve incluir `pipelinesvc` e o grupo `disk`; esse grupo permite ao `debugfs` ler o sistema de arquivos bruto em `/dev/nvme0n1p1`. Se o dispositivo da sua instância for diferente, confirme-o com `lsblk -o NAME,PATH,MOUNTPOINT` antes de executar o script. O resultado contém a flag root.
 
-Envie a flag, confirme 100% de progresso e encerre a Lab Machine.
+O valor lido em `/root/root.txt` resolve a segunda pergunta. Encerre a Lab Machine após a análise.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the user flag? | `THM{w4r...}` |
-| 1 | 2 | What is the root flag? | `THM{r4w...}` |
+Resposta: `THM{r4w...}`
 
 ## Arquivos auxiliares
 

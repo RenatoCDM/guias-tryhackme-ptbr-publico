@@ -4,40 +4,118 @@
 - Categoria: exploração web e sistemas
 - Técnicas: FTP anônimo, análise de binário, steghide, Morse, LFI, John e escape de Python.
 
-## Pistas iniciais
+## Tarefa 1, pergunta 1 - Leitura
 
-Inicie somente a Lab Machine e use a Kali local pela VPN. `nmap -sC -sV -p- <IP>` revela FTP, SSH e HTTP. Siga o link da página inicial e leia o código-fonte HTML da sala de Jason: o comentário orienta a procurar no FTP anônimo. No FTP, baixe o executável `need_to_talk` e a imagem `rize_and_kaneki.jpg`. `strings need_to_talk` revela a palavra exigida pelo programa; execute-o para obter a senha de extração da imagem. Use `steghide extract -sf rize_and_kaneki.jpg` e leia o texto recuperado.
+Leia a descrição da sala e identifique que os arquivos de Rize e as pistas estão distribuídos entre a aplicação web e o FTP.
 
-## Do texto à conta SSH
+Resposta: sem entrada; clique em **Check**.
 
-O texto da imagem passa por três camadas: Morse, hexadecimal e Base64. O resultado é o nome de um diretório do site. Enumere esse diretório para encontrar a aplicação `claim`. O parâmetro `view` permite leitura local; teste `/etc/passwd` com caracteres de travessia codificados em URL quando a forma literal for bloqueada. Extraia o hash da conta indicada e teste uma wordlist com John. Entre por SSH e leia `~/user.txt`.
+## Tarefa 1, pergunta 2 - Máquina
 
-## Root
+Inicie somente a Lab Machine, conecte a Kali local pela VPN e aguarde o IP.
 
-Com a conta SSH, `sudo -l` mostra permissão para executar `jail.py` como root. Leia o script antes: ele bloqueia palavras específicas por busca de substring, mas depois chama `exec` sobre a entrada. Monte as palavras proibidas em tempo de execução, por exemplo invertendo strings, e use `getattr` para obter `__import__`, importar `os` e chamar `system` para ler `/root/root.txt`. O problema é a filtragem textual de código executado com privilégio elevado.
+Resposta: sem entrada; clique em **Check**.
 
-Nesta rodada, as respostas chegaram a 100%; a flag de usuário e a permissão sudo foram conferidas na VM. A cadeia restante foi conferida com uma [análise da sala](https://nisforrnicholas.github.io/tryhackme/tokyo_ghoul/). A Lab Machine foi encerrada após a conclusão.
+## Tarefa 2, pergunta 1 - Varredura Nmap
 
-## Perguntas e respostas mascaradas
+Execute `nmap -sC -sV -p- <IP>` e guarde o resultado para as duas perguntas seguintes.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | leitura | Sem resposta; clique em **Check** |
-| 1 | 2 | máquina | Sem resposta; clique em **Check** |
-| 2 | 1 | varredura Nmap | Sem resposta; clique em **Check** |
-| 2 | 2 | portas abertas | `...` |
-| 2 | 3 | sistema operacional | `Ubu...` |
-| 3 | 1 | página com a nota | `jas...` |
-| 3 | 2 | chave do executável Rize | `kam...` |
-| 3 | 3 | obter a outra nota | Sem resposta; clique em **Check** |
-| 4 | 1 | significado da mensagem | `d1r...` |
-| 4 | 2 | procurar fraqueza | Sem resposta; clique em **Check** |
-| 4 | 3 | quebrar o achado | Sem resposta; clique em **Check** |
-| 4 | 4 | usuário de Rize | `kam...` |
-| 4 | 5 | senha de Rize | `pas...` |
-| 5 | 1 | user.txt | `e62...` |
-| 5 | 2 | root.txt | `9d7...` |
-| 6 | 1 | agradecimento | Sem resposta; clique em **Check** |
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 2, pergunta 2 - Portas abertas
+
+Conte as linhas em estado `open` no Nmap, sem incluir portas fechadas ou filtradas.
+
+Resposta: `...`
+
+## Tarefa 2, pergunta 3 - Sistema operacional
+
+Leia o sistema indicado pela detecção de serviço do SSH e confirme-o depois do login com `cat /etc/os-release`.
+
+Resposta: `Ubu...`
+
+## Tarefa 3, pergunta 1 - Página com a nota
+
+Siga o link da página inicial e inspecione o HTML da sala de Jason. O nome do arquivo da página que contém o comentário sobre o FTP é o valor pedido.
+
+Resposta: `jas...`
+
+## Tarefa 3, pergunta 2 - Chave do executável Rize
+
+Entre no FTP como `anonymous` e baixe `need_to_talk` e `rize_and_kaneki.jpg`. Execute `strings need_to_talk` e confira a palavra exigida pelo binário antes de informá-la ao programa.
+
+Resposta: `kam...`
+
+## Tarefa 3, pergunta 3 - Obter a outra nota
+
+Execute `need_to_talk` com a chave descoberta, anote a senha que ele mostra e use `steghide extract -sf rize_and_kaneki.jpg` para recuperar o texto escondido. Após ler a nota, marque a etapa.
+
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 4, pergunta 1 - Significado da mensagem
+
+Decodifique o texto da imagem em três camadas: Morse, hexadecimal e Base64, nessa ordem. Verifique que cada saída tem o formato esperado pela camada seguinte. O texto final nomeia um diretório do site.
+
+Resposta: `d1r...`
+
+## Tarefa 4, pergunta 2 - Procurar fraqueza
+
+Enumere o diretório obtido na mensagem e abra a aplicação `claim`. Identifique o parâmetro `view`, que escolhe um arquivo para mostrar, e marque a etapa de descoberta.
+
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 4, pergunta 3 - Quebrar o achado
+
+Teste `view` em `/claim/index.php` com um caminho local como `/etc/passwd`. A forma literal pode ser filtrada. Codifique **barras e pontos** da travessia; `quote` sozinho preserva o ponto por ser caractere não reservado, por isso a substituição adicional. Ajuste a quantidade de diretórios `../` até o corpo da resposta exibir as linhas do arquivo:
+
+```bash
+PAYLOAD=$(python3 - <<'PY'
+from urllib.parse import quote
+print(quote('/../../../../etc/passwd', safe='').replace('.', '%2E'))
+PY
+)
+curl -s "http://<IP>/<DIRETORIO_DECODIFICADO>/claim/index.php?view=$PAYLOAD"
+```
+
+Depois de confirmar a leitura, marque a etapa.
+
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 4, pergunta 4 - Usuário de Rize
+
+Na saída de `/etc/passwd` obtida pela inclusão local, procure o registro relacionado a Rize. Separe o nome de login antes do primeiro `:`; guarde o campo de hash do mesmo registro para a próxima pergunta.
+
+Resposta: `kam...`
+
+## Tarefa 4, pergunta 5 - Senha de Rize
+
+Salve a linha do usuário ou somente o hash associado em um arquivo local e teste-o com `john --wordlist=/usr/share/wordlists/rockyou.txt <ARQUIVO_DE_HASH>`. Confirme a senha com `john --show <ARQUIVO_DE_HASH>` antes de abrir o SSH.
+
+Resposta: `pas...`
+
+## Tarefa 5, pergunta 1 - user.txt
+
+Entre por SSH com o usuário e a senha recuperados, confirme `id` e leia `~/user.txt`.
+
+Resposta: `e62...`
+
+## Tarefa 5, pergunta 2 - root.txt
+
+Execute `sudo -l` e leia `jail.py`, permitido como root. A filtragem bloqueia palavras por substring e depois executa a entrada com `exec`. Execute o script com o **comando exato** mostrado pelo sudoers. No prompt do programa, construa os nomes proibidos por concatenação para que o filtro textual não os veja:
+
+```python
+getattr(getattr(__builtins__, '__imp'+'ort__')('o'+'s'), 'sys'+'tem')('cat /root/root.txt')
+```
+
+O `getattr` obtém o importador e a função de comando só em tempo de execução. Confira a saída antes de responder.
+
+Resposta: `9d7...`
+
+## Tarefa 6, pergunta 1 - Agradecimento
+
+Depois de conferir as flags, encerre a Lab Machine e marque a tarefa final.
+
+Resposta: sem entrada; clique em **Check**.
 
 ## Arquivos auxiliares
 

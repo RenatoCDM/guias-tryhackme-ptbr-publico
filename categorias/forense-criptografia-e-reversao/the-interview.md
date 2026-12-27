@@ -2,24 +2,52 @@
 
 Guia da sala [The Interview](https://tryhackme.com/room/theinterview). A investigação parte de uma imagem E01 de Windows e reúne e-mail, projeto .NET, histórico do Defender e análise estática de um payload. Inicie somente a Lab Machine; a AttackBox não é necessária.
 
-## 1. Montagem e linha do tempo
+## Preparação
 
-Na estação forense, abra `capture.E01` no FTK Imager e monte o volume como somente leitura. Identifique o perfil do usuário e preserve os caminhos e horários encontrados. Comece pelo e-mail de avaliação técnica e seus anexos; o remetente fornece o primeiro indicador. Extraia o arquivo de projeto recebido e procure comandos de compilação suspeitos, especialmente alvos `Target` e tarefas `Exec` em `.csproj`. O projeto pode disparar uma etapa maliciosa durante o build, sem que o código principal pareça suspeito.
+Na estação forense, abra `capture.E01` no FTK Imager e monte o volume como somente leitura. Anote a letra atribuída à imagem e preserve caminhos e horários antes de exportar os artefatos. O perfil investigado contém o convite da avaliação, o projeto recebido, registros do Defender e um relatório cifrado.
 
-## 2. Stager e payload
+## Resolução
 
-Leia o comando de build sem executá-lo. Siga o script acionado por ele e identifique a URL completa de download do executável. Correlacione o nome do arquivo com os artefatos do perfil, incluindo `AppData\Local\Temp`. Se o binário não estiver mais no diretório, verifique se o Microsoft Defender o colocou em quarentena.
+### Tarefa 1, pergunta 1 - Mark as complete
 
-O histórico fica em `ProgramData\Microsoft\Windows Defender\Scans\History\Service\DetectionHistory`. Os registros contêm strings em Unicode. No PowerShell da estação forense, a partir de `Service`, a pesquisa recursiva abaixo recupera o campo de hash associado ao caminho do executável:
+Leia o cenário na sala e confirme que a imagem foi montada sem alteração. Esta etapa só marca o início da investigação.
+
+Resposta: sem entrada; clique em **Check**.
+
+### Tarefa 2, pergunta 1 - What email address sent the technical assessment?
+
+No perfil do usuário da imagem, abra o arquivo `.eml` da avaliação técnica na área de trabalho. Leia o cabeçalho `From:` e copie apenas o endereço de e-mail, não o nome de exibição. Confira o domínio contra o contexto do convite.
+
+Resposta: `eca...`
+
+### Tarefa 2, pergunta 2 - Which file contains the command responsible for initiating the compromise?
+
+Extraia o projeto de avaliação recebido e inspecione seus arquivos sem compilá-lo. Procure alvos `Target` e tarefas `Exec` nos arquivos `.csproj`; o arquivo que contém um comando de build inesperado é o iniciador. Envie o nome do arquivo com extensão.
+
+Resposta: `Tec...`
+
+### Tarefa 2, pergunta 3 - What is the full URL used to download the executable payload?
+
+Leia o `Exec` da pergunta anterior e siga o script que ele aciona no perfil do usuário, inclusive em `AppData\Local\Temp`. Encontre a instrução de download do payload e copie a URL completa, com esquema, domínio e nome do executável.
+
+Resposta: `htt...`
+
+### Tarefa 2, pergunta 4 - What is the SHA-256 hash of the executable payload?
+
+Correlacione o nome do executável da URL com o histórico do Microsoft Defender em `ProgramData\Microsoft\Windows Defender\Scans\History\Service\DetectionHistory`. Os registros podem conter Unicode e bytes não textuais; na estação forense, pesquise o campo de hash:
 
 ```powershell
 Get-ChildItem -Recurse -File |
   Select-String -Pattern 'ThreatTrackingSha256' -Encoding Unicode
 ```
 
-Confirme que o campo pertence ao arquivo indicado pela URL e copie somente os 64 caracteres hexadecimais do SHA-256. A saída pode conter bytes não textuais e quebrar a linha no console.
+Confira que o registro pertence ao mesmo arquivo e copie só os 64 caracteres hexadecimais de `ThreatTrackingSha256`.
 
-Para analisar a conta e a chave, recupere o executável em quarentena **sem executá-lo**. No PowerShell administrativo da estação forense, copie os metadados e os dados da imagem montada para a estrutura de quarentena do Defender local e restaure a amostra em uma pasta temporária:
+Resposta: `7d2...`
+
+### Tarefa 2, pergunta 5 - Which local account does the payload attempt to add to the Administrators group?
+
+Se o Defender removeu o executável do diretório original, restaure uma cópia da quarentena da **imagem do laboratório** para uma pasta temporária da estação forense, mantendo o Defender ativo. Adapte a letra da unidade montada:
 
 ```powershell
 $origem = 'D:\ProgramData\Microsoft\Windows Defender\Quarantine'
@@ -30,30 +58,21 @@ New-Item -ItemType Directory -Path 'C:\restore' -Force | Out-Null
 & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Restore -All -Path 'C:\restore'
 ```
 
-Adapte a letra da unidade se a montagem não aparecer como `D:`. Mantenha a proteção do Defender ativa e abra o arquivo restaurado apenas no descompilador.
+Abra a amostra restaurada somente no dnSpy. Na rotina principal, localize `net user` e `net localgroup Administrators`; o nome de conta passado aos comandos é a resposta.
 
-## 3. Análise estática do comportamento
+Resposta: `sup...`
 
-Examine o executável em um descompilador .NET, como o dnSpy disponível em `Desktop\tools`. A rotina principal tenta criar uma conta com `net user` e adicioná-la ao grupo `Administrators`. O nome da conta aparece no argumento do comando. Na rotina de criptografia, localize as duas constantes convertidas com `Encoding.UTF8.GetBytes`: a chave de 32 bytes e o vetor de inicialização de 16 bytes. O programa usa AES de 256 bits; na decifração, use modo CBC e preenchimento PKCS7.
+### Tarefa 2, pergunta 6 - What encryption key was used to protect the report?
 
-O relatório `.csv.enc` fica em `Users\<usuario>\Documents` da imagem montada. Decifre seus bytes com a chave e o IV extraídos do binário. No CSV em texto claro, localize o campo `Access_Token` da última linha e aplique **From Hex** no CyberChef, ou converta os pares hexadecimais em bytes e decodifique como UTF-8. Confira o formato `THM{...}` antes de enviá-lo à sala. As respostas completas, inclusive hash, conta, chave e flag, ficam fora deste guia.
+No mesmo executável aberto no dnSpy, siga a rotina de criptografia do relatório. Ela converte duas constantes com `Encoding.UTF8.GetBytes`: uma de 32 bytes para AES-256 e outra de 16 bytes para o IV. Identifique qual constante é passada a `Key`, distinguindo-a da passada a `IV`, e copie a chave em texto.
 
-## 4. Conferência
+Resposta: `1NT...`
 
-Responda às sete perguntas na ordem dos artefatos: remetente, arquivo iniciador, URL, SHA-256, conta local, chave e flag. Confira o progresso de 100% e encerre a Lab Machine.
+### Tarefa 2, pergunta 7 - What is the flag?
 
-## Perguntas e respostas mascaradas
+Localize o relatório `.csv.enc` em `Users\<usuario>\Documents` da imagem. Com a chave e o IV extraídos do binário, decifre os bytes usando AES-256-CBC e padding PKCS7. No CSV resultante, leia `Access_Token` da última linha; seu valor é hexadecimal, então converta os pares em bytes e decodifique como UTF-8. Confirme o formato `THM{...}` e envie a flag. Depois, encerre a Lab Machine e apague as cópias temporárias.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Mark as complete | `Con...` |
-| 2 | 1 | What email address sent the technical assessment? | `eca...` |
-| 2 | 2 | Which file contains the command responsible for initiating the compromise? | `Tec...` |
-| 2 | 3 | What is the full URL used to download the executable payload? | `htt...` |
-| 2 | 4 | What is the SHA-256 hash of the executable payload? | `7d2...` |
-| 2 | 5 | Which local account does the payload attempt to add to the Administrators group? | `sup...` |
-| 2 | 6 | What encryption key was used to protect the report? | `1NT...` |
-| 2 | 7 | What is the flag? | `THM{H3y...}` |
+Resposta: `THM{H3y...}`
 
 ## Arquivos auxiliares
 

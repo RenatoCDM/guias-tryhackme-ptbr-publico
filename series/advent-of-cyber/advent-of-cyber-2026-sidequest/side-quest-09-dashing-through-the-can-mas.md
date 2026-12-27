@@ -6,7 +6,7 @@ Guia da [Side Quest 9: Dashing Through the CAN-mas](https://tryhackme.com/room/s
 export TARGET='IP_DA_LAB_MACHINE'
 ```
 
-## Primeira flag: cookie legado do PeakBoard
+## Tarefa 1, pergunta 1 - What is the first flag?
 
 O portal em `http://${TARGET}/` usa PHP e SQLite. No login, o campo `username` aceita a sequência `admin'-- -`, que comenta a verificação da senha e cria uma sessão administrativa. Confirme o redirecionamento a `/dashboard.php` e o cookie `PHPSESSID` antes de analisar o segundo mecanismo de sessão.
 
@@ -41,7 +41,9 @@ python3 scripts/sq9_ldexec.py "$TARGET" sq9_ldexec.so sq9_cmd.txt
 
 Confirme o usuário retornado por `id` e guarde a senha do entrypoint apenas durante a execução do laboratório. `/readflag` é um binário SUID da instância que imprime a primeira flag; `/flag.txt` contém o mesmo valor. O helper e os arquivos temporários desaparecem quando a Lab Machine reinicia, então repita a criação do cookie se renovar a instância.
 
-## Segunda flag: Fleet Registry e JSON no diagnóstico
+Resposta: `THM{ch4...}`
+
+## Tarefa 1, pergunta 2 - What is the second flag?
 
 O Fleet Registry fica em `10.10.10.2:8080`, na rede interna da primeira máquina. A Kali não alcança esse endereço diretamente. O binário `pb-fleet-syncd` da primeira máquina faz uma chamada de saúde ao Fleet com o usuário `svc_waf`; o corpo desse pedido e a senha definida no `/entrypoint.sh` permitiram autenticar uma sessão no serviço. A página do Fleet aponta para `/api/diagnostics`.
 
@@ -65,7 +67,9 @@ python3 scripts/sq9_fleet_registry.py --box1 "http://${TARGET}/pb_exec.php"
 
 Confirme que a resposta do serviço retornou a flag no campo `service_name`. Se o login falhar, releia a senha da **instância atual**; a renovação da Lab Machine remove o helper e exige refazer a primeira etapa.
 
-## Terceira flag: SecurityAccess no gateway CAN
+Resposta: `THM{c0n...}`
+
+## Tarefa 1, pergunta 3 - What is the third flag?
 
 A primeira máquina pode alcançar a rede `10.10.10.0/24`, e o Fleet Registry roteia para a rede automotiva `10.10.20.0/24`. Para chegar ao serviço CAN, entre como root na primeira máquina com a senha encontrada no entrypoint e adicione a rota temporária. O comando abaixo usa o mesmo `sq9_ldexec.py` da primeira etapa; substitua o marcador pela senha da **sua** instância e apague o arquivo local após confirmar a rota:
 
@@ -92,13 +96,7 @@ python3 scripts/sq9_can_gateway.py \
 
 Verifique as mensagens `UNLOCKED level=1`, `UNLOCKED level=3` e a linha `FOUND`. Se houver `CONNECT_ERROR`, confira a rota e a permanência da primeira máquina; se houver `UNLOCK_FAILED`, abra nova conexão antes de tentar de novo.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the first flag? | `THM{ch4...}` |
-| 1 | 2 | What is the second flag? | `THM{c0n...}` |
-| 1 | 3 | What is the third flag? | `THM{d14...}` |
+Resposta: `THM{d14...}`
 
 ## Arquivos auxiliares
 

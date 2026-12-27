@@ -49,7 +49,7 @@ show bgp ipv4 unicast neighbors 10.1.1.2 advertised-routes
 
 Confirme que `10.10.10.10/32` aparece como rota válida e foi anunciado ao vizinho. O FRRouting exige uma entrada `/32` exata na tabela de rotas para ativar o comando `network`; o `/24` conectado, sozinho, não basta.
 
-## 3. Registrar a consulta DNS
+## Tarefa 1, pergunta 1 - After hijacking the route, DNS1 starts receiving queries from the victim. What is the internal domain name the victim is trying to resolve?
 
 Saia do SSH para voltar ao jumpbox. Adicione ali o endereço sequestrado à interface da rede do AS 1111:
 
@@ -66,7 +66,7 @@ python3 /tmp/operation_reroute_dns.py
 
 O script escuta UDP/53 e imprime o IP de origem e o nome de cada consulta. Aguarde uma consulta originada de `192.168.2.100`, a vítima indicada no diagrama. O nome solicitado tem um rótulo codificado antes de `flag`; a pergunta da sala pede apenas o domínio interno ao final do nome, sem esse rótulo. Anote-o e envie na tarefa 1. Confirme **Correct Answer**.
 
-## 4. Encerrar a alteração no laboratório
+### Encerrar a alteração no laboratório
 
 Depois da captura, pare o script com **Ctrl+C**, remova o endereço adicional no jumpbox e retire o anúncio e a rota do roteador:
 
@@ -88,11 +88,7 @@ end
 
 Encerre a Lab Machine quando a sala estiver concluída.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | After hijacking the route, DNS1 starts receiving queries from the victim. What is the internal domain name the victim is trying to resolve? | `sek...` |
+Resposta: `sek...`
 
 ## Arquivos auxiliares
 

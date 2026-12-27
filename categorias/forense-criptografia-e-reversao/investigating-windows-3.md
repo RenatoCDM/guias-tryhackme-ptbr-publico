@@ -40,40 +40,185 @@ Volte ao `Logfile.PML` no horário local correspondente ao evento Sysmon. A dife
 
 Por fim, associe a técnica de injeção ao módulo do framework e ao ID ATT&CK. Antes de enviar cada resposta, confira formato, pontuação e caminhos literais; a sala aceita uma grafia específica em alguns campos. Confirme 100%, encerre a Lab Machine e remova arquivos temporários criados na VM.
 
-## Perguntas e respostas mascaradas
+## Evidência por pergunta### Pergunta 1 - Chave do registro com payload codificado
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Chave do registro com payload codificado | `HKC...` |
-| - | 2 | Nome da regra Sysmon | `T15...` |
-| - | 3 | Táticas MITRE | `Per...` |
-| - | 4 | Hora UTC do evento Sysmon | `202...` |
-| - | 5 | ID e tipo do evento | `13,...` |
-| - | 6 | Serviço que o payload tenta iniciar | `F...` |
-| - | 7 | Porta local | `92...` |
-| - | 8 | Processo a encerrar | `FXS...` |
-| - | 9 | DLL a remover | `C:\...` |
-| - | 10 | ID de evento Windows do serviço | `8...` |
-| - | 11 | Nova impressora padrão | `Pri...` |
-| - | 12 | Processo associado | `spo...` |
-| - | 13 | PID pai | `6...` |
-| - | 14 | PID do processo com payload codificado | `30...` |
-| - | 15 | Caminho parcial visível | `/ad...` |
-| - | 16 | Framework e variável | `Emp...` |
-| - | 17 | Outros caminhos esperados | `/ne...` |
-| - | 18 | URI MITRE do framework | `htt...` |
-| - | 19 | FQDN da máquina atacante | `ec2...` |
-| - | 20 | Outro processo conectado | `exp...` |
-| - | 21 | PID desse processo | `26...` |
-| - | 22 | Primeira imagem carregada | `C:\...` |
-| - | 23 | Evento Sysmon entre os processos e ID | `Cre...` |
-| - | 24 | Hora UTC do primeiro evento | `202...` |
-| - | 25 | Data e hora local | `1/2...` |
-| - | 26 | Primeira operação do segundo processo | `Thr...` |
-| - | 27 | Caminho de registro consultado | `HKL...` |
-| - | 28 | Último módulo bem-sucedido na pilha | `ntd...` |
-| - | 29 | Módulo Empire provável | `Inv...` |
-| - | 30 | ID MITRE da técnica | `T10...` |
+No arquivo Autoruns, siga o comando PowerShell codificado até o local usado para **armazenar** o payload. Confirme no evento Sysmon de alteração de registro; envie a chave literal, não só a chave Run disparadora.
+
+Resposta: `HKC...`
+
+### Pergunta 2 - Nome da regra Sysmon
+
+No evento Sysmon que escreveu o valor, leia `RuleName`. Essa propriedade traz o identificador da regra aplicada.
+
+Resposta: `T15...`
+
+### Pergunta 3 - Táticas MITRE
+
+Use o ID da técnica no `RuleName` e abra a página correspondente no MITRE ATT&CK. Leia as táticas listadas e preserve a ordem pedida.
+
+Resposta: `Per...`
+
+### Pergunta 4 - Hora UTC do evento Sysmon
+
+No mesmo registro Sysmon, leia `UtcTime` com milissegundos. Não converta para hora local.
+
+Resposta: `202...`
+
+### Pergunta 5 - ID e tipo do evento
+
+Confira `EventID` e o tipo de alteração de registro na mensagem Sysmon. Envie ambos na ordem da pergunta.
+
+Resposta: `13,...`
+
+### Pergunta 6 - Serviço que o payload tenta iniciar
+
+Decodifique o `-EncodedCommand` em UTF-16LE, repetindo uma segunda camada se houver. No script em texto claro, localize o serviço que ele tenta iniciar.
+
+Resposta: `F...`
+
+### Pergunta 7 - Porta local
+
+No script decodificado, procure argumento de bind/listener ou URL local e leia a porta. Verifique que é porta local, não porta HTTP remota.
+
+Resposta: `9...`
+
+### Pergunta 8 - Processo a encerrar
+
+Procure o comando que interrompe processo ou serviço no payload em texto claro. Copie o nome do processo alvo sem extensão se o enunciado assim pedir.
+
+Resposta: `FXS...`
+
+### Pergunta 9 - DLL a remover
+
+No mesmo script, localize a operação de remoção da DLL e copie o caminho absoluto do arquivo.
+
+Resposta: `C:\...`
+
+### Pergunta 10 - ID de evento Windows do serviço
+
+No Event Viewer, abra o log do serviço de impressão e filtre o evento de início/falha correspondente ao horário do payload. Leia o ID do evento nativo.
+
+Resposta: `8...`
+
+### Pergunta 11 - Nova impressora padrão
+
+No log de impressão, encontre a alteração de impressora padrão no período investigado. Copie o nome exato da nova impressora.
+
+Resposta: `Pri...`
+
+### Pergunta 12 - Processo associado
+
+No Procmon, filtre a alteração de impressora e leia o processo responsável em **Process Name**. Confirme pelo PID do mesmo evento.
+
+Resposta: `spo...`
+
+### Pergunta 13 - PID pai
+
+Em **Tools → Process Tree** do Procmon, selecione o processo de impressão e abra suas propriedades. Leia **Parent PID**; não deduza pelo nome do serviço.
+
+Resposta: `6...`
+
+### Pergunta 14 - PID do processo com payload codificado
+
+Na captura `Logfile.PML`, filtre PowerShell com `-EncodedCommand` e leia o PID do processo que carrega o payload.
+
+Resposta: `3...`
+
+### Pergunta 15 - Caminho parcial visível
+
+No comando ou nos eventos de rede do PowerShell, extraia o caminho HTTP parcial enviado ao servidor. Preserve a barra inicial.
+
+Resposta: `/ad...`
+
+### Pergunta 16 - Framework e variável
+
+Compare o caminho parcial do tráfego com perfis de C2 conhecidos. No script decodificado, leia o nome de variável que contém o perfil padrão e identifique o framework associado.
+
+Resposta: `Emp...`
+
+### Pergunta 17 - Outros caminhos esperados
+
+Na página de perfil do framework, compare os demais caminhos esperados com o script. Transcreva os dois caminhos na ordem solicitada.
+
+Resposta: `/ne...`
+
+### Pergunta 18 - URI MITRE do framework
+
+Abra a ficha do framework no MITRE ATT&CK e copie a URI da página do software, não a URL de busca.
+
+Resposta: `htt...`
+
+### Pergunta 19 - FQDN da máquina atacante
+
+No Procmon, filtre `Operation is TCP Send` do processo com payload e leia o FQDN do destino remoto após a resolução DNS.
+
+Resposta: `ec2...`
+
+### Pergunta 20 - Outro processo conectado
+
+Agrupe `TCP Send` por destino e encontre outro processo que se comunica com o mesmo FQDN. Copie seu nome.
+
+Resposta: `exp...`
+
+### Pergunta 21 - PID desse processo
+
+Na linha desse segundo processo, leia `PID` e confirme com **Process Tree** para não misturar instâncias homônimas.
+
+Resposta: `2...`
+
+### Pergunta 22 - Primeira imagem carregada
+
+Para o segundo processo, filtre `Operation is Load Image` e ordene por horário. Copie o caminho completo da primeira imagem carregada no intervalo.
+
+Resposta: `C:\...`
+
+### Pergunta 23 - Evento Sysmon entre os processos e ID
+
+No Sysmon, correlacione os PIDs dos dois processos e filtre criação de thread remota. Leia o tipo do evento e seu ID juntos.
+
+Resposta: `Cre...`
+
+### Pergunta 24 - Hora UTC do primeiro evento
+
+Entre os eventos Sysmon de thread remota com esse par de processos, ordene por `UtcTime` e copie o primeiro horário UTC com milissegundos.
+
+Resposta: `202...`
+
+### Pergunta 25 - Data e hora local
+
+Volte ao mesmo evento no `Logfile.PML` do Procmon. Copie a data e hora **local** como a interface exibe, sem aplicar conversão manual adicional.
+
+Resposta: `1/2...`
+
+### Pergunta 26 - Primeira operação do segundo processo
+
+Para o segundo processo e PID, ordene operações após a injeção. A primeira linha da sequência fornece o nome da operação solicitada.
+
+Resposta: `Thr...`
+
+### Pergunta 27 - Caminho de registro consultado
+
+No mesmo intervalo, filtre `RegQueryValue` do segundo processo. Leia o caminho inteiro do valor de registro de versão do Windows.
+
+Resposta: `HKL...`
+
+### Pergunta 28 - Último módulo bem-sucedido na pilha
+
+Abra a guia **Stack** do `RegQueryValue` bem-sucedido. Percorra até o último frame com resultado bem-sucedido e copie o nome do módulo, não o primeiro frame conhecido.
+
+Resposta: `ntd...`
+
+### Pergunta 29 - Módulo Empire provável
+
+Associe a técnica observada de injeção à documentação do framework de C2 e identifique o módulo provável que executa injeção PowerShell entre processos.
+
+Resposta: `Inv...`
+
+### Pergunta 30 - ID MITRE da técnica
+
+Na página MITRE ATT&CK da técnica de injeção de processo, leia o identificador no cabeçalho e confirme que corresponde à criação de thread remota.
+
+Resposta: `T10...`
 
 ## Arquivos auxiliares
 

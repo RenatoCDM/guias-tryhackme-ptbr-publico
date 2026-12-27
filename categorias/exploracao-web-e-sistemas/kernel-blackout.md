@@ -62,7 +62,7 @@ file blackout.sys
 
 **Detalhe importante da carga:** o `kdmapper` usado pela sala chama `DriverEntry` com `DriverObject` nulo. O código auxiliar não acessa esse ponteiro e não registra `DriverUnload`. Uma versão anterior que gravava `DriverObject->DriverUnload` causou bugcheck `0x3B` no MalwareDev. Se você modificar o driver, preserve esse cuidado; uma falha de upload acompanhada de reinicialização pode indicar crash do kernel, não problema de rede.
 
-## 4. Testar no MalwareDev e carregar no Target
+## Tarefa 1, pergunta 1 - What's the flag?
 
 A partir da Kali, valide primeiro o driver no MalwareDev. O endpoint recebe o campo multipart `file`:
 
@@ -84,11 +84,7 @@ O primeiro retorno confirma o arquivo recebido. No segundo, procure `has_implant
 
 Ao terminar, encerre a VPN e remova o `.sys` temporário da Kali e os arquivos copiados ao Desktop do MalwareDev. Se a interface oferecer a opção de encerrar a Lab Network, use-a; caso contrário, deixe-a expirar. Preserve os dois arquivos auxiliares do repositório para reproduzir o procedimento.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What's the flag? | `THM{H1D...}` |
+Resposta: `THM{H1D...}`
 
 ## Arquivos auxiliares
 

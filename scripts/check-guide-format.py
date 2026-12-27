@@ -15,14 +15,9 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "guide-manifest.json"
-EXPECTED_HEADER = ["Tarefa", "#", "Pergunta", "Resposta mascarada"]
 CODE_EXTENSIONS = {".py", ".sh", ".ps1", ".c", ".cpp", ".yml", ".yaml", ".sql", ".js", ".ts", ".go", ".rb", ".php", ".txt"}
 LINK_RE = re.compile(r"\]\(([^)\n]+)\)")
 FULL_THM_RE = re.compile(r"(?i)\bthm\{[A-Za-z0-9_!@#$%^&*.,:+\-]{6,}\}")
-
-
-def cells(line: str) -> list[str]:
-    return [cell.strip() for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
 
 
 def line_number(text: str, position: int) -> int:
@@ -83,49 +78,33 @@ def check_full_flags(path: Path, text: str, issues: list[str]) -> None:
         issues.append(f"{path.relative_to(ROOT)}:{line_number(text, match.start())}: possível flag THM completa")
 
 
-def check_answer_section(guide: Path, text: str, headings: list[tuple[int, str]], issues: list[str]) -> None:
-    marker = "## Perguntas e respostas mascaradas"
-    occurrences = [position for position, heading in headings if heading == marker]
-    if len(occurrences) != 1:
-        issues.append(f"{guide.relative_to(ROOT)}: esperado exatamente um heading {marker}")
+def check_inline_answers(guide: Path, text: str, issues: list[str]) -> None:
+    answers = list(re.finditer(r"^Resposta:[ \t]*(.*?)[ \t]*$", text, re.M))
+    lines = text.splitlines()
+    question_headings = list(re.finditer(r"^#{2,4} [^\n]+$", text, re.M))
+    if not answers:
+        issues.append(f"{guide.relative_to(ROOT)}: nenhuma resposta por pergunta")
         return
-    start = occurrences[0] + len(marker)
-    end = next((position for position, _ in headings if position > start), len(text))
-    section = text[start:end]
-    lines = section.splitlines()
-    table = []
-    for i, line in enumerate(lines):
-        if line.startswith("|"):
-            j = i
-            while j < len(lines) and lines[j].startswith("|"):
-                table.append(lines[j])
-                j += 1
-            break
-    if not table:
-        if "Pendente" not in section:
-            issues.append(f"{guide.relative_to(ROOT)}: tabela de perguntas ausente, sem nota Pendente")
-        return
-    if len(table) < 3 or cells(table[0]) != EXPECTED_HEADER:
-        issues.append(f"{guide.relative_to(ROOT)}: tabela exige colunas Tarefa | # | Pergunta | Resposta mascarada")
-        return
-    separator = cells(table[1])
-    if len(separator) != 4 or any(not re.fullmatch(r":?-{3,}:?", c) for c in separator):
-        issues.append(f"{guide.relative_to(ROOT)}: separador de tabela inválido")
-    for number, line in enumerate(table[2:], 1):
-        row = cells(line)
-        if len(row) != 4 or not row[2] or not row[3]:
-            issues.append(f"{guide.relative_to(ROOT)}: linha de pergunta {number} não tem quatro células preenchidas")
-            continue
-        answer = row[3]
+    for number, match in enumerate(answers, 1):
+        answer = match.group(1)
+        row = line_number(text, match.start()) - 1
+        if row > 0 and lines[row - 1].strip():
+            issues.append(f"{guide.relative_to(ROOT)}:{line_number(text, match.start())}: Resposta deve estar em parágrafo separado")
+        if row + 1 < len(lines) and lines[row + 1].strip():
+            issues.append(f"{guide.relative_to(ROOT)}:{line_number(text, match.start())}: Resposta deve terminar o parágrafo")
+        heading = next((item for item in reversed(question_headings) if item.start() < match.start()), None)
+        method = text[heading.end():match.start()] if heading else ""
+        if len(method.strip()) < 20:
+            issues.append(f"{guide.relative_to(ROOT)}:{line_number(text, match.start())}: método da pergunta ausente")
         if answer.casefold().startswith(("sem resposta", "sem entrada", "pendente")):
             continue
         if not (answer.startswith("`") and answer.endswith("`")):
             issues.append(f"{guide.relative_to(ROOT)}: resposta {number} sem máscara isolada em crases")
             continue
-        masked = answer[1:-1].replace("\\\\", "\\")
-        if re.fullmatch(r"THM\{[^{}]{3}\.\.\.\}", masked):
+        masked = answer[1:-1]
+        if re.fullmatch(r"THM\{[^{}]{3}\.\.\.\}", masked, re.I):
             continue
-        if re.fullmatch(r".{0,3}\.\.\.", masked, re.DOTALL):
+        if re.fullmatch(r"(?:|.{1}|.{3})\.\.\.", masked, re.DOTALL):
             continue
         issues.append(f"{guide.relative_to(ROOT)}: formato de máscara da resposta {number} fora do padrão")
 
@@ -138,16 +117,17 @@ def check_guide(rel: str, kind: str, indexed: set[Path], issues: list[str]) -> N
     if kind != "challenge":
         return
     headings = [(match.start(), match.group(0)) for match in re.finditer(r"^## [^\n]+", text, re.M)]
-    check_answer_section(guide, text, headings, issues)
+    if "## Perguntas e respostas mascaradas" in text:
+        issues.append(f"{rel}: seção global de respostas ainda presente")
+    check_inline_answers(guide, text, issues)
     aux = "## Arquivos auxiliares"
     aux_positions = [position for position, heading in headings if heading == aux]
     if len(aux_positions) != 1:
         issues.append(f"{rel}: esperado exatamente um heading {aux}")
         aux_section = ""
     else:
-        answer_positions = [position for position, heading in headings if heading == "## Perguntas e respostas mascaradas"]
-        if answer_positions and aux_positions[0] < answer_positions[0]:
-            issues.append(f"{rel}: Arquivos auxiliares deve vir após as perguntas")
+        if re.search(r"^Resposta:", text[aux_positions[0]:], re.M):
+            issues.append(f"{rel}: Arquivos auxiliares deve vir após as respostas")
         aux_section = text[aux_positions[0] + len(aux):]
         next_heading = re.search(r"^## [^\n]+", aux_section, re.M)
         if next_heading:
@@ -155,8 +135,6 @@ def check_guide(rel: str, kind: str, indexed: set[Path], issues: list[str]) -> N
         if not aux_section.strip():
             issues.append(f"{rel}: Arquivos auxiliares está vazio")
 
-    for match in re.finditer(r"^\s*Resposta:\s*", text, re.M):
-        issues.append(f"{rel}:{line_number(text, match.start())}: placeholder legado Resposta:")
     check_full_flags(guide, text, issues)
 
     linked = set()

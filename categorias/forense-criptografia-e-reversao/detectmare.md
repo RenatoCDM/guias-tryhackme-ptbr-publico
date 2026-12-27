@@ -90,29 +90,81 @@ Regra completa testada: [pr5.yml](scripts/detectmare/pr5.yml). Além de `-hp`, e
 
 Não limite a busca a `7z.exe`. Examine todas as linhas de comando de arquivamento: o evento relevante usa um `rar.exe` em `%TEMP%`, a opção `-hp` e arquivos `.sldprt` de um compartilhamento classificado. O teste de red team também usa um arquivador renomeado e `Compress-Archive`; detecte `-hp`, `-p` ou `Compress-Archive` junto de extensões CAD ou compartilhamentos classificados, sem depender do nome do binário. Separe duas rotinas legítimas: o backup de `svc_backup` em uma pasta dedicada e o autobackup diário do SOLIDWORKS. A primeira pasta fornece a resposta da pergunta 9. Passe os quatro testes, aprove e faça merge para revelar a última flag.
 
-## Perguntas e respostas mascaradas
+## Evidências e respostas por pergunta
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | I have reviewed the case briefing and am ready to begin the investigation. | Sem resposta; clique em **Check** |
-| 2 | 1 | What is the doc file opened by the infected user? | `Hyp...` |
-| 2 | 2 | What is the PR#1 flag? | `THM{OfF...}` |
-| 2 | 3 | What is the filename of the internal tool that may cause false positives in PR#2 if not properly filtered? | `res...` |
-| 2 | 4 | What is the PR#2 flag? | `THM{sIg...}` |
-| 2 | 5 | What is the username that the attacker used to execute the LSASS dump? | `m.o...` |
-| 2 | 6 | What is the PR#3 flag? | `THM{DuM...}` |
-| 2 | 7 | When did the pass-the-hash authentication happen? | `3/1...` |
-| 2 | 8 | What is the PR#4 flag? | `THM{PaS...}` |
-| 2 | 9 | In which folder should an attacker place a malicious binary to make it look like a legitimate backup routine? | `D:\...` |
-| 2 | 10 | What is the PR#5 flag? | `THM{ArC...}` |
+### Tarefa 1, pergunta 1 - I have reviewed the case briefing and am ready to begin the investigation.
+
+Leia o **Case Briefing** antes de iniciar a máquina. Esta etapa só confirma preparo.
+
+Resposta: sem entrada; clique em **Check**.
+
+### Tarefa 2, pergunta 1 - What is the doc file opened by the infected user?
+
+No Splunk, consulte `index=dac_lab earliest=0 (".docm" OR "WINWORD.EXE")`. No evento em que Word inicia `cmd.exe`, leia o nome do documento em `ParentCommandLine`.
+
+Resposta: `Hyp...`
+
+### Tarefa 2, pergunta 2 - What is the PR#1 flag?
+
+No DaC, salve [pr1.yml](scripts/detectmare/pr1.yml) em `spearphish_office_child`. Execute os quatro testes, aprove e faça merge. Copie a flag revelada.
+
+Resposta: `THM{OfF...}`
+
+### Tarefa 2, pergunta 3 - What is the filename of the internal tool that may cause false positives in PR#2 if not properly filtered?
+
+Pesquise `rundll32.exe` e `regsvr32.exe`. Entre eventos legítimos de `svc_deploy`, leia o basename de `ParentImage`; use-o como `DEPLOY_TOOL` no template PR2.
+
+Resposta: `res...`
+
+### Tarefa 2, pergunta 4 - What is the PR#2 flag?
+
+Salve `pr2.yml` com `DEPLOY_TOOL` encontrado. Confira quatro testes, 1 TP/0 FP e red team 3/3; aprove e faça merge de `proxy_exec_dropper`.
+
+Resposta: `THM{sIg...}`
+
+### Tarefa 2, pergunta 5 - What is the username that the attacker used to execute the LSASS dump?
+
+Filtre `sysmon:process_access` com `TargetImage` terminando em `\lsass.exe`. No acesso de `rundll32.exe`/`comsvcs.dll`, leia `User` após validar `GrantedAccess` e `CallTrace`.
+
+Resposta: `m.o...`
+
+### Tarefa 2, pergunta 6 - What is the PR#3 flag?
+
+Salve [pr3.yml](scripts/detectmare/pr3.yml) em `lsass_credential_access`. Confirme 1 TP/0 FP e red team 4/4, aprove e faça merge.
+
+Resposta: `THM{DuM...}`
+
+### Tarefa 2, pergunta 7 - When did the pass-the-hash authentication happen?
+
+No log Security, encontre `LogonType=3`, `NTLM` e `KeyLength=0`. Copie o horário da primeira linha do evento bruto, com milissegundos e AM/PM.
+
+Resposta: `3/1...`
+
+### Tarefa 2, pergunta 8 - What is the PR#4 flag?
+
+Salve [pr4.yml](scripts/detectmare/pr4.yml) em `pth_lateral_movement`. Exija 2 TP/0 FP e teste red team aprovado; então faça merge.
+
+Resposta: `THM{PaS...}`
+
+### Tarefa 2, pergunta 9 - In which folder should an attacker place a malicious binary to make it look like a legitimate backup routine?
+
+Busque eventos `7z.exe` e isole a rotina `svc_backup`. Copie o diretório de destino com barra final; use-o como `BACKUP_DIR` para PR5.
+
+Resposta: `D:\...`
+
+### Tarefa 2, pergunta 10 - What is the PR#5 flag?
+
+Renderize `pr5.yml` com `BACKUP_DIR` e `ARCHIVE_USER` observados no Splunk. Confirme 1 TP/0 FP e red team 3/3, aprove e faça merge.
+
+Resposta: `THM{ArC...}`
 
 ## Arquivos auxiliares
 
 | Arquivo | Para que serve |
 | --- | --- |
-| [dac_client.py](scripts/detectmare/dac_client.py) | Salva o YAML, executa os quatro testes em ordem e aprova/integra cada PR pela API do laboratório. |
-| [pr1.yml](scripts/detectmare/pr1.yml) | Regra Office e processo filho com exceção exata da rotina mensal. |
-| [pr2.yml](scripts/detectmare/pr2.yml) | Regra `rundll32`/`regsvr32` para payload em diretórios de staging, com exclusões específicas. |
-| [pr3.yml](scripts/detectmare/pr3.yml) | Regra de acesso ao LSASS com máscaras, traços de chamada e exceções verificadas. |
-| [pr4.yml](scripts/detectmare/pr4.yml) | Regra de pass the hash e serviço remoto com filtros MES, cluster e patch. |
-| [pr5.yml](scripts/detectmare/pr5.yml) | Regra de arquivamento de documentos classificados com distinção de backups legítimos. |
+| [dac_client.py](scripts/detectmare/dac_client.py) | Salva YAML, executa testes e integra cada PR pela API. |
+| [pr1.yml](scripts/detectmare/pr1.yml) | Regra Office e processo filho. |
+| [pr2.yml](scripts/detectmare/pr2.yml) | Regra de execução por binário assinado. |
+| [pr3.yml](scripts/detectmare/pr3.yml) | Regra de acesso ao LSASS. |
+| [pr4.yml](scripts/detectmare/pr4.yml) | Regra de pass the hash e serviço remoto. |
+| [pr5.yml](scripts/detectmare/pr5.yml) | Regra de arquivamento e exfiltração. |

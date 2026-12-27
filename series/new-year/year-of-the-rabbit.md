@@ -39,7 +39,7 @@ curl --globoff -u 'ftpuser:<SENHA_FTP>' \
   "ftp://<IP>/Eli%27s_Creds.txt" -o eli-creds.txt
 ```
 
-## 2. Decodificar a credencial e obter a flag de usuário
+## Tarefa 1, pergunta 1 - What is the user flag?
 
 O conteúdo de `eli-creds.txt` usa Brainfuck. Retire espaços e quebras de linha, mantendo apenas `+-<>.,[]`, e execute em um interpretador Brainfuck. O resultado fornece a conta `eli` e sua senha para SSH.
 
@@ -56,7 +56,11 @@ ssh gwendoline@<IP>
 cat /home/gwendoline/user.txt
 ```
 
-## 3. Escalar privilégios e obter a flag de root
+O conteúdo de `user.txt` é a resposta desta pergunta.
+
+Resposta: `THM{110...}`
+
+## Tarefa 1, pergunta 2 - What is the root flag?
 
 Consulte a regra de `sudo` de Gwendoline:
 
@@ -77,12 +81,9 @@ Dentro do `vi`, pressione `Esc` e use o comando abaixo. Ele executa `cat` com o 
 :!cat /root/root.txt
 ```
 
-## Perguntas e respostas mascaradas
+O comando executado pelo `vi` imprime `root.txt`, a resposta desta pergunta.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the user flag? | `THM{110...}` |
-| 1 | 2 | What is the root flag? | `THM{8d6...}` |
+Resposta: `THM{8d6...}`
 
 ## Arquivos auxiliares
 

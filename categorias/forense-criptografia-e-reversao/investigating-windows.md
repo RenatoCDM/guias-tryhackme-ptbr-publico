@@ -55,26 +55,103 @@ No diretório web, identifique a extensão dos arquivos de shell enviados pelo i
 
 Envie as respostas uma por vez na sala e espere a confirmação **Correct Answer**. A sala foi concluída quando as 16 respostas foram aceitas. Encerre a VM do laboratório ao final.
 
-## Perguntas e respostas mascaradas
+## Respostas por evidência
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Versão e ano do Windows | `Win...` |
-| - | 2 | Último usuário a entrar | `Adm...` |
-| - | 3 | Último login de John | `03/...` |
-| - | 4 | IP no início do sistema | `10....` |
-| - | 5 | Outras contas administrativas, ordem alfabética | `Gue...` |
-| - | 6 | Tarefa agendada maliciosa | `Cle...` |
-| - | 7 | Arquivo executado diariamente | `nc....` |
-| - | 8 | Porta de escuta | `13...` |
-| - | 9 | Último login de Jenny | `Nev...` |
-| - | 10 | Data do comprometimento | `03/...` |
-| - | 11 | Primeiro evento de privilégios especiais | `03/...` |
-| - | 12 | Ferramenta para obter senhas | `Mim...` |
-| - | 13 | IP externo de C2 | `76....` |
-| - | 14 | Extensão do shell enviado | `.j...` |
-| - | 15 | Última porta aberta | `13...` |
-| - | 16 | Site alvo de DNS poisoning | `goo...` |
+### Pergunta 1 - Versão e ano do Windows
+
+Execute `systeminfo | findstr /i "OS Name OS Version"`. Use o nome do produto e o ano exibidos pela própria instalação, não o ano de lançamento de outra edição.
+
+Resposta: `Win...`
+
+### Pergunta 2 - Último usuário a entrar
+
+Leia `LastLoggedOnUser` em `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI`. Essa chave registra a conta da interface de logon, distinta da última sessão de John.
+
+Resposta: `Adm...`
+
+### Pergunta 3 - Último login de John
+
+Execute `net user John` e leia **Last logon**. Transcreva data e hora no formato aceito pela sala, mantendo AM/PM se mostrado.
+
+Resposta: `03/...`
+
+### Pergunta 4 - IP no início do sistema
+
+Consulte `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run`. Na entrada suspeita de inicialização, extraia o IP interno do comando; não use o IP externo de C2 do arquivo hosts.
+
+Resposta: `10....`
+
+### Pergunta 5 - Outras contas administrativas, ordem alfabética
+
+Liste os membros do grupo local Administrators, por exemplo `Get-LocalGroupMember -Group Administrators`. Exclua a conta administrativa padrão e identifique o par suspeito; ordene os nomes alfabeticamente.
+
+Resposta: `Gue...`
+
+### Pergunta 6 - Tarefa agendada maliciosa
+
+Execute `schtasks /query /fo LIST /v`. Ache a tarefa de nome aparentemente ligado a manutenção, verifique sua ação e usuário de execução e copie o nome exato da tarefa.
+
+Resposta: `Cle...`
+
+### Pergunta 7 - Arquivo executado diariamente
+
+Para a tarefa maliciosa identificada, execute `schtasks /query /tn "<TAREFA>" /fo LIST /v`. Na linha **Task To Run**, separe apenas o nome do script/arquivo acionado diariamente.
+
+Resposta: `nc....`
+
+### Pergunta 8 - Porta de escuta
+
+No mesmo comando da tarefa agendada, leia o argumento de porta passado ao listener. Confirme que é a porta de escuta, não uma porta de saída do firewall.
+
+Resposta: `1...`
+
+### Pergunta 9 - Último login de Jenny
+
+Execute `net user Jenny` e leia o campo **Last logon**. Se não houver data, use exatamente a indicação de que nunca houve login.
+
+Resposta: `Nev...`
+
+### Pergunta 10 - Data do comprometimento
+
+Ordene arquivos em `C:\TMP` por `LastWriteTime`, depois compare com alterações das contas e início da tarefa agendada. Use o primeiro dia coerente da cadeia de intrusão.
+
+Resposta: `03/...`
+
+### Pergunta 11 - Primeiro evento de privilégios especiais
+
+Consulte `wevtutil qe Security /q:"*[System[(EventID=4672)]]" /rd:false /f:text`. Localize o primeiro evento **no dia do ataque** e converta seu horário ao formato de 12 horas solicitado. Ignore eventos gerados por seu RDP.
+
+Resposta: `03/...`
+
+### Pergunta 12 - Ferramenta para obter senhas
+
+Abra `C:\TMP\mim-out.txt` e relacione cabeçalho e saída com o executável abreviado encontrado na pasta. Identifique o nome original da ferramenta de extração de credenciais.
+
+Resposta: `Mim...`
+
+### Pergunta 13 - IP externo de C2
+
+Leia `C:\Windows\System32\drivers\etc\hosts`. Localize o domínio público redirecionado ao endereço externo do invasor; diferencie esse IP daquele da chave Run.
+
+Resposta: `76....`
+
+### Pergunta 14 - Extensão do shell enviado
+
+Liste `C:\inetpub\wwwroot` com `Get-ChildItem -Force` e examine os arquivos de shell adicionados. Copie apenas a extensão do arquivo.
+
+Resposta: `....`
+
+### Pergunta 15 - Última porta aberta
+
+Execute `netsh advfirewall firewall show rule name=all`. Entre as regras de entrada criadas manualmente, identifique a abertura mais recente e leia a porta local.
+
+Resposta: `1...`
+
+### Pergunta 16 - Site alvo de DNS poisoning
+
+No mesmo arquivo `hosts`, identifique o domínio conhecido apontado ao IP do invasor. Copie o nome do site, não o IP ou domínios de bloqueio de antivírus.
+
+Resposta: `goo...`
 
 ## Arquivos auxiliares
 

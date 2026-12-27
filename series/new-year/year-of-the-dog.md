@@ -2,7 +2,7 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/yearofthedog)
 
-O caminho passa pelo cookie de uma fila, uma consulta MySQL vulnerável, o registro de tentativas de SSH e um hook do Gitea executado em contêiner. Substitua `<IP>` pelo endereço da Lab Machine. Uma VM própria conectada à VPN é conveniente para manter os arquivos e o histórico, mas a AttackBox do TryHackMe também funciona.
+O caminho passa pelo cookie de uma fila, uma consulta MySQL vulnerável, o registro de tentativas de SSH e um hook do Gitea executado em contêiner. Substitua `<IP>` pelo endereço da Lab Machine e use a Kali local conectada à VPN.
 
 ## 1. Encontrar a injeção no cookie
 
@@ -21,7 +21,7 @@ curl -G --data-urlencode 'cmd=id' http://<IP>/dog-shell.php
 
 Na segunda chamada, a injeção usa `INTO OUTFILE` para criar `/var/www/html/dog-shell.php`. O código PHP é colocado como terminador hexadecimal da linha, e o teste de `id` deve retornar o usuário `www-data`.
 
-## 2. Descobrir Dylan e a flag de usuário
+## Tarefa 1, pergunta 1 - User Flag
 
 O diretório pessoal de Dylan contém `work_analysis`, um registro legível pelo usuário do Apache. Procure uma tentativa de login cujo nome de usuário começa com `dylan`:
 
@@ -42,7 +42,11 @@ ss -lnt
 
 O último comando também mostra o Gitea somente em `127.0.0.1:3000`.
 
-## 3. Acessar o Gitea interno
+O conteúdo de `~/user.txt` na conta Dylan resolve a primeira pergunta.
+
+Resposta: `THM{OTE...}`
+
+## Tarefa 1, pergunta 2 - Root Flag
 
 Na sua máquina de ataque, mantenha um túnel SSH em execução:
 
@@ -86,12 +90,7 @@ ls -l /gitea/gitea/dog-bash
 
 O `id` deve mostrar `euid=0(root)` antes da flag. Encerre a Lab Machine quando terminar; a conta, o hook e o binário temporários pertencem somente a essa instância.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | User Flag | `THM{OTE...}` |
-| 1 | 2 | Root Flag | `THM{Mzl...}` |
+Resposta: `THM{Mzl...}`
 
 ## Arquivos auxiliares
 

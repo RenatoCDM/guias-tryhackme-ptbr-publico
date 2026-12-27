@@ -4,7 +4,7 @@ Este guia acompanha a sala [SQ4: Hand-Me-Down](https://tryhackme.com/room/sq4-ha
 
 Use a AttackBox do TryHackMe ou uma máquina Kali conectada à VPN da sala. A máquina própria ajuda a conservar os dumps, os executáveis auxiliares e o histórico dos comandos entre sessões. Os endereços IP e identificadores de processo dos exemplos devem ser substituídos pelos da sua instância. Os cinco arquivos auxiliares necessários estão na pasta [scripts](scripts): [sq4_modules.py](scripts/sq4_modules.py), [sq4_recover.py](scripts/sq4_recover.py), [sq4_fix_pe.py](scripts/sq4_fix_pe.py), [sq4_parent.c](scripts/sq4_parent.c) e [sq4_root.ps1](scripts/sq4_root.ps1). Os dumps e as DLLs recuperadas são gerados a partir da sua Lab Machine pelos comandos abaixo; o executável Windows é compilado do código-fonte incluído.
 
-## 1. Acessar a máquina e localizar o dump
+## Preparação - acessar a máquina e localizar o dump
 
 Inicie apenas a Lab Machine da sala e copie o IP mostrado pelo TryHackMe. Em um terminal do Kali, prepare uma pasta de trabalho e confirme o acesso RDP:
 
@@ -47,7 +47,9 @@ $initial = Get-ChildItem -LiteralPath $dumpDir -Filter 'svchost.exe.*.dmp' |
 Copy-Item -LiteralPath $initial.FullName -Destination '\\tsclient\sq4\dump-inicial.dmp'
 ```
 
-## 2. Recuperar a chave de licença
+## Tarefa 1, pergunta 1 - Chave recuperada do dump de memória
+
+### Recuperar a chave de licença
 
 Volte ao terminal do Kali. O dump contém cadeias UTF-16LE. Procure a variável que guarda a chave de licença:
 
@@ -56,9 +58,13 @@ file dump-inicial.dmp
 strings -a -el dump-inicial.dmp | grep 'TDHA_LICENCE_KEY='
 ```
 
-O valor depois de `TDHA_LICENCE_KEY=` é a primeira prova. Insira apenas o valor da chave, sem o nome da variável, na pergunta correspondente da sala.
+O valor depois de `TDHA_LICENCE_KEY=` é a primeira prova. Use apenas o valor da chave, sem o nome da variável.
 
-## 3. Reconstruir o módulo principal e identificar o gatilho
+Resposta: `THM{cr4...}`
+
+## Tarefa 1, pergunta 2 - Prova de administrador do Windows
+
+### Reconstruir o módulo principal e identificar o gatilho
 
 O dump também contém a DLL do serviço. O script `sq4_modules.py` lê o fluxo `ModuleListStream` do formato minidump e mostra o endereço base e o tamanho de cada módulo. O script `sq4_recover.py` reconstrói os bytes mapeados do módulo a partir dos fluxos de memória do dump. O `sq4_fix_pe.py` ajusta os ponteiros das seções para que `rabin2` reconheça a imagem recuperada:
 
@@ -87,7 +93,7 @@ O serviço `TimberlineDHS` carrega essa DLL em um `svchost.exe` executado como L
 
 Para acompanhar as instruções em um desmontador, abra o módulo com `r2 -A TimberlineHealthCore.recovered.dll`, procure as referências a `TDHA_ASSET_TAG` e `TDHADEBUG.log` com `iz` e `axt`, e examine as funções com `pdf`. Os endereços virtuais podem mudar entre instâncias por causa do ASLR.
 
-## 4. Ativar a extensão e obter um dump com ela carregada
+### Ativar a extensão e obter um dump com ela carregada
 
 Na VM Windows, o diretório `logs` permite que `testuser` crie arquivos. Crie o arquivo que liga o modo de depuração:
 
@@ -120,7 +126,7 @@ Copy-Item -LiteralPath $latest.FullName -Destination '\\tsclient\sq4\dump-debug.
 
 Se o dump novo não aparecer após o próximo ciclo, encerre e reabra a sessão RDP para atualizar o ambiente do usuário e confira novamente a pasta. No teste, a segunda captura tinha outro PID e foi criada depois da ativação do log.
 
-## 5. Analisar a herança de handle
+### Analisar a herança de handle
 
 No Kali, localize `TimberlineHealthExt.dll` no segundo dump e reconstrua sua imagem:
 
@@ -142,7 +148,7 @@ A função exportada `ExtStartSession` abre o **próprio processo SYSTEM** com `
 
 O processo de bandeja continua sendo de `testuser`, mas herda um handle com acesso total ao `svchost.exe` do serviço. Essa é a falha de escalonamento. O programa auxiliar `sq4_parent.c` enumera os handles do processo de bandeja, duplica o handle herdado e informa esse processo SYSTEM como pai de um novo PowerShell por meio de `PROC_THREAD_ATTRIBUTE_PARENT_PROCESS`. O filho recebe o token SYSTEM; a identidade deve ser confirmada antes de confiar na prova final.
 
-## 6. Compilar o auxiliar e executar a coleta como SYSTEM
+### Compilar o auxiliar e executar a coleta como SYSTEM
 
 Compile o programa no Kali com MinGW-w64:
 
@@ -183,14 +189,9 @@ O programa deve mostrar um handle candidato com acesso ao `svchost.exe` e a cria
 Get-Content -LiteralPath "$env:USERPROFILE\Desktop\sq4_root_result.txt"
 ```
 
-O resultado esperado identifica `nt authority\system` e o arquivo `C:\Users\Administrator\Desktop\flag.txt`. Envie à segunda pergunta somente o valor que aparece após `FLAG=`.
+O resultado esperado identifica `nt authority\system` e o arquivo `C:\Users\Administrator\Desktop\flag.txt`. O valor após `FLAG=` resolve a segunda pergunta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Chave recuperada do dump de memória | `THM{cr4...}` |
-| 1 | 2 | Prova de administrador do Windows | `THM{4_d...}` |
+Resposta: `THM{4_d...}`
 
 ## Arquivos auxiliares
 

@@ -9,7 +9,9 @@ export TARGET='IP_DA_LAB_MACHINE'
 curl -i "http://$TARGET:5000/"
 ```
 
-## 1. Criar uma conta de teste
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Criar uma conta de teste
 
 Abra a página `/register` e examine os nomes dos campos do formulário. São `username` e `password`. Escolha um usuário exclusivo para sua instância e uma senha de teste. Os comandos a seguir mantêm a sessão em um arquivo de cookies:
 
@@ -45,7 +47,7 @@ curl -s -b "$COOKIE" "http://$TARGET:5000/letters" | grep -oE '/letter/[0-9]+'
 
 No teste, a nossa carta apareceu como `/letter/3`. Portanto, o número no caminho identifica a carta diretamente.
 
-## 2. Testar o controle de acesso
+### Testar o controle de acesso
 
 Troque o ID da sua carta por um número anterior. Faça requisições autenticadas aos IDs próximos e procure o padrão de flag no conteúdo retornado:
 
@@ -57,13 +59,9 @@ for id in 1 2; do
 done
 ```
 
-Se o aplicativo exibir uma carta que não aparece na sua lista pessoal, o controle de acesso por objeto falhou. Na instância testada, `/letter/1` devolveu uma carta de outro usuário com a prova. Envie ao campo da sala somente o valor entre `THM{` e `}` encontrado no corpo da carta, incluindo as chaves.
+Se o aplicativo exibir uma carta que não aparece na sua lista pessoal, o controle de acesso por objeto falhou. Na instância testada, `/letter/1` devolveu uma carta de outro usuário com a prova. O valor entre `THM{` e `}` encontrado no corpo da carta, incluindo as chaves, é a resposta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{1_c...}` |
+Resposta: `THM{1_c...}`
 
 ## Arquivos auxiliares
 

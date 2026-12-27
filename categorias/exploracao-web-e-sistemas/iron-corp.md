@@ -24,7 +24,7 @@ hydra -l admin -P /usr/share/seclists/Passwords/Common-Credentials/best1050.txt 
 
 Insira o par encontrado nos comandos seguintes. O painel autenticado tem um campo `r` que busca outra URL. Ao consultar `http://internal.ironcorp.me:11025/`, a resposta aponta para `/name.php?name=`.
 
-## 2. SSRF e injeção de comando
+## Pergunta 1 - user.txt
 
 O painel faz a requisição ao site interno. O valor de `name` é usado em um comando do Windows sem neutralizar `|`. Use [iron_corp_ssrf.py](scripts/iron_corp_ssrf.py) para codificar o comando dentro da URL interna e enviá-la no parâmetro externo `r`:
 
@@ -39,7 +39,9 @@ python3 scripts/iron_corp_ssrf.py --ip "$IP" --user admin \
 
 O primeiro teste identifica `NT AUTHORITY\SYSTEM`. O segundo lê a flag de usuário. A flag final fica em `C:\Users\Admin\Desktop\root.txt`; a ACL desse perfil impede a leitura mesmo pela sessão inicial, por isso é necessário usar um token do usuário `Admin` já presente na máquina.
 
-## 3. Sessão Meterpreter e token de Admin
+Resposta: `thm...`
+
+## Pergunta 2 - root.txt
 
 Na Kali, gere um estágio PowerShell e abra o listener correspondente. Sirva o arquivo gerado pela rede da VPN:
 
@@ -78,12 +80,7 @@ type C:\Users\Admin\Desktop\root.txt
 
 Se a shell ainda mostrar a identidade anterior, confira o nome exato do token e repita a seleção. Envie as duas respostas e encerre a Lab Machine. Apague o estágio `iron.ps1` depois de usá-lo.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | user.txt | `thm...` |
-| - | 2 | root.txt | `thm...` |
+Resposta: `thm...`
 
 ## Arquivos auxiliares
 

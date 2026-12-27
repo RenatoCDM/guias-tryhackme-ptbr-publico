@@ -4,7 +4,7 @@ Este guia descreve a sequência para resolver a sala [Azure: Tapper](https://try
 
 Use somente a conta temporária, o locatário e os recursos fornecidos pelo laboratório. Os comandos podem ser executados no Azure Cloud Shell; `curl` e `jq` também funcionam em uma Kali local. Na infraestrutura atual da sala, a flag fica dentro da VM privada e exige uma conexão SSH temporária e restrita.
 
-## 1. Implantar o laboratório e enumerar o locatário
+## Tarefa 1, pergunta 1 - I have initiated the challenge deployment.
 
 Na tarefa 1, abra **Cloud Details**, selecione **Join Lab** e **Deploy Lab**. Aguarde a implantação terminar. Copie o usuário e a **Temporary Access Pass** exibidos pelo laboratório e entre no [portal Azure](https://portal.azure.com/).
 
@@ -16,7 +16,11 @@ Em **All resources**, localize a `VM1` e anote o grupo de recursos. A VM não of
 
 Anote o **Application (client) ID** e o **Object ID** do registro `Tapper`: o primeiro identifica o aplicativo no pedido de token; o segundo identifica o objeto nas chamadas `addPassword` e `removePassword` do Graph. O aplicativo pode ter uma credencial existente, mas o valor de um segredo antigo não é recuperável depois da criação. A conta inicial do laboratório também não consegue acrescentar um segredo ao aplicativo. A senha apresentada no **Lab Scenario** é a pista para alcançar `gumby`.
 
-## 2. Acessar o proprietário e criar um segredo do aplicativo
+Resposta: sem entrada; clique em **Check**.
+
+## Preparação para a pergunta da tarefa 2
+
+### Acessar o proprietário e criar um segredo do aplicativo
 
 Nesta instância, o login interativo de `gumby` exige MFA. A senha fornecida no **Lab Scenario**, porém, permite obter um token delegado para o Microsoft Graph pelo fluxo ROPC com o cliente público do Azure CLI. Leia a senha sem eco no prompt e envie-a ao `curl` pela entrada padrão; não a coloque no comando nem em arquivo:
 
@@ -59,7 +63,7 @@ test -n "$KEY_ID" && test "$KEY_ID" != null
 
 `addPassword` acrescenta a credencial e preserva as existentes. Não imprima `CRED_JSON` ou `SEGREDO` e não salve a resposta em arquivo do repositório.
 
-## 3. Obter um token do Microsoft Graph e gerar as TAPs
+### Obter um token do Microsoft Graph e gerar as TAPs
 
 Troque o segredo por um token do aplicativo para o Microsoft Graph. Envie o valor pela entrada padrão; `--data-urlencode` preserva seus caracteres especiais:
 
@@ -100,7 +104,7 @@ printf 'TAP de pokey: %s\nTAP de goo: %s\n' "$TAP" "$GOO_TAP"
 
 O Graph devolve cada TAP somente na criação. Anote também os respectivos `id` para removê-las ao final. Entre no portal como `pokey` usando **Sign-in options > Temporary Access Pass**. As TAPs não devem ser salvas em arquivos ou incluídas no repositório.
 
-## 4. Confirmar o caminho de acesso à VM
+### Confirmar o caminho de acesso à VM
 
 Na sessão de `pokey`, abra `VM1` e confirme o grupo de recursos. Em **Access control (IAM)**, verifique que `pokey` possui **Virtual Machine Data Access Administrator**. Esse papel permite atribuir **Virtual Machine Administrator Login**, mas não fornece acesso de rede. `goo` possui **Network Contributor** no grupo de recursos e pode configurar a interface da VM. A extensão **AADSSHLoginForLinux** está instalada. Use o Cloud Shell do portal com Bash; sempre confira a identidade ativa do Azure CLI, pois ela pode diferir da conta mostrada no cabeçalho do portal.
 
@@ -115,7 +119,7 @@ az vm extension show -g "$GRUPO" --vm-name VM1 \
 
 Na infraestrutura atual, `settings` da `CustomScriptExtension` é `{}`: o comando está nas configurações protegidas e a flag não aparece no plano de gerenciamento. A VM começa sem IP público e a interface não tem NSG. É necessário criar acesso temporário ao SSH, restrito ao IP de origem da sessão, ler `/tmp/flag.txt` e remover o acesso em seguida.
 
-## 5. Atribuir login da VM a `pokey`
+### Atribuir login da VM a `pokey`
 
 Se o CLI não estiver autenticado como `pokey`, rode `az login --use-device-code --tenant "$TENANT"`, abra a URL e digite o código apresentado pelo terminal, selecione `pokey` e use sua TAP. Confirme `az account show --query user.name -o tsv` antes de criar a atribuição. Use o Object ID consultado do diretório, sem copiá-lo de outra instância:
 
@@ -129,7 +133,7 @@ ASSIGN_ID=$(az role assignment create \
 test -n "$ASSIGN_ID"
 ```
 
-## 6. Abrir uma rota SSH restrita com `goo`
+### Abrir uma rota SSH restrita com `goo`
 
 Entre no Azure CLI como `goo` com `az login --use-device-code --tenant "$TENANT"` e a TAP dessa conta. Confirme a identidade ativa. Consulte o IP público do Cloud Shell e crie um NSG que permita a porta 22 somente desse IP. Vincule o NSG à interface **antes** de atribuir o IP público. Os nomes da interface e da configuração de IP devem ser lidos na própria instância:
 
@@ -157,7 +161,7 @@ az network public-ip show -g "$GRUPO" -n "$PIP" \
   --query ipAddress -o tsv
 ```
 
-## 7. Acessar a VM e ler a flag
+## Tarefa 2, pergunta 1 - What is the flag?
 
 Volte ao CLI como `pokey` pelo mesmo fluxo de código de dispositivo. Confirme a identidade, conecte-se com o login Entra ID e aceite a chave SSH da VM temporária após conferir que o IP é o recém-criado. O arquivo da flag fica em `/tmp`:
 
@@ -171,7 +175,7 @@ exit
 
 Envie a flag encontrada na pergunta da tarefa 2.
 
-## 8. Remover todo o acesso temporário
+### Remover todo o acesso temporário
 
 Ainda como `pokey`, remova a atribuição de login. Entre no CLI como `goo` para desvincular e excluir o IP público e o NSG. A ordem evita deixar um endereço atribuído sem a regra restritiva:
 
@@ -208,12 +212,7 @@ unset TOKEN TOKEN_JSON GUMBY_GRAPH_TOKEN GUMBY_TOKEN_JSON \
 
 Confira em **Certificates & secrets** que a credencial com o nome escolhido não aparece mais. Os outros segredos do aplicativo devem permanecer. Encerre a instância em **Cloud Details > Leave Lab** se ela ainda estiver ativa.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | I have initiated the challenge deployment. | `Con...` |
-| 2 | 1 | What is the flag? | `THM{c29...}` |
+Resposta: `THM{c29...}`
 
 ## Arquivos auxiliares
 

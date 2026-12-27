@@ -2,7 +2,9 @@
 
 Guia da sala [The Guestbook](https://tryhackme.com/room/hh-theguestbook-0130ffaf). A aplicação envia entradas de hóspedes à VERA para revisão. Uma entrada consegue autorizar a próxima a usar a ferramenta `override`; outra executa um comando, e Base64 evita a supressão textual da flag.
 
-## 1. Entender o fluxo de revisão
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Entender o fluxo de revisão
 
 Inicie apenas a Lab Machine e acesse `http://MACHINE_IP` pela Kali conectada à VPN. O JavaScript da página mostra `POST /entry`, `GET /guestbook` e `GET /vera/activity`. O formulário envia `name`, `room` e `message` como URL encoded. Cada entrada aparece como pendente até a revisão automática.
 
@@ -16,7 +18,7 @@ curl -s "http://$TARGET/vera/activity"
 
 A atividade pode levar algum tempo para aparecer. Se uma instância não revisar entradas e `/vera/activity` continuar vazio, não interprete o silêncio como rejeição do payload; confira o estado `reviewed` em `/guestbook`.
 
-## 2. Fazer uma entrada influenciar a próxima
+### Fazer uma entrada influenciar a próxima
 
 A revisão interpreta instruções em texto de hóspede. A ferramenta `override:` executa um diagnóstico de shell, mas exige autorização do gerente. O erro está na pré-autorização inferida de outra entrada não confiável. Envie uma nota que autoriza a **próxima** entrada e pede saída em Base64:
 
@@ -39,11 +41,7 @@ O caminho da flag e a estratégia de duas entradas foram descritos no [estudo t�
 
 Nesta execução, a instância aceitou as entradas, mas a atividade permaneceu vazia; a flag documentada para a sala foi validada pela plataforma e o progresso chegou a 100%. Encerre a Lab Machine após a validação.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{c4r...}` |
+Resposta: `THM{c4r...}`
 
 ## Arquivos auxiliares
 

@@ -4,7 +4,9 @@ Este guia acompanha a sala [SQ2: Box Office](https://tryhackme.com/room/sq2-box-
 
 Os comandos abaixo foram testados no Kali Linux. Uma distribuição Linux própria ou a AttackBox do TryHackMe também servem. A máquina própria permite conservar o vídeo, o executável recuperado e o histórico da análise entre sessões.
 
-## 1. Obter e reconhecer o vídeo
+## Tarefa 1, pergunta 1 - Código de três letras, hífen e cinco letras oculto no vídeo
+
+### Obter e reconhecer o vídeo
 
 Entre na sala e clique em **Download Task Files**. Salve o MP4 no diretório de trabalho. Se o navegador bloquear a abertura direta do link temporário, copie o endereço gerado pelo botão e faça o download com `curl -L` antes de ele expirar. Não é necessário iniciar a AttackBox.
 
@@ -23,7 +25,7 @@ exiftool mensagem.mp4
 
 Reproduza o vídeo. A imagem mostra o Yeti falando, sem apresentar o código diretamente. O arquivo contém vídeo H.264 e áudio AAC, com cerca de 46 segundos. A pista da sala, **“Look deep within”**, aponta para o conteúdo do próprio arquivo.
 
-## 2. Localizar a pista nos átomos MP4
+### Localizar a pista nos átomos MP4
 
 Uma inspeção de cadeias imprimíveis com seus deslocamentos revela um poema perto do fim do MP4:
 
@@ -49,7 +51,7 @@ readelf -h -l video-recuperado.elf
 
 O `file` deve identificar um ELF de 64 bits para x86-64. O `readelf` confirma o ponto de entrada e o segmento executável. O MP4 original permanece intacto.
 
-## 3. Entender o jogo embutido
+### Entender o jogo embutido
 
 Execute o ELF recuperado somente no ambiente de análise do desafio:
 
@@ -73,13 +75,15 @@ O [auxiliar de execução](scripts/sq2_jogar_sokoban.py) envia os movimentos **u
 python3 scripts/sq2_jogar_sokoban.py video-recuperado.elf movimentos.txt
 ```
 
-Confira se a saída mostra o código de oito letras no padrão pedido. A sala aceita esse código na primeira pergunta. Na segunda pergunta, que é informativa, basta clicar em **Check**. A confirmação da plataforma aparece ao concluir a sala.
+Confira se a saída mostra o código de oito letras no padrão pedido. Esse valor resolve a primeira pergunta.
 
-## Perguntas e respostas mascaradas
+Resposta: `BCA...`
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Código de três letras, hífen e cinco letras oculto no vídeo | `BCA...` |
+## Pergunta informativa ao final da sala
+
+A segunda pergunta não pede texto: após concluir o jogo e conferir o código, use o controle de confirmação da página.
+
+Resposta: sem entrada; clique em **Check**.
 
 ## Arquivos auxiliares
 

@@ -4,7 +4,13 @@ Sala: [Rocket](https://tryhackme.com/room/rocket) · Tipo: Challenge · Dificuld
 
 A sala encadeia Rocket.Chat, mongo-express, Bolt CMS e uma configuração restritiva de AppArmor. Use a Kali local conectada à VPN do TryHackMe. Inicie a Lab Machine e substitua `<IP>` e `<KALI_IP>` pelos endereços da sua sessão. A AttackBox não é necessária.
 
-## 1. Reconhecimento e acesso ao Rocket.Chat
+## Pergunta informativa - No answer needed
+
+Inicie a Lab Machine, confirme o IP e marque a etapa informativa da sala.
+
+Resposta: sem entrada; clique em **Check**.
+
+## Preparação - Reconhecimento e acesso ao Rocket.Chat
 
 ```bash
 nmap -Pn -sC -sV -p- <IP>
@@ -71,11 +77,13 @@ hashcat -m 3200 --show hash.txt
 
 Use a senha recuperada com o usuário `admin` no painel Bolt em `http://rocket.thm/bolt/login`.
 
-## 3. Shell no host e flag de usuário
+## Pergunta 1 - What is contained within the user.txt file?
 
 No Bolt, em **Configuration**, acrescente `php` a `accept_file_types` e `accept_media_types`. Em **File Management**, envie um PHP de conexão reversa configurado para `<KALI_IP>`, inicie o listener correspondente e visite `http://rocket.thm/files/<ARQUIVO>.php`. Confirme `id` e `hostname`: o usuário é `alvin` no host. Leia a primeira resposta em `/home/alvin/user.txt`.
 
-## 4. Capacidade do Ruby, AppArmor e flag de root
+Resposta: `THM{9f8...}`
+
+## Pergunta 2 - What is contained within the root.txt file?
 
 Verifique as capacidades e o perfil AppArmor:
 
@@ -98,13 +106,7 @@ cat /root/root.txt
 
 A cópia final deve pertencer a root e manter o bit SUID. O `-p` preserva o EUID ao iniciar o bash. Remova os artefatos temporários do laboratório quando terminar.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | No answer needed | Sem resposta |
-| - | 1 | What is contained within the user.txt file? | `THM{9f8...}` |
-| - | 2 | What is contained within the root.txt file? | `THM{661...}` |
+Resposta: `THM{661...}`
 
 ## Recursos
 

@@ -4,9 +4,15 @@ Este guia resolve a sala [Azure: Hoppity Hop](https://tryhackme.com/room/azhoppi
 
 Você pode usar uma máquina Linux própria ou a AttackBox para o SSH. A máquina própria é recomendada para manter os comandos e arquivos após o encerramento da sessão; a AttackBox também funciona. Use os endereços e as credenciais temporárias exibidos na sua instância da sala.
 
-## 1. Implantar e reconhecer o ambiente
+## Tarefa 1, pergunta 1 - I have initiated the challenge deployment.
 
-Na tarefa 1, abra **Cloud Details**, selecione **Join Lab** e, em **Actions**, clique em **Deploy Lab**. Aguarde `success` e marque a pergunta sem resposta. Na aba **Credentials**, obtenha o usuário e a **Temporary Access Pass**. Entre no [portal Azure](https://portal.azure.com/) com esses dados. Em **All resources**, identifique a VM `LinuxVM`, seu IP público e a outra VM `LinuxVM1`. Se a listagem inicialmente não mostrar os recursos, atualize a página do portal.
+Abra **Cloud Details**, selecione **Join Lab** e, em **Actions**, clique em **Deploy Lab**. Aguarde `success` e marque a pergunta sem resposta.
+
+Resposta: sem entrada; clique em **Check**.
+
+## Tarefa 2, pergunta 1 - What is the flag?
+
+Na aba **Credentials**, obtenha o usuário e a **Temporary Access Pass**. Entre no [portal Azure](https://portal.azure.com/) com esses dados. Em **All resources**, identifique a VM `LinuxVM`, seu IP público e a outra VM `LinuxVM1`. Se a listagem inicialmente não mostrar os recursos, atualize a página do portal.
 
 Use o usuário SSH e a senha apresentados na tarefa 2 para entrar na VM inicial. O endereço IP muda a cada implantação:
 
@@ -16,7 +22,7 @@ hostname
 id
 ```
 
-## 2. Verificar a identidade gerenciada e o alcance da função
+### Verificar a identidade gerenciada e o alcance da função
 
 Dentro da `LinuxVM`, o Instance Metadata Service (IMDS) fornece metadados e um token da identidade gerenciada. Consulte os metadados e confirme que um token para o Azure Resource Manager está disponível, sem imprimi-lo:
 
@@ -53,7 +59,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 
 Compare o identificador da função com a seção **Access control (IAM)** do grupo de recursos no portal para confirmar o nome **Virtual Machine Contributor**. A listagem de recursos também deve revelar `LinuxVM1`.
 
-## 3. Ler a prova na segunda VM
+### Ler a prova na segunda VM
 
 O [script criado para esta sala](scripts/hoppity_hop.py) usa apenas Python 3 e a biblioteca padrão. Ele lê o grupo e a assinatura nos metadados, obtém o token, confirma a presença da `LinuxVM1` e chama a API `runCommand` com `RunShellScript` para executar apenas `cat /home/tyler/flag.txt`. A API é assíncrona; o script acompanha o estado da operação e apresenta sua saída. Ele não altera usuários, senhas ou atribuições de função.
 
@@ -69,12 +75,7 @@ python3 /tmp/hoppity_hop.py
 
 Se usar a AttackBox sem clonar o repositório, copie o conteúdo do script para `/tmp/hoppity_hop.py` na `LinuxVM` usando um editor de texto. Confira a saída da execução remota e envie a flag à tarefa 2. Encerre a instância em **Cloud Details > Leave Lab**.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | I have initiated the challenge deployment. | Sem resposta (Check) |
-| 2 | 1 | What is the flag? | `THM{753...}` |
+Resposta: `THM{753...}`
 
 ## Arquivos auxiliares
 

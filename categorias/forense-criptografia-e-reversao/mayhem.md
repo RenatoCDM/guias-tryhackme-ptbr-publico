@@ -2,25 +2,54 @@
 
 Sala: [Mayhem](https://tryhackme.com/room/mayhemroom) · Categoria: Challenge
 
-1. Baixe o ZIP da tarefa, verifique seu MD5 e extraia `traffic.pcapng` em um diretório isolado da Kali. Abra a captura no Wireshark ou liste as conversas com `tshark -r traffic.pcapng -q -z conv,tcp`.
-2. Encontre as requisições GET para `install.ps1` e `notepad.exe` na porta 1337. Siga o fluxo HTTP do script e observe o download e a execução do binário. Exporte o objeto HTTP do executável apenas para análise estática; `file`, `strings` e os recursos PE ajudam a identificar o agente Demon do Havoc C2.
-3. Isole os POSTs HTTP para `/` na porta 80. O primeiro corpo, de registro do agente, começa com o tamanho e o marcador `0xdeadbeef`. Extraia 32 bytes a partir do offset 20 como chave AES-256 e 16 bytes a partir do offset 52 como IV. A carga criptografada começa no offset 68.
-4. Decifre a carga com AES em modo CTR: trate o IV como contador inteiro de 128 bits em ordem *big-endian*, cifre cada valor do contador com AES-ECB e aplique XOR do bloco produzido aos bytes da carga. Incremente o contador a cada bloco de 16 bytes. Uma decifração coerente revela nome da máquina, usuário, domínio, IP interno e caminho do agente.
-5. Nas respostas HTTP do servidor C2, pule o cabeçalho de 12 bytes e decifre o restante com a mesma chave e IV. Nos POSTs do agente, pule o cabeçalho de 20 bytes. Reinicie o contador no IV original para **cada pacote**. Reordene as mensagens pela sequência da captura.
-6. Examine os comandos enviados e suas saídas: `whoami /all` contém o SID do usuário; `ipconfig` contém o IPv6 *link-local* com o sufixo de interface; um comando `echo` imprime uma flag; `net user` revela nome e senha da conta de persistência; comandos `dir` e `type` mostram o caminho do arquivo sensível e a flag contida nele.
-7. Preserve exatamente a capitalização, o `%` final do IPv6 e as barras invertidas do caminho Windows ao responder. Elimine o ZIP, o PCAP extraído e os objetos temporários após a análise.
+## Preparação e decifragem do C2
 
-## Perguntas e respostas mascaradas
+Baixe o ZIP, verifique o MD5 informado na sala e extraia `traffic.pcapng` em uma área isolada da Kali. Liste as conversas com `tshark -r traffic.pcapng -q -z conv,tcp`. O HTTP na porta 1337 transfere `install.ps1` e `notepad.exe`; siga o fluxo do script para ver como o executável é iniciado. Exporte o PE somente para análise estática com `file` e `strings`, sem executá-lo.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | SID | `S-1...` |
-| - | 2 | Endereço IPv6 | `fe8...` |
-| - | 3 | Flag 1 | `THM{Hav...}` |
-| - | 4 | Credencial | `adm...` |
-| - | 5 | Arquivo | `C:\...` |
-| - | 6 | Flag 2 | `THM{I_C...}` |
+Nos POSTs para `/` na porta 80, o primeiro corpo de registro do agente começa com tamanho e marcador `0xdeadbeef`. Extraia 32 bytes do offset 20 como chave AES-256, 16 bytes do offset 52 como IV e a carga a partir do offset 68. Decifre com AES-CTR: interprete o IV como contador big-endian de 128 bits, cifre cada contador com AES-ECB, aplique XOR do bloco aos dados e incremente a cada 16 bytes. Uma carga coerente revela host, usuário, domínio, IP interno e caminho do agente.
+
+Nas respostas do servidor, pule o cabeçalho de 12 bytes; nos POSTs seguintes do agente, pule 20 bytes. Reinicie o contador no IV original para **cada pacote** e reordene as mensagens pela captura. Os campos abaixo vêm dos comandos e das saídas desse fluxo decifrado.
+
+## Resolução
+
+### Pergunta 1 - SID
+
+Localize no C2 decifrado a execução de `whoami /all`. Na saída, encontre a linha do usuário atual e copie o SID completo que começa por `S-1-`, sem usar SIDs de grupos ou privilégios.
+
+Resposta: `S-1...`
+
+### Pergunta 2 - Endereço IPv6
+
+No fluxo decifrado, encontre a saída de `ipconfig`. Escolha o endereço IPv6 **link-local** da interface associada ao agente e mantenha o sufixo de interface depois de `%`; não substitua pelo IPv6 global ou pelo endereço do C2.
+
+Resposta: `fe8...`
+
+### Pergunta 3 - Flag 1
+
+Procure o comando `echo` enviado pelo operador do C2 e leia a linha correspondente na resposta do agente. A flag é o texto impresso por esse comando; preserve maiúsculas e pontuação.
+
+Resposta: `THM{Hav...}`
+
+### Pergunta 4 - Credencial
+
+Localize o comando `net user` que cria ou altera a conta de persistência. Na própria linha de comando, identifique usuário e senha, distinguindo-os de opções como `/add`. Envie o par no formato solicitado pela sala.
+
+Resposta: `adm...`
+
+### Pergunta 5 - Arquivo
+
+Siga os comandos `dir` e `type` posteriores à criação da conta. O primeiro revela o diretório, e o segundo mostra qual arquivo sensível foi aberto. Una o caminho completo do arquivo com a letra da unidade e as barras invertidas exatamente como exibidas.
+
+Resposta: `C:\...`
+
+### Pergunta 6 - Flag 2
+
+Abra a resposta decifrada do comando `type` da pergunta anterior. Extraia a flag contida no arquivo sensível, conferindo que ela pertence ao mesmo caminho e não à saída de `echo` da pergunta 3.
+
+Resposta: `THM{I_C...}`
+
+Apague ZIP, PCAP e objetos exportados temporários após a análise.
 
 ## Arquivos auxiliares
 
-Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+Este guia não requer arquivos auxiliares; os procedimentos estão no próprio texto.

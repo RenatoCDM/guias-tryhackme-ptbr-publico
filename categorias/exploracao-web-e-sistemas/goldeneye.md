@@ -53,41 +53,193 @@ Responda às perguntas em ordem e confira 100% na sala. Encerre a Lab Machine e 
 
 Na pergunta sobre a porta 55007, confirme o banner do serviço na sua instância: algumas análises confundem o cliente usado na conexão com o protocolo servido.
 
-## Perguntas e respostas mascaradas
+## Etapas por pergunta
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | conectar e iniciar máquina | Sem resposta; clique em **Check** |
-| 1 | 2 | portas abertas | `...` |
-| 1 | 3 | inspecionar site e scripts | Sem resposta; clique em **Check** |
-| 1 | 4 | usuário com senha padrão | `bor...` |
-| 1 | 5 | senha | `Inv...` |
-| 1 | 6 | entrar no site | Sem resposta; clique em **Check** |
-| 2 | 1 | reutilização da senha | Sem resposta; clique em **Check** |
-| 2 | 2 | nova senha de Boris | `sec...` |
-| 2 | 3 | serviço na porta 55007 | `tel...` |
-| 2 | 4 | entrar no serviço | Sem resposta; clique em **Check** |
-| 2 | 5 | conteúdo encontrado | `ema...` |
-| 2 | 6 | usuário que decifra Boris | `nat...` |
-| 2 | 7 | obter outras senhas | Sem resposta; clique em **Check** |
-| 2 | 8 | continuar enumeração | Sem resposta; clique em **Check** |
-| 3 | 1 | configurar hosts | Sem resposta; clique em **Check** |
-| 3 | 2 | abrir Moodle | Sem resposta; clique em **Check** |
-| 3 | 3 | usuário com acesso | `xen...` |
-| 3 | 4 | outro usuário | `do...` |
-| 3 | 5 | senha de Doak | `go...` |
-| 3 | 6 | explorar serviços e e-mails | Sem resposta; clique em **Check** |
-| 3 | 7 | usuário encontrado por Doak | `dr_...` |
-| 3 | 8 | Senha do usuário encontrado na pergunta anterior | `4En...` |
-| 3 | 9 | explorar arquivos Moodle | Sem resposta; clique em **Check** |
-| 3 | 10 | examinar anexo | Sem resposta; clique em **Check** |
-| 3 | 11 | entrar como administrador | Sem resposta; clique em **Check** |
-| 3 | 12 | obter shell | Sem resposta; clique em **Check** |
-| 4 | 1 | enumerar ferramentas | Sem resposta; clique em **Check** |
-| 4 | 2 | versão do kernel | `3.1...` |
-| 4 | 3 | obter exploit OverlayFS | Sem resposta; clique em **Check** |
-| 4 | 4 | ferramenta de desenvolvimento | Sem resposta; clique em **Check** (compilador disponível: `...`) |
-| 4 | 5 | flag root | `568...` |
+### Tarefa 1, pergunta 1 - conectar e iniciar máquina
+
+Inicie a Lab Machine, anote o IP e confirme conectividade da Kali pela VPN antes da varredura.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 1, pergunta 2 - portas abertas
+
+Conte as linhas `open` da varredura `nmap -Pn -sT -sV -p- <IP>`; a porta POP3 alta também entra na contagem.
+
+Resposta: `...`
+
+### Tarefa 1, pergunta 3 - inspecionar site e scripts
+
+Abra a página HTTP e leia `terminal.js` com o `curl` indicado. A etapa só pede confirmação da análise.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 1, pergunta 4 - usuário com senha padrão
+
+Nos comentários de `terminal.js`, identifique a conta para acesso ao terminal web. Confira o nome na tela de autenticação antes de copiá-lo.
+
+Resposta: `bor...`
+
+### Tarefa 1, pergunta 5 - senha
+
+No mesmo JavaScript, extraia as entidades HTML numéricas da senha e decodifique-as localmente. Valide a sequência resultante no login web.
+
+Resposta: `Inv...`
+
+### Tarefa 1, pergunta 6 - entrar no site
+
+Use o usuário e a senha decodificada no caminho indicado pela página inicial; confirme que a área protegida abriu.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 2, pergunta 1 - reutilização da senha
+
+Teste a credencial web na porta POP3 da varredura e compare o resultado. A pergunta só pede confirmar essa verificação.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 2, pergunta 2 - nova senha de Boris
+
+Teste uma lista pequena para a conta POP3 identificada usando o Hydra acima. Valide a senha retornada lendo a caixa com `curl -u` ou cliente POP3.
+
+Resposta: `sec...`
+
+### Tarefa 2, pergunta 3 - serviço na porta 55007
+
+Confira o banner da porta com `nmap -sV -p55007 <IP>` e uma conexão ao serviço. Anote separadamente o protocolo servido e o cliente usado para acessá-lo; os registros privados divergem sobre qual a sala aceita.
+
+Resposta: Pendente
+
+### Tarefa 2, pergunta 4 - entrar no serviço
+
+Autentique na porta POP3 alta com a senha recuperada e liste as mensagens da caixa para confirmar o acesso.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 2, pergunta 5 - conteúdo encontrado
+
+Leia todas as mensagens retornadas pela caixa POP3. A resposta é o tipo de conteúdo encontrado, e não uma senha ou endereço.
+
+Resposta: `ema...`
+
+### Tarefa 2, pergunta 6 - usuário que decifra Boris
+
+Compare os remetentes e os textos das mensagens da primeira caixa. A mensagem que descreve a decifração identifica outra usuária.
+
+Resposta: `nat...`
+
+### Tarefa 2, pergunta 7 - obter outras senhas
+
+Teste a conta revelada pelas mensagens no POP3 com a lista apropriada e leia sua caixa. Confirme a etapa após recuperar as novas pistas.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 2, pergunta 8 - continuar enumeração
+
+Registre o endereço interno do Moodle e as contas citadas nas mensagens; só então avance ao acesso web.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 3, pergunta 1 - configurar hosts
+
+Mapeie `<IP> <DOMINIO>` no `/etc/hosts` da Kali ou use `curl --resolve <DOMINIO>:80:<IP>`. Confirme que o hostname chega à Lab Machine.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 3, pergunta 2 - abrir Moodle
+
+Abra o endereço interno encontrado no POP3 com o hostname mapeado e confira a tela de login do Moodle.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 3, pergunta 3 - usuário com acesso
+
+Na mensagem POP3 que apresenta o Moodle, copie a conta indicada e confirme seu login na aplicação.
+
+Resposta: `xen...`
+
+### Tarefa 3, pergunta 4 - outro usuário
+
+Leia as mensagens e perfis acessíveis no Moodle para identificar a segunda conta mencionada no fluxo.
+
+Resposta: `d...`
+
+### Tarefa 3, pergunta 5 - senha de Doak
+
+Recupere a senha dessa segunda conta na mensagem POP3 correspondente e valide-a ao entrar no Moodle.
+
+Resposta: `g...`
+
+### Tarefa 3, pergunta 6 - explorar serviços e e-mails
+
+Examine os e-mails e o perfil da segunda conta após autenticar; a etapa apenas confirma a exploração.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 3, pergunta 7 - usuário encontrado por Doak
+
+Leia os arquivos ou mensagens privados da segunda conta no Moodle. Eles nomeiam o usuário administrativo que aparece na pergunta.
+
+Resposta: `dr_...`
+
+### Tarefa 3, pergunta 8 - senha do usuário anterior
+
+Baixe o JPEG anexado, execute `exiftool <IMAGEM>` e decodifique o campo Base64 de descrição. Teste a senha extraída no login administrativo.
+
+Resposta: `4En...`
+
+### Tarefa 3, pergunta 9 - explorar arquivos Moodle
+
+Abra o perfil e os arquivos privados da conta obtida; confirme que o anexo JPEG está disponível.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 3, pergunta 10 - examinar anexo
+
+Inspecione os metadados do JPEG com `exiftool` e decodifique o Base64. Esta pergunta é apenas uma confirmação.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 3, pergunta 11 - entrar como administrador
+
+Valide no Moodle a senha recuperada dos metadados antes de alterar as opções de correção ortográfica.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 3, pergunta 12 - obter shell
+
+Configure `PSpellShell`, ajuste `Path to aspell`, acione `checkWords` e confirme `id` na shell do usuário web.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 4, pergunta 1 - enumerar ferramentas
+
+Na shell web, execute `id`, `uname -r` e verifique quais compiladores estão instalados. Confirme a etapa de enumeração.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 4, pergunta 2 - versão do kernel
+
+Copie a cadeia completa emitida por `uname -r` na Lab Machine antes de escolher a versão do exploit OverlayFS.
+
+Resposta: `3.1...`
+
+### Tarefa 4, pergunta 3 - obter exploit OverlayFS
+
+Leia o aviso do Exploit-DB 37292, transfira o código para a Lab Machine e verifique seu conteúdo antes de compilar.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 4, pergunta 4 - ferramenta de desenvolvimento
+
+Execute `command -v cc gcc` e confirme qual compilador existe no alvo; adapte as chamadas no código local. O campo da sala só pede confirmar essa etapa.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Tarefa 4, pergunta 5 - flag root
+
+Compile e execute o exploit somente na Lab Machine, confirme `uid=0` com `id` e localize o arquivo oculto de flag em `/root` com `ls -la /root`. Leia-o e copie o valor completo.
+
+Resposta: `568...`
 
 ## Arquivos auxiliares
 

@@ -2,65 +2,108 @@
 
 [Sala na TryHackMe](https://tryhackme.com/room/c4ptur3th3fl4g) · Challenge · Codificações, áudio e esteganografia
 
-## Tradução e deslocamento
+## Preparação
 
-Trate cada entrada como uma codificação independente e preserve maiúsculas, espaços e pontuação na resposta. Reconheça leetspeak pelas substituições de números por letras. Para os demais textos, teste a representação sugerida pelo alfabeto: grupos de oito bits, Base32, Base64, hexadecimal, ROT13, ROT47, Morse e códigos ASCII em decimal. Ferramentas locais da Kali ajudam a conferir o resultado:
+Use os textos e arquivos fornecidos nas quatro tarefas da sala. Copie cada entrada sem alterar espaços ou pontuação. As etapas são independentes, exceto a décima codificação, que combina vários formatos. A Kali local basta para decodificar e examinar os artefatos.
+
+## Tarefa 1 - Tradução e deslocamento
+
+### Tarefa 1, pergunta 1 - Leet speak
+
+Substitua os algarismos que imitam letras no texto da pergunta e leia a frase resultante. Confira os espaços e o ponto de interrogação antes de enviar.
+
+Resposta: `can...`
+
+### Tarefa 1, pergunta 2 - Binário
+
+Separe a sequência em blocos de oito bits e interprete cada bloco como um caractere ASCII. Você pode testar com `python3 -c 's="<BITS>"; print(bytes(int(x,2) for x in s.split()).decode())'`.
+
+Resposta: `let...`
+
+### Tarefa 1, pergunta 3 - Base32
+
+Copie a sequência Base32 integralmente e execute `printf '%s' '<TEXTO_BASE32>' | base32 -d`. Se houver quebra de linha, remova apenas a quebra introduzida pela formatação.
+
+Resposta: `bas...`
+
+### Tarefa 1, pergunta 4 - Base64
+
+Decodifique a entrada com `printf '%s' '<TEXTO_BASE64>' | base64 -d`. Preserve a pontuação e as maiúsculas da frase exibida.
+
+Resposta: `Eac...`
+
+### Tarefa 1, pergunta 5 - Hexadecimal
+
+Agrupe os dígitos de dois em dois e converta os bytes com `printf '%s' '<HEX>' | xxd -r -p`. Não trate os bytes como números decimais.
+
+Resposta: `hex...`
+
+### Tarefa 1, pergunta 6 - ROT13
+
+Aplique `printf '%s' '<TEXTO>' | tr 'A-Za-z' 'N-ZA-Mn-za-m'`. O deslocamento muda letras; sinais e números permanecem iguais.
+
+Resposta: `Rot...`
+
+### Tarefa 1, pergunta 7 - ROT47
+
+Para caracteres ASCII imprimíveis, subtraia 33, some 47 módulo 94 e adicione 33. Este comando mostra o resultado sem depender de serviço externo:
 
 ```bash
-printf '%s' '<TEXTO_BASE32>' | base32 -d
-printf '%s' '<TEXTO_BASE64>' | base64 -d
-printf '%s' '<TEXTO_ROT13>' | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+python3 - <<'PY'
+s = '<TEXTO_ROT47>'
+print(''.join(chr(33 + ((ord(c) - 33 + 47) % 94)) if 33 <= ord(c) <= 126 else c for c in s))
+PY
 ```
 
-Na última entrada, aplique **Base64 → Morse → binário → ASCII → ROT47 → ASCII decimal**. O resultado intermediário de Morse é uma sequência de `0` e `1`; divida-a em octetos. Após ROT47, os números decimais separados por espaços representam os caracteres da frase final. Confira cada camada antes de prosseguir, pois um único símbolo incorreto desloca todos os octetos.
+Resposta: `You...`
 
-## Espectrograma
+### Tarefa 1, pergunta 8 - Morse
 
-Baixe o arquivo WAV da Task 2 e abra-o no Audacity ou Sonic Visualiser. Mude a visualização da faixa de **Waveform** para **Spectrogram** e ajuste a escala de frequências até que as letras desenhadas no sinal fiquem legíveis. A resposta tem três palavras; copie o texto com a mesma capitalização observada. Não é necessário iniciar uma AttackBox.
+Separe letras por espaço e palavras pela barra indicada na pergunta. Traduza cada código com uma tabela Morse e confira a capitalização da frase final.
 
-## Esteganografia
+Resposta: `TEL...`
 
-Baixe a imagem da Task 3 e examine seus metadados com `file` e `exiftool`. Em seguida, extraia o conteúdo embutido com:
+### Tarefa 1, pergunta 9 - ASCII decimal
 
-```bash
-steghide info stegosteg.jpg
-steghide extract -sf stegosteg.jpg
-cat <ARQUIVO_EXTRAIDO>
-```
+Separe os valores decimais e converta cada um para o caractere ASCII correspondente: `python3 -c 's="<NUMEROS>"; print("".join(chr(int(x)) for x in s.split()))'`.
 
-Se a ferramenta solicitar uma senha, experimente a entrada vazia antes de procurar outra pista. O texto extraído é a resposta da tarefa; o guia não a reproduz.
+Resposta: `Unp...`
 
-## Segurança por obscuridade
+### Tarefa 1, pergunta 10 - Várias codificações
 
-Baixe o arquivo da Task 4 e identifique seu formato com `file`. Liste o conteúdo do arquivo compactado sem extraí-lo para descobrir o primeiro nome completo, inclusive a extensão. Depois extraia em uma pasta temporária e inspecione o arquivo interno com `strings` ou um editor hexadecimal. O texto procurado está embutido nos bytes, fora da imagem visível:
+Siga a sequência **Base64 → Morse → binário → ASCII → ROT47 → ASCII decimal**. Primeiro decodifique Base64; traduza o Morse resultante para `0` e `1`, divida em octetos e converta em ASCII. Aplique ROT47 sobre esse texto. Por fim, interprete os números decimais separados por espaço como caracteres. Confira cada etapa antes da seguinte: um símbolo errado desloca todos os octetos.
 
-```bash
-file <ARQUIVO_BAIXADO>
-7z l <ARQUIVO_BAIXADO>
-7z x <ARQUIVO_BAIXADO> -o<PASTA_TEMPORARIA>
-strings -a <ARQUIVO_INTERNO> | less
-```
+Resposta: `Let...`
 
-Envie as duas respostas exatamente como aparecem nos artefatos. Verifique 100% de progresso e apague os arquivos temporários da análise ao terminar.
+## Tarefa 2 - Espectrograma
 
-## Perguntas e respostas mascaradas
+### Tarefa 2, pergunta 1 - Mensagem no áudio
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | leet speak | `can...` |
-| 1 | 2 | binário | `let...` |
-| 1 | 3 | Base32 | `bas...` |
-| 1 | 4 | Base64 | `Eac...` |
-| 1 | 5 | hexadecimal | `hex...` |
-| 1 | 6 | ROT13 | `Rot...` |
-| 1 | 7 | ROT47 | `You...` |
-| 1 | 8 | Morse | `TEL...` |
-| 1 | 9 | decimal | `Unp...` |
-| 1 | 10 | várias codificações | `Let...` |
-| 2 | 1 | áudio no espectrograma | `Sup...` |
-| 3 | 1 | mensagem oculta na imagem | `Spa...` |
-| 4 | 1 | primeiro nome de arquivo | `hac...` |
-| 4 | 2 | texto oculto | `AHH...` |
+Baixe o WAV da tarefa e abra no Audacity ou Sonic Visualiser. Mude a visualização da faixa de **Waveform** para **Spectrogram** e ajuste escala e contraste das frequências até as letras desenhadas ficarem legíveis. Transcreva as três palavras com a capitalização mostrada.
+
+Resposta: `Sup...`
+
+## Tarefa 3 - Esteganografia
+
+### Tarefa 3, pergunta 1 - Mensagem oculta na imagem
+
+Baixe a imagem, confira seu tipo com `file` e examine o conteúdo embutido. Execute `steghide info stegosteg.jpg` e `steghide extract -sf stegosteg.jpg`; se houver pedido de senha, teste primeiro a entrada vazia. Leia o arquivo extraído com `cat`. O conteúdo é a resposta.
+
+Resposta: `Spa...`
+
+## Tarefa 4 - Segurança por obscuridade
+
+### Tarefa 4, pergunta 1 - Primeiro nome de arquivo
+
+Identifique o formato do download com `file <ARQUIVO_BAIXADO>`. Liste o arquivo compactado sem extrair: `7z l <ARQUIVO_BAIXADO>`. Copie o primeiro nome de arquivo mostrado, incluindo a extensão.
+
+Resposta: `hac...`
+
+### Tarefa 4, pergunta 2 - Texto oculto
+
+Extraia o arquivo em pasta temporária com `7z x <ARQUIVO_BAIXADO> -o<PASTA_TEMPORARIA>`. Rode `strings -a <ARQUIVO_INTERNO>` e examine os bytes em editor hexadecimal se a saída não mostrar a frase. Procure texto embutido fora da imagem visível e copie-o exatamente.
+
+Resposta: `AHH...`
 
 ## Arquivos auxiliares
 

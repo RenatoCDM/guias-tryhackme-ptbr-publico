@@ -2,7 +2,7 @@
 
 Sala: [TryHack3M: Burg3r Bytes](https://tryhackme.com/room/burg3rbytes)
 
-Inicie a **Lab Machine** e use uma AttackBox ou uma máquina conectada à VPN. Substitua o IP pelos dados da sua instância:
+Inicie a **Lab Machine** e use a Kali local conectada à VPN. Substitua o IP pelos dados da sua instância:
 
 ```bash
 export IP=<IP_DA_SALA>
@@ -11,7 +11,7 @@ nmap -Pn -sT -sV -p22,80 "$IP"
 
 O serviço HTTP usa Python/Werkzeug e oferece uma loja com carrinho, voucher e recibo. A flag da aplicação está no contêiner; a outra está no host que hospeda o contêiner.
 
-## Obter o recibo e explorar o template
+## Tarefa 1, pergunta 1 - What is the web app flag?
 
 Adicione o item `TRYHACK3M` ao carrinho, abra `/checkout` e observe o formulário. O voucher `TRYHACK3M` pode ser usado para cobrir a compra se duas requisições forem enviadas quase ao mesmo tempo. Mantenha o mesmo cookie de sessão e o token CSRF do formulário nas duas requisições. O script original [burg3r_receipt.py](scripts/burg3r_receipt.py) automatiza essa etapa e testa um comando simples:
 
@@ -26,7 +26,11 @@ python3 scripts/burg3r_receipt.py "http://$IP" \
   --command 'id; ls -la; cat flag.txt'
 ```
 
-## Sair do contêiner pelo serviço de transferência
+O conteúdo de `flag.txt` retornado pelo recibo é a primeira resposta.
+
+Resposta: `THM{Try...}`
+
+## Tarefa 1, pergunta 2 - What is the host flag?
 
 A listagem de `/app` mostra `Dockerfile` e o diretório `cron`. Leia a tarefa agendada e o cliente que ela executa:
 
@@ -64,12 +68,9 @@ Confirme a mensagem `File sent successfully`. Em seguida, use a chave privada co
 ssh -i burger_key root@"$IP" 'id; ls -la /root; cat /root/*.txt'
 ```
 
-## Perguntas e respostas mascaradas
+O arquivo de prova em `/root` do host resolve a segunda pergunta; confirme `id` para distinguir o host do contêiner.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the web app flag? | `THM{Try...}` |
-| 1 | 2 | What is the host flag? | `THM{Try...}` |
+Resposta: `THM{Try...}`
 
 ## Arquivos auxiliares
 

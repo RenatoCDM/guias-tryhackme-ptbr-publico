@@ -14,7 +14,7 @@ feroxbuster -u "http://<IP>:61337/temporary/dev/" \
 
 O diretório `/temporary` responde 403, mas seus caminhos filhos podem ser acessados diretamente. Teste `/temporary/dev/` e enumere esse caminho para encontrar `/temporary/dev/newacc`. Cadastre uma conta de teste e entre no painel. O nome de usuário é exibido na área **Account** por um template Jinja2. Teste inicialmente `{{7*7}}` como nome da conta e veja se o painel mostra o resultado da expressão.
 
-## 2. Executar comandos pelo template
+## Pergunta 1 - Find flag1.txt
 
 O filtro de entrada bloqueia alguns caracteres, incluindo sublinhado. O acesso por `attr` e escapes hexadecimais `\x5f` permite alcançar os globais do Flask e `os.popen` sem inserir esses caracteres literalmente no nome da conta:
 
@@ -40,7 +40,9 @@ id
 cat /home/bill/flag1.txt
 ```
 
-## 3. Ler o segundo arquivo pelo Logstash
+Resposta: `736...`
+
+## Pergunta 2 - Find flag2.txt
 
 O processo Logstash roda como root. Confira o pipeline e o recarregamento automático antes de alterar sua configuração:
 
@@ -73,12 +75,7 @@ EOF
 
 O recarregamento automático ativa o novo pipeline; examine `/tmp/temple-output.log` após a execução e copie o valor de `message`. Restaure `logstash-sample.conf` e remova os arquivos temporários do laboratório ao terminar.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Find flag1.txt | `736...` |
-| - | 2 | Find flag2.txt | `f62...` |
+Resposta: `f62...`
 
 ## Arquivos auxiliares
 

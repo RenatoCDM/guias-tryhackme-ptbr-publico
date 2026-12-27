@@ -13,7 +13,7 @@ curl -i "http://<IP>:8080/mappings"
 curl -i "http://<IP>:8080/admin-flag"
 ```
 
-## 2. Explorar a diferença de interpretação do caminho
+## Tarefa 1, pergunta 1 - Whats the first web flag?
 
 O Nginx e o Spring Boot interpretam o segmento `..;` de maneiras diferentes. O caminho com esse segmento passa pela restrição aplicada à rota direta e alcança os endpoints administrativos. Use `--path-as-is` para que o cliente HTTP envie o caminho exatamente como foi escrito:
 
@@ -24,7 +24,7 @@ curl -i --path-as-is "http://<IP>:8080/x/..;/admin-flag"
 
 Anote as credenciais devolvidas por `/admin-creds` para as próximas etapas. A segunda rota revela a primeira flag. Se a resposta bruta exibir um apóstrofo como `\'`, a barra é um escape da representação: envie o apóstrofo sem a barra no campo de resposta do TryHackMe. Confira que a primeira pergunta foi aceita antes de avançar.
 
-Resposta da primeira pergunta: `THM{:::...}`.
+Resposta: `THM{:::...}`
 
 ## 3. Autenticar no segundo serviço
 
@@ -44,7 +44,7 @@ curl -sSk -H 'Host: bandito.public.thm' \
   -b 'session=<VALOR_DO_COOKIE>' 'https://<IP>:80/getMessages'
 ```
 
-## 4. Dessincronizar HTTP/2 e HTTP/1.1
+## Tarefa 1, pergunta 2 - Whats the second web flag?
 
 O [script H2.CL](scripts/el_bandito_h2cl.py) faz um `POST /` em HTTP/2 com `Content-Length: 4`, mas envia no quadro DATA `test` seguido de outro pedido, `POST /send_message HTTP/1.1`. O pedido interno usa o cookie da sua sessão e envia `data=Hi`. O limite do corpo interno cria a diferença de enquadramento que permite capturar bytes de uma requisição posterior. O script pede o cookie sem eco no terminal; a dependência Python é `hpack` (pacote `python3-hpack` na Kali).
 
@@ -68,14 +68,7 @@ curl -sSk -H 'Host: bandito.public.thm' \
 
 A mensagem capturada começa como `HiGET /access HTTP/1.1` e inclui um cabeçalho `Cookie` com `flag=THM{...}`. Extraia somente o valor de `flag` e envie-o na segunda pergunta. Ao terminar, desligue a Lab Machine e descarte o cookie de sessão.
 
-Resposta da segunda pergunta: `THM{¡!¡...}`.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Whats the first web flag? | `THM{:::...}` |
-| 1 | 2 | Whats the second web flag? | `THM{¡!¡...}` |
+Resposta: `THM{¡!¡...}`
 
 ## Arquivos auxiliares
 

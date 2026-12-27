@@ -2,42 +2,84 @@
 
 [Sala na TryHackMe](https://tryhackme.com/room/contiransomwarehgh) · Challenge · Splunk, Sysmon, Exchange e ransomware
 
-A sala disponibiliza uma instância Splunk em `http://<IP_DA_LAB_MACHINE>:8000`. Inicie somente a Lab Machine e acesse-a pela Kali local conectada à VPN. Antes de buscar, configure o intervalo de tempo para **All time**: os eventos são históricos e o padrão de 24 horas retorna vazio. Faça um inventário com `index=* | stats count by index sourcetype`.
+## Preparação
 
-## Arquivos e processos
+Inicie somente a Lab Machine e abra o Splunk em `http://<IP_DA_LAB_MACHINE>:8000` pela Kali local conectada à VPN. Ajuste o intervalo de busca para **All time**: os eventos são históricos e o padrão de 24 horas pode retornar vazio. Identifique os dados disponíveis com `index=* | stats count by index sourcetype`. Use o `index` que contém Sysmon e o que contém IIS nas buscas a seguir.
 
-Filtre Sysmon por `EventCode=11` para arquivos criados. Procure executáveis em diretórios de usuário; uma cópia de `cmd.exe` em `Documents` é a amostra de ransomware. Pesquise a mesma imagem em `EventCode=1` para obter o campo `Hashes` e extrair o MD5. Ainda em `EventCode=11`, agrupe por `TargetFilename` para encontrar a nota de resgate repetida em múltiplas pastas.
+## Resolução
 
-Em `EventCode=1`, procure comandos `net user` e `net localgroup` para reconstruir a conta criada e suas permissões. `EventCode=8` (`CreateRemoteThread`) mostra a migração do PowerShell para `unsecapp.exe` e a injeção subsequente em `lsass.exe`. Para cada resposta, confira se a pergunta pede o processo de origem, o de destino ou o caminho completo.
+### Tarefa 1, pergunta 1 - Start the attached lab machine.
 
-## Web shell e causa inicial
+Inicie a Lab Machine, espere o Splunk responder e confirme que as buscas retornam eventos. A pergunta só registra essa preparação.
 
-Busque `.aspx` nos comandos e nos logs IIS. O web shell está no caminho de autenticação do OWA. Um evento de `attrib.exe -r` registra o caminho UNC completo do arquivo; copie o campo `CommandLine` diretamente do Splunk, preservando espaços e barras invertidas. Correlacione `/Autodiscover/autodiscover.json` e `/powershell` para entender a exploração do Exchange.
+Resposta: sem entrada; clique em **Check**.
 
-A última pergunta remete ao [aviso sobre operações Conti](https://www.bleepingcomputer.com/news/security/fbi-cisa-and-nsa-warn-of-escalating-conti-ransomware-attacks/) ligado no enunciado. Consulte os três CVEs citados nesse aviso e coloque-os em ordem crescente. Eles não são simplesmente o trio de CVEs conhecido como ProxyShell; o formato da resposta também ajuda a perceber a diferença.
+### Tarefa 2, pergunta 1 - Can you identify the location of the ransomware?
 
-Confirme todas as respostas na sala e desligue a Lab Machine. Nenhum hash, comando completo de resposta ou flag é reproduzido aqui.
+Procure criações de executáveis pelo Sysmon: `index=* EventCode=11 TargetFilename="*\\Users\\*\\Documents\\*.exe" | table _time Image TargetFilename`. Correlacione o arquivo criado com a execução posterior pelo nome de `Image` em `EventCode=1`. Copie o caminho completo de `TargetFilename` correspondente à amostra.
 
-## Referência complementar
+Resposta: `C:\...`
 
-- [Investigação de Conti no Splunk](https://classroom.anir0y.in/post/thm-room-conti/) — consultas, linha do tempo e interpretação da pergunta sobre CVEs.
+### Tarefa 2, pergunta 2 - What is the Sysmon event ID for the related file creation event?
 
-## Perguntas e respostas mascaradas
+Abra o evento que criou a amostra da pergunta anterior e leia seu `EventCode`. Confira na descrição do Sysmon que o tipo de evento é **FileCreate**, para não confundi-lo com a execução do processo.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Start the attached lab machine. | Pendente |
-| 2 | 1 | Can you identify the location of the ransomware? | Pendente |
-| 2 | 2 | What is the Sysmon event ID for the related file creation event? | Pendente |
-| 2 | 3 | Can you find the MD5 hash of the ransomware? | Pendente |
-| 2 | 4 | What file was saved to multiple folder locations? | Pendente |
-| 2 | 5 | What was the command the attacker used to add a new user to the compromised system? | Pendente |
-| 2 | 6 | The attacker migrated the process for better persistence. What is the migration target (full image path)? | Pendente |
-| 2 | 7 | The attacker also injected into a system process to retrieve the hashes.What is the target process image used for getting the system hashes? | Pendente |
-| 2 | 8 | What is the web shell the exploit deployed to the system? | Pendente |
-| 2 | 9 | What is the command line that executed this web shell? | Pendente |
-| 2 | 10 | What three CVEs did this exploit leverage? Provide the answer in ascending order. | Pendente |
+Resposta: `1...`
+
+### Tarefa 2, pergunta 3 - Can you find the MD5 hash of the ransomware?
+
+Busque a execução da imagem identificada: `index=* EventCode=1 Image="*\\Users\\*\\Documents\\*.exe" | table _time Image Hashes`. No campo `Hashes`, separe o par rotulado `MD5=` dos outros algoritmos e use apenas os 32 dígitos hexadecimais pedidos.
+
+Resposta: `290...`
+
+### Tarefa 2, pergunta 4 - What file was saved to multiple folder locations?
+
+Em `EventCode=11`, extraia o nome de cada `TargetFilename` e conte em quantos caminhos distintos aparece. Uma busca possível é `index=* EventCode=11 | rex field=TargetFilename "(?<nome>[^\\\\]+)$" | stats dc(TargetFilename) as locais by nome | sort - locais`. Inspecione os eventos do nome repetido e confirme que pertencem à mesma atividade de ransomware.
+
+Resposta: `rea...`
+
+### Tarefa 2, pergunta 5 - What was the command the attacker used to add a new user to the compromised system?
+
+Filtre criações de processos cuja linha de comando contenha `net user`: `index=* EventCode=1 CommandLine="*net user*" | table _time ParentImage Image CommandLine`. Localize a execução que cria a conta, distinguindo-a de consultas de usuário e de alterações de grupo. Copie o valor integral de `CommandLine`, com argumentos e espaços.
+
+Resposta: `net...`
+
+### Tarefa 2, pergunta 6 - The attacker migrated the process for better persistence. What is the migration target (full image path)?
+
+Em `EventCode=8` (`CreateRemoteThread`), filtre os eventos próximos da criação da conta e da execução do payload. Compare `SourceImage` e `TargetImage` e siga a primeira passagem do processo atacante para outro processo. A resposta é o **`TargetImage` completo** desse evento, não o nome do processo de origem.
+
+Resposta: `C:\...`
+
+### Tarefa 2, pergunta 7 - The attacker also injected into a system process to retrieve the hashes.What is the target process image used for getting the system hashes?
+
+Continue a linha do tempo de `EventCode=8` a partir do processo de destino anterior. Procure a próxima injeção em processo do sistema e confira o `TargetImage` contra os eventos imediatamente posteriores de acesso a credenciais. Copie o caminho completo desse segundo destino.
+
+Resposta: `C:\...`
+
+### Tarefa 2, pergunta 8 - What is the web shell the exploit deployed to the system?
+
+Pesquise arquivos ASPX criados e requisições IIS para o caminho de autenticação do OWA. Por exemplo: `index=* ".aspx" | table _time sourcetype TargetFilename cs_uri_stem CommandLine`. Correlacione o mesmo nome de arquivo entre gravação e acesso HTTP; envie somente o nome da web shell, sem diretórios.
+
+Resposta: `i3g...`
+
+### Tarefa 2, pergunta 9 - What is the command line that executed this web shell?
+
+Use o nome de arquivo da pergunta anterior para restringir `EventCode=1`: `index=* EventCode=1 CommandLine="*aspx*" | table _time Image CommandLine`. Ache a operação que manipula o caminho UNC do arquivo no Exchange e copie o campo `CommandLine` exatamente como registrado, incluindo espaços e barras invertidas. Não monte o comando a partir de trechos de eventos diferentes.
+
+Resposta: `att...`
+
+### Tarefa 2, pergunta 10 - What three CVEs did this exploit leverage? Provide the answer in ascending order.
+
+A pergunta remete ao [aviso sobre operações Conti](https://www.bleepingcomputer.com/news/security/fbi-cisa-and-nsa-warn-of-escalating-conti-ransomware-attacks/) ligado no enunciado. Leia a seção de vulnerabilidades exploradas, extraia os três identificadores CVE citados e ordene-os numericamente. Verifique a lista no próprio aviso, pois não basta assumir o trio normalmente associado a ProxyShell.
+
+Resposta: `CVE...`
+
+Depois de confirmar as dez respostas no TryHackMe, encerre a Lab Machine.
 
 ## Arquivos auxiliares
 
-Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+Este guia não requer arquivos auxiliares; as buscas estão no próprio texto.
+
+## Referência complementar
+
+- [Investigação de Conti no Splunk](https://classroom.anir0y.in/post/thm-room-conti/) - consultas e interpretação da linha do tempo.

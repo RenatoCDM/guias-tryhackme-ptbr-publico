@@ -4,34 +4,65 @@
 - Categoria: exploração web e sistemas
 - Técnica central: SQL injection no CMS Made Simple e elevação de privilégios via Vim.
 
-## Reconhecimento
+## Pergunta 1 - Serviços abaixo da porta 1000
 
-Inicie a máquina da sala e faça uma varredura de serviços. Anote a porta não padrão do SSH, além de FTP e HTTP. Enumere os diretórios web com `gobuster dir` ou ferramenta equivalente. O caminho `/simple` expõe o CMS Made Simple; confira sua versão no rodapé e nas páginas de administração.
+Inicie a Lab Machine e varra todas as portas com `nmap -sC -sV -p- IP`. Conte as linhas em estado `open` cujo número da porta é menor que 1000.
 
-## Acesso inicial
+Resposta: `...`
 
-A versão instalada está associada a uma SQL injection cega sem autenticação. Pesquise os avisos da versão do CMS, anote a CVE para a pergunta e estude o código do exploit antes de executá-lo na instalação. Ele permite extrair o nome de usuário, o hash e o salt. Quebre o hash usando um modo de hash com salt compatível; confirme o formato usado pelo exploit em vez de tratar a sequência como MD5 puro.
+## Pergunta 2 - Serviço na porta mais alta
 
-Use as credenciais recuperadas no SSH, passando a porta encontrada na enumeração. A prova do usuário fica no diretório pessoal.
+No mesmo resultado, localize a porta aberta com o maior número. Leia o nome do serviço na coluna `SERVICE`, sem enviar o número da porta.
 
-## Elevação de privilégios
+Resposta: `s...`
 
-Execute `sudo -l`. O usuário pode abrir o Vim com privilégios; dentro do editor, `:!/bin/sh` inicia um shell com esses privilégios. Confirme a identidade com `id` e leia a prova em `/root`.
+## Pergunta 3 - CVE usado
 
-## Perguntas e respostas mascaradas
+Enumere os caminhos web com `gobuster dir`; em `/simple`, identifique CMS Made Simple e sua versão no rodapé ou na administração. Pesquise o aviso dessa versão no NVD e anote o identificador da injeção SQL cega sem autenticação.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Serviços abaixo da porta 1000 | `...` |
-| - | 2 | Serviço na porta mais alta | `s...` |
-| - | 3 | CVE usado | `CVE...` |
-| - | 4 | Tipo de vulnerabilidade | `sq...` |
-| - | 5 | Senha | `sec...` |
-| - | 6 | Serviço para login | `s...` |
-| - | 7 | Flag de usuário | `G00...` |
-| - | 8 | Outro usuário em /home | `sun...` |
-| - | 9 | Binário para shell privilegiado | `v...` |
-| - | 10 | Flag de root | `W3l...` |
+Resposta: `CVE...`
+
+## Pergunta 4 - Tipo de vulnerabilidade
+
+Leia a descrição técnica do aviso e o parâmetro atacado pelo exploit. A falha permite extrair dados do banco por consultas SQL cegas; envie a sigla do tipo de vulnerabilidade pedida pela sala.
+
+Resposta: `s...`
+
+## Pergunta 5 - Senha
+
+Examine o código do exploit antes de executá-lo contra `/simple`. Ele extrai usuário, hash e salt. Identifique o formato combinado e teste a lista de palavras com o modo de hash apropriado; confira a senha resultante.
+
+Resposta: `sec...`
+
+## Pergunta 6 - Serviço para login
+
+Volte à varredura e identifique o serviço de acesso remoto em porta não padrão. Use-o com o usuário e a senha extraídos do CMS, informando explicitamente a porta observada.
+
+Resposta: `s...`
+
+## Pergunta 7 - Flag de usuário
+
+Após o login remoto, confirme a identidade com `id`, localize a prova no diretório pessoal e leia seu conteúdo. Preserve espaços e pontuação ao enviar.
+
+Resposta: `G00...`
+
+## Pergunta 8 - Outro usuário em /home
+
+Na mesma shell, execute `ls -la /home` e anote o nome da outra conta com diretório pessoal. Não confunda o nome do usuário com o diretório do serviço web.
+
+Resposta: `sun...`
+
+## Pergunta 9 - Binário para shell privilegiado
+
+Execute `sudo -l` e leia o binário que o usuário pode iniciar com privilégios. O comando deve ser identificado antes da escalada.
+
+Resposta: `v...`
+
+## Pergunta 10 - Flag de root
+
+Abra o editor permitido por `sudo -l` e execute `:!/bin/sh` para obter uma shell privilegiada. Confirme com `id`, leia a prova em `/root` e encerre a Lab Machine.
+
+Resposta: `W3l...`
 
 ## Arquivos auxiliares
 
@@ -41,4 +72,3 @@ Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
 
 - [Busca de vulnerabilidades no NVD](https://nvd.nist.gov/vuln/search) — filtre pelo CMS e pela versão identificada.
 - [GTFOBins — Vim](https://gtfobins.github.io/gtfobins/vim/)
-- [Walkthrough de apoio](https://cipherssecurity.com/tryhackme-simple-ctf-walkthrough/)

@@ -40,24 +40,86 @@ Se o parser EVTX omitir um registro, preserve o arquivo e procure strings UTF-16
 
 Monte a linha do tempo em UTC, validando cada resposta contra pelo menos dois artefatos quando possível. Verifique 100% de progresso e desligue a Lab Machine. Desmonte o compartilhamento e apague as cópias temporárias ao terminar.
 
-## Perguntas e respostas mascaradas
+## Tarefa 2 - Investigar o abuso de AD CS
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 2 | 1 | What is the full filename of the executable the user opened that gave the attacker their initial foothold? | `Inv...` |
-| 2 | 2 | Which user account executed the payload? | `der...` |
-| 2 | 3 | Which service account did the attacker target in order to crack its password offline? | `svc...` |
-| 2 | 4 | The attacker tried to reuse the cracked account to move to another host, but the attempt did not succeed. Which host were they trying to reach? | `THM...` |
-| 2 | 5 | Which certificate template did the attacker modify to make it abusable? | `MKT...` |
-| 2 | 6 | The attacker's first attempt to authenticate with a certificate as a privileged user was rejected. Which Event ID on the domain controller records that rejection? | `...` |
-| 2 | 7 | Which privileged account did the attacker ultimately impersonate? | `adm...` |
-| 2 | 8 | What is the serial number of the certificate the attacker used to first authenticate as the Domain Admin? | `410...` |
-| 2 | 9 | One certificate was issued in the Domain Admin's name but was actually requested by someone else. Which CA-database field identifies the real requester? | `Cal...` |
-| 2 | 10 | Before leaving, the attacker made a single CA registry change that weakened every certificate issued afterward and produced no CA audit event. Which registry value did they set? | `Dis...` |
-| 2 | 11 | Which Event ID marks the start of the Certificate Services backup on the CA? | `48...` |
-| 2 | 12 | Minutes after the backup, the Domain Admin authenticated again from an unfamiliar host. What is the serial number of the certificate that was used? | `577...` |
-| 2 | 13 | The responders reset the compromised Domain Admin's password, yet the attacker keeps authenticating as that account. Which authentication method makes this possible? | `PKI...` |
+### Tarefa 2, pergunta 1 - What is the full filename of the executable the user opened that gave the attacker their initial foothold?
+
+Na estação de marketing, filtre Sysmon Event ID 1 para processos da conta interativa. Procure o executável em Downloads com extensão dupla e confirme no campo `Image` o nome completo, não só o nome do arquivo baixado.
+
+Resposta: `Inv...`
+
+### Tarefa 2, pergunta 2 - Which user account executed the payload?
+
+No mesmo Event ID 1, leia `User` do processo de extensão dupla. Cruze com o logon contemporâneo da estação para distinguir a conta executora de contas impersonadas posteriormente.
+
+Resposta: `der...`
+
+### Tarefa 2, pergunta 3 - Which service account did the attacker target in order to crack its password offline?
+
+Siga os processos filhos do payload até o Rubeus. Na linha de comando de Kerberoasting, extraia o identificador da conta de serviço visada; confirme o SPN no evento de solicitação de ticket do DC.
+
+Resposta: `svc...`
+
+### Tarefa 2, pergunta 4 - The attacker tried to reuse the cracked account to move to another host, but the attempt did not succeed. Which host were they trying to reach?
+
+Na árvore do payload, localize a execução do PsExec com a conta de serviço. Leia o host de destino na linha de comando e confira no log de autenticação do host que a tentativa falhou.
+
+Resposta: `THM...`
+
+### Tarefa 2, pergunta 5 - Which certificate template did the attacker modify to make it abusable?
+
+Decodifique o PowerShell `-EncodedCommand` como UTF-16LE. Compare os comandos que alteram o template de certificado com o estado anterior, procurando permissões de inscrição, nomes alternativos fornecidos no pedido e mapeamento de identidade. O nome do template no comando é a resposta.
+
+Resposta: `MKT...`
+
+### Tarefa 2, pergunta 6 - The attacker's first attempt to authenticate with a certificate as a privileged user was rejected. Which Event ID on the domain controller records that rejection?
+
+No `System.evtx` do DC, filtre a janela do primeiro uso de certificado e o provedor KDC. O evento que relata rejeição do mapeamento de certificado fornece o ID pedido; não use o ID de emissão da CA.
+
+Resposta: `...`
+
+### Tarefa 2, pergunta 7 - Which privileged account did the attacker ultimately impersonate?
+
+Após a correção do vínculo do certificado, consulte `Security.evtx` do DC para Event ID 4768 e identifique o logon por certificado aceito. O campo de conta desse evento revela a identidade privilegiada impersonada.
+
+Resposta: `adm...`
+
+### Tarefa 2, pergunta 8 - What is the serial number of the certificate the attacker used to first authenticate as the Domain Admin?
+
+No primeiro Event ID 4768 aceito para a conta privilegiada, leia o serial do certificado. Cruze horário e serial com `ca-view.csv`, lido como UTF-16, e copie a cadeia hexadecimal completa.
+
+Resposta: `410...`
+
+### Tarefa 2, pergunta 9 - One certificate was issued in the Domain Admin’s name but was actually requested by someone else. Which CA-database field identifies the real requester?
+
+Compare na linha de `ca-view.csv` o titular do certificado com a coluna que registra quem efetivamente fez a solicitação. Responda com o **nome da coluna**, não com o nome da pessoa.
+
+Resposta: `Cal...`
+
+### Tarefa 2, pergunta 10 - Before leaving, the attacker made a single CA registry change that weakened every certificate issued afterward and produced no CA audit event. Which registry value did they set?
+
+Nos eventos Sysmon da CA, filtre `certutil -setreg`. Leia o nome do valor de registro alterado pelo comando e confirme-o no hive coletado; a mudança afeta extensões dos certificados futuros.
+
+Resposta: `Dis...`
+
+### Tarefa 2, pergunta 11 - Which Event ID marks the start of the Certificate Services backup on the CA?
+
+Em `Security.evtx` da CA, filtre a sequência do backup de Certificate Services. Leia o Event ID do registro **inicial**, antes do evento de conclusão. Se o parser omitir chunks, itere também os inativos e confira o horário.
+
+Resposta: `487...`
+
+### Tarefa 2, pergunta 12 - Minutes after the backup, the Domain Admin authenticated again from an unfamiliar host. What is the serial number of the certificate that was used?
+
+Localize o Event ID 4768 posterior ao backup no DC e identifique o IP de origem incomum. Copie seu serial e compare com **todos** os seriais de `ca-view.csv`; a ausência da base da CA ajuda a confirmar o certificado forjado.
+
+Resposta: `577...`
+
+### Tarefa 2, pergunta 13 - The responders reset the compromised Domain Admin's password, yet the attacker keeps authenticating as that account. Which authentication method makes this possible?
+
+Nos Event ID 4768 do DC, observe que a conta continua obtendo tickets por certificado após a troca da senha. Identifique o método de autenticação que usa a chave do certificado e a confiança da CA, sem depender da senha da conta.
+
+Resposta: `PKI...`
 
 ## Arquivos auxiliares
 
-Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+Este guia não requer arquivos auxiliares; o trecho de processamento EVTX está no próprio texto.

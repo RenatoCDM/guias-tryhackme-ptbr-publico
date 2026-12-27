@@ -4,7 +4,7 @@ Sala: [TryHack3M: Bricks Heist](https://tryhackme.com/room/tryhack3mbricksheist)
 
 ## Preparação
 
-Inicie a **Lab Machine** e anote o IP exibido. Use a AttackBox ou uma máquina Linux conectada à VPN do TryHackMe. O site utiliza o nome `bricks.thm` e HTTPS. Configure `/etc/hosts` ou use `curl --resolve`, que associa o nome ao IP apenas nessa requisição:
+Inicie a **Lab Machine** e anote o IP exibido. Use a Kali local conectada à VPN do TryHackMe. O site utiliza o nome `bricks.thm` e HTTPS. Configure `/etc/hosts` ou use `curl --resolve`, que associa o nome ao IP apenas nessa requisição:
 
 ```bash
 export IP=<IP_DA_SALA>
@@ -28,7 +28,7 @@ python3 scripts/bricks_rce.py "$IP" id
 
 A resposta deve incluir o usuário do servidor web. Troque `id` pelo comando necessário nas próximas etapas.
 
-## Arquivo oculto
+## Tarefa 1, pergunta 1 - What is the content of the hidden .txt file in the web folder?
 
 O diretório web é revelado na própria saída do erro de PHP: `/data/www/default`. Liste arquivos de texto nesse diretório e leia aquele cujo nome parece um identificador hexadecimal:
 
@@ -37,24 +37,45 @@ python3 scripts/bricks_rce.py "$IP" "find /data/www/default -maxdepth 1 -type f 
 python3 scripts/bricks_rce.py "$IP" 'cat /data/www/default/<ARQUIVO_HEXADECIMAL>.txt'
 ```
 
-## Processo, serviço e log
+O conteúdo do arquivo hexadecimal retornado pelo segundo comando resolve a primeira pergunta.
 
-Liste os serviços em execução e procure uma descrição que remeta ao evento da sala. Consulte a unidade correspondente para ver o caminho de `ExecStart`:
+Resposta: `THM{fl4...}`
+
+## Tarefa 1, pergunta 2 - What is the name of the suspicious process?
+
+Liste os processos e procure um executável dentro de `/lib/NetworkManager/` cujo nome não corresponda a uma função normal de rede:
+
+```bash
+python3 scripts/bricks_rce.py "$IP" 'ps -eo pid,user,comm,args'
+```
+
+O campo `comm` ou o nome do executável na linha suspeita é a segunda resposta.
+
+Resposta: `nm-...`
+
+## Tarefa 1, pergunta 3 - What is the service name affiliated with the suspicious process?
+
+Liste as unidades em execução e procure aquela cujo `ExecStart` aponta para o processo da pergunta 2. Leia o nome da unidade, sem o sufixo `.service` se a sala não o solicitar:
 
 ```bash
 python3 scripts/bricks_rce.py "$IP" 'systemctl list-units --type=service --state=running --no-pager'
 python3 scripts/bricks_rce.py "$IP" 'systemctl cat <SERVICO>.service'
-python3 scripts/bricks_rce.py "$IP" 'ps -eo pid,user,comm,args'
 ```
 
-O arquivo de serviço aponta para um executável dentro de `/lib/NetworkManager/`, embora seu nome não corresponda a uma função normal de configuração de rede. Leia o início do arquivo vizinho com extensão `.conf`: ele registra mensagens como `Bitcoin Miner Thread Started` e contém uma linha `ID:` codificada.
+Resposta: `ubu...`
+
+## Tarefa 1, pergunta 4 - What is the log file name of the miner instance?
+
+No diretório do `ExecStart`, liste os arquivos e identifique o `.conf` que registra `Bitcoin Miner Thread Started` e uma linha `ID:`. Copie apenas o nome desse arquivo:
 
 ```bash
 python3 scripts/bricks_rce.py "$IP" 'ls -lah /lib/NetworkManager'
 python3 scripts/bricks_rce.py "$IP" 'head -n 15 /lib/NetworkManager/<ARQUIVO_DE_LOG>'
 ```
 
-## Carteira e atribuição
+Resposta: `ine...`
+
+## Tarefa 1, pergunta 5 - What is the wallet address of the miner instance?
 
 Copie somente o valor hexadecimal após `ID:`. Faça três transformações: hexadecimal para bytes, Base64 para bytes e Base64 para texto. O resultado contém dois endereços `bc1` concatenados; separe-os e identifique qual deles possui transações no explorador de blocos.
 
@@ -67,18 +88,16 @@ print(texto)
 PY
 ```
 
-Pesquise as transações do primeiro endereço em um explorador Bitcoin. Em uma transação, compare os endereços de entrada com a [lista de endereços de moeda digital publicada pelo OFAC em 20/02/2024](https://ofac.treasury.gov/recent-actions/20240220). A página do OFAC identifica o grupo associado ao endereço relacionado.
+Separe os dois endereços `bc1` concatenados e consulte suas transações em um explorador Bitcoin. O endereço com transações é a resposta da quinta pergunta.
 
-## Perguntas e respostas mascaradas
+Resposta: `bc1...`
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the content of the hidden .txt file in the web folder? | `THM{fl4...}` |
-| 1 | 2 | What is the name of the suspicious process? | `nm-...` |
-| 1 | 3 | What is the service name affiliated with the suspicious process? | `ubu...` |
-| 1 | 4 | What is the log file name of the miner instance? | `ine...` |
-| 1 | 5 | What is the wallet address of the miner instance? | `bc1...` |
-| 1 | 6 | The wallet address used has been involved in transactions between wallets belonging to which threat group? | `Loc...` |
+## Tarefa 1, pergunta 6 - The wallet address used has been involved in transactions between wallets belonging to which threat group?
+
+Em uma transação do endereço da pergunta 5, compare os endereços de entrada com a [lista de endereços de moeda digital publicada pelo OFAC em 20/02/2024](https://ofac.treasury.gov/recent-actions/20240220). A página do OFAC identifica o grupo associado ao endereço relacionado.
+
+Resposta: `Loc...`
+
 
 ## Arquivos auxiliares
 

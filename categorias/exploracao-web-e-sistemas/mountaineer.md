@@ -44,7 +44,7 @@ O PoC informa o endereço do web shell em `wp-content/uploads/shell.php`. Abra-o
 python3 -c 'import pty; pty.spawn("/bin/bash")'
 ```
 
-## 3. Abrir o cofre KeePass
+## Pergunta 1 - What is the local.txt flag?
 
 A senha da caixa de correio também permite `su k2`. Examine a mensagem enviada por K2 sobre `lhotse` e o arquivo KeePass acessível na pasta desse usuário:
 
@@ -72,7 +72,9 @@ su kangchenjunga
 cat /home/kangchenjunga/local.txt
 ```
 
-## 4. Examinar o histórico e obter a segunda flag
+Resposta: `97a...`
+
+## Pergunta 2 - What is the root.txt flag?
 
 Na pasta de `kangchenjunga`, leia `mynotes.txt` e `.bash_history`. A nota indica que `root` usava essa conta; o histórico contém uma tentativa de `su root` digitada incorretamente e, na linha seguinte, o texto que deveria ter sido fornecido como senha. Use esse valor somente na instância do laboratório:
 
@@ -86,12 +88,7 @@ cat /root/root.txt
 
 Se o nome do arquivo final diferir, use o resultado de `find` para localizá-lo. Após verificar as respostas, encerre a Lab Machine e remova a cópia local do cofre.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | What is the local.txt flag? | `97a...` |
-| - | 2 | What is the root.txt flag? | `a41...` |
+Resposta: `a41...`
 
 ## Arquivos auxiliares
 

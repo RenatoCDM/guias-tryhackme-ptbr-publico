@@ -50,7 +50,7 @@ john --show --format=krb5tgs jerri_tgs.txt
 
 Confira na saída que o SPN foi removido. Se a ferramenta não conseguir localizar o controlador, ajuste a resolução de `ad.thm.local` no `/etc/hosts` e a hora da Kali para que Kerberos funcione.
 
-## 3. Encontrar a credencial administrativa e a flag
+## Pergunta 1 - What's the flag?
 
 `JERRI_LANCASTER` pertence ao grupo que pode acessar a máquina por RDP. Entre com a senha revelada pelo ticket e leia o script de sincronização:
 
@@ -78,11 +78,7 @@ impacket-smbexec 'THM.LOCAL/SANFORD_DAUGHERTY:<SENHA_SANFORD>@ad.thm.local'
 type C:\Users\Administrator\Desktop\flag.txt.txt
 ```
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | What's the flag? | `THM{INF...}` |
+Resposta: `THM{INF...}`
 
 ## Arquivos auxiliares
 

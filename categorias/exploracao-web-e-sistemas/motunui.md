@@ -46,7 +46,7 @@ jq -n --arg h '<HASH_DA_API>' --arg j "$JOB" '{hash:$h,job:$j}' |
 
 Confirme com `id`: o processo roda como `www-data`.
 
-## 3. Identificar a senha de Moana e a flag de usuário
+## Pergunta 1 - What is the user flag?
 
 Examine `/home/moana/read_me`. O texto aponta para um projeto de rede. Encontre o arquivo com `find / -name '*.pkt' 2>/dev/null` e transfira `/etc/network.pkt` para a Kali por `scp` ou por uma conexão `nc` separada. No Cisco Packet Tracer, abra o projeto e, no CLI do switch, execute `en` e `show run`. Localize a senha de `moana`; a dica do arquivo informa que ela a reutiliza. Entre por SSH:
 
@@ -55,7 +55,9 @@ ssh moana@<IP>
 cat /home/moana/user.txt
 ```
 
-## 4. Recuperar a credencial de root pela captura TLS
+Resposta: `THM{m0a...}`
+
+## Pergunta 2 - What is the root flag?
 
 A variável de ambiente `SSLKEYLOGFILE` aponta para `/etc/ssl.txt`, um arquivo de segredos de sessão TLS. Copie esse arquivo e `ticket_6746.pcapng` para a Kali. No Wireshark, configure **Preferences → Protocols → TLS → (Pre)-Master-Secret log filename** com o caminho de `ssl.txt`. A captura passa a mostrar o tráfego HTTPS descriptografado. Filtre requisições POST e procure a autenticação de root. Pela linha de comando, use:
 
@@ -68,12 +70,7 @@ tshark -r ticket_6746.pcapng \
 
 Use a credencial recuperada no serviço SSH e leia `/root/root.txt`. Os segredos TLS e a captura são artefatos da instância; elimine as cópias locais depois da análise.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | What is the user flag? | `THM{m0a...}` |
-| - | 2 | What is the root flag? | `THM{h34...}` |
+Resposta: `THM{h34...}`
 
 ## Arquivos auxiliares
 

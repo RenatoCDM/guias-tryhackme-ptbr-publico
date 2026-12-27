@@ -28,6 +28,12 @@ Examine o `Set-Cookie` da resposta. O cookie contém um JWT; decodifique **local
 python3 scripts/davesblog_exec.py "http://$ALVO" 'id'
 ```
 
+### Pergunta 1 - Flag 1
+
+Decodifique o segmento central do JWT retornado pelo login NoSQL ou leia o payload mostrado por `davesblog_exec.py`. O campo `password` contém a primeira flag; compare o valor ao JSON decodificado antes de copiá-lo.
+
+Resposta: `THM{Sup...}`
+
 ## 2. Flags de usuário, MongoDB e binário
 
 O endpoint `/admin/exec` aceita uma expressão JavaScript. O script auxiliar a envolve em `child_process.execSync`, para executar comandos do sistema e devolver a saída. Leia a flag de usuário, verifique o banco MongoDB local e enumere o binário permitido por `sudo`:
@@ -40,6 +46,24 @@ python3 scripts/davesblog_exec.py "http://$ALVO" 'sudo -l; strings /uid_checker'
 ```
 
 `user.txt` responde à flag 2. A coleção `whatcouldthisbes` contém a flag 3. A saída de `strings /uid_checker` contém a flag 4 e revela `gets`, `system` e `/bin/sh`, pistas para a etapa final.
+
+### Pergunta 2 - Flag 2 / User flag
+
+Execute o primeiro comando `davesblog_exec.py` do bloco acima para ler `/home/dave/user.txt`. Confira o caminho e copie a linha inteira retornada.
+
+Resposta: `THM{5fa...}`
+
+### Pergunta 3 - Flag 3
+
+Execute a consulta `db.whatcouldthisbes.findOne()` pelo segundo comando do bloco. Leia a propriedade de flag no documento MongoDB retornado; ela é diferente de `user.txt`.
+
+Resposta: `THM{993...}`
+
+### Pergunta 4 - Flag 4
+
+Use `strings /uid_checker` pelo endpoint de execução e procure a cadeia com formato `THM{...}` entre as strings imprimíveis do binário. Registre essa cadeia antes de prosseguir ao overflow.
+
+Resposta: `THM{run...}`
 
 Para investigar o binário com mais conforto, abra um listener na Kali e use o mesmo endpoint para iniciar uma shell reversa. Execute o comando abaixo em outro terminal enquanto o listener está aberto; substitua o IP pelo endereço da Kali na VPN:
 
@@ -74,15 +98,11 @@ cat /root/root.txt
 
 O segundo `cat` mantém a entrada da shell aberta. Se a função oculta for alcançada mas a shell não aparecer, revise o alinhamento e o endereço do gadget `ret`. Envie as cinco flags na ordem e encerre a Lab Machine.
 
-## Perguntas e respostas mascaradas
+### Pergunta 5 - Flag 5 / Root flag
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Flag 1 | `THM{Sup...}` |
-| - | 2 | Flag 2 / User flag | `THM{5fa...}` |
-| - | 3 | Flag 3 | `THM{993...}` |
-| - | 4 | Flag 4 | `THM{run...}` |
-| - | 5 | Flag 5 / Root flag | `THM{a0a...}` |
+Depois de executar o payload e confirmar `id` como root, leia `cat /root/root.txt`. Copie a flag completa emitida pela shell privilegiada; remova os arquivos temporários e encerre a Lab Machine.
+
+Resposta: `THM{a0a...}`
 
 ## Arquivos auxiliares
 

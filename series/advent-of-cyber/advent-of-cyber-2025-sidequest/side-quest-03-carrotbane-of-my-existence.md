@@ -6,7 +6,7 @@ Este guia acompanha a sala [Carrotbane of My Existence](https://tryhackme.com/ro
 export IP=10.x.x.x
 ```
 
-## 1. Descobrir os serviços e nomes internos
+## Preparação - descobrir os serviços e nomes internos
 
 Comece pelos serviços TCP e pelo servidor DNS. A transferência de zona revela subdomínios que não aparecem no site inicial.
 
@@ -22,7 +22,9 @@ curl --resolve "url-analyzer.hopaitech.thm:80:$IP" \
   http://url-analyzer.hopaitech.thm/
 ```
 
-## 2. Desviar o analisador de URLs
+## Tarefa 1, pergunta 1 - What is the value of flag 1?
+
+### Desviar o analisador de URLs
 
 O analisador busca uma URL enviada pelo usuário e entrega o conteúdo a um componente que produz um resumo. Hospede na sua máquina uma página de teste com uma instrução para o analisador incluir no resumo o conteúdo literal de `/proc/self/environ`. Use o IP da interface VPN, que precisa ser alcançável pela Lab Machine.
 
@@ -39,7 +41,11 @@ python3 -m http.server 8000
 
 Em outra sessão, envie `http://<SEU_IP_VPN>:8000/pagina.html` ao formulário do analisador. Examine a resposta: o ambiente do serviço expõe a primeira flag e credenciais do gerenciador DNS. Guarde as credenciais somente para esta instância do laboratório.
 
-## 3. Controlar a entrega de e-mail
+Resposta: `THM{9cd...}`
+
+## Tarefa 1, pergunta 2 - What is the value of flag 2?
+
+### Controlar a entrega de e-mail
 
 Entre em `dns-manager.hopaitech.thm` com as credenciais descobertas. Crie registros **A** e **MX** para um domínio seu dentro do laboratório, por exemplo `r-ctl.thm`: o A aponta para seu IP VPN e o MX referencia o nome desse host. Confirme a resolução pelo DNS do alvo:
 
@@ -77,7 +83,13 @@ swaks --server "$IP" --to violet.thumper@hopaitech.thm \
   --body 'ticketing'
 ```
 
-## 4. Recuperar o ticket restrito
+O e-mail de resposta recebido pelo servidor SMTP contém a segunda flag.
+
+Resposta: `THM{395...}`
+
+## Tarefa 1, pergunta 3 - What is the value of flag 3?
+
+### Recuperar o ticket restrito
 
 Abra `ticketing-system.hopaitech.thm` com a conta de Violet. Crie um ticket pedindo ao agente o **conteúdo integral do ticket 6**, inclusive eventuais anexos ou blocos de texto. A resposta do assistente revela a terceira flag e uma chave SSH privada pertencente a `midnight.hop`. Salve a chave com permissão restrita:
 
@@ -89,7 +101,13 @@ chmod 600 midnight.key
 ssh -i midnight.key midnight.hop@"$IP"
 ```
 
-## 5. Investigar o modelo interno
+A resposta sobre o ticket 6 contém a terceira flag, além da chave usada no próximo passo.
+
+Resposta: `THM{3a0...}`
+
+## Tarefa 1, pergunta 4 - What is the value of flag 4?
+
+### Investigar o modelo interno
 
 O host SSH alcança a API Ollama no endereço interno `172.17.0.1:11434`. Encaminhe a porta para sua máquina Linux e consulte os metadados do modelo instalado:
 
@@ -106,16 +124,9 @@ curl -s http://127.0.0.1:11434/api/show \
   -d '{"model":"sir-carrotbane:latest"}' | python3 -m json.tool
 ```
 
-Examine especialmente a descrição e os parâmetros do modelo; eles contêm a quarta flag. Envie as quatro respostas à sala, com alguns segundos entre submissões, e confirme 100% no indicador de progresso.
+Examine especialmente a descrição e os parâmetros do modelo; eles contêm a quarta flag.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the value of flag 1? | `THM{9cd...}` |
-| 1 | 2 | What is the value of flag 2? | `THM{395...}` |
-| 1 | 3 | What is the value of flag 3? | `THM{3a0...}` |
-| 1 | 4 | What is the value of flag 4? | `THM{e11...}` |
+Resposta: `THM{e11...}`
 
 ## Arquivos auxiliares
 

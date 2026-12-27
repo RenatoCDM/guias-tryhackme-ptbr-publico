@@ -4,7 +4,7 @@
 
 Esta sala combina recuperação de conta por pergunta de segurança, SMB, mensagens XMPP, captura NTLMv2 e injeção de comandos numa tarefa agendada do Windows. Use o IP exibido na sua instância como `<IP>` e o endereço da sua máquina na VPN como `<VPN_IP>`. A máquina pode demorar alguns minutos para iniciar todos os serviços.
 
-## 1. Reconhecer o domínio e obter a primeira flag
+## Tarefa 1, pergunta 1 - Flag 1
 
 ```bash
 nmap -Pn -sT -sV -p 53,80,88,135,139,389,445,636,5222,5985 <IP>
@@ -24,7 +24,9 @@ smbclient //<IP>/Shared -U 'windcorp/lilyle%<SENHA_REDEFINIDA>'
 
 No compartilhamento `Shared`, leia `Flag 1.txt`. Os instaladores `spark_2_8_3` no mesmo diretório indicam o serviço a investigar em seguida.
 
-## 2. Capturar a autenticação do chat e obter a segunda flag
+Resposta: `THM{466...}`
+
+## Tarefa 1, pergunta 2 - Flag 2
 
 A porta 5222 oferece XMPP. O cliente Spark 2.8.3 processa uma imagem externa enviada numa conversa e pode autenticar automaticamente no servidor HTTP da imagem. Prepare o Responder na interface **da sua própria VPN**. Se a VPN estiver somente no Windows e a Kali estiver em WSL, o retorno HTTP precisa alcançar a Kali; uma conexão OpenVPN temporária diretamente na Kali resolveu essa etapa no nosso ambiente. Evite manter duas conexões com o mesmo perfil ativas depois da captura, pois elas podem disputar o mesmo IP.
 
@@ -57,7 +59,9 @@ smbclient //<IP>/Users -U 'windcorp/buse%<SENHA_ENCONTRADA>'
 
 Leia `buse/Desktop/Flag 2.txt` no compartilhamento.
 
-## 3. Explorar a tarefa agendada e obter a última flag
+Resposta: `THM{6f6...}`
+
+## Tarefa 1, pergunta 3 - Flag 3
 
 Com a conta `buse`, confirme a associação ao grupo `Account Operators` e examine `C:\scripts\checkservers.ps1`. O script lê `C:\Users\brittanycr\hosts.txt`, insere cada linha no comando `Test-Connection` e o executa com `Invoke-Expression`. O arquivo fica sob uma conta cujo acesso pode ser redefinido por `Account Operators`.
 
@@ -97,13 +101,9 @@ smbclient //<IP>/Users -U 'windcorp/brittanycr%<SENHA_TEMPORARIA>' \
   -c 'cd brittanycr; get ra-flag3.txt; put hosts-original.txt hosts.txt; del ra-flag3.txt'
 ```
 
-## Perguntas e respostas mascaradas
+Leia o `ra-flag3.txt` baixado antes de encerrar o laboratório.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Flag 1 | `THM{466...}` |
-| 1 | 2 | Flag 2 | `THM{6f6...}` |
-| 1 | 3 | Flag 3 | `THM{ba3...}` |
+Resposta: `THM{ba3...}`
 
 ## Arquivos auxiliares
 

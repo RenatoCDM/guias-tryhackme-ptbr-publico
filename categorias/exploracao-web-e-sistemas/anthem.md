@@ -11,20 +11,85 @@ IP=<IP_DA_SALA>
 nmap -Pn -sC -sV "$IP"
 ```
 
-Abra o serviço web e examine `robots.txt`, `sitemap.xml`, as páginas do blog e o código-fonte HTML. `robots.txt` revela um diretório do CMS e uma frase que pode servir como senha. O domínio aparece no site. Para descobrir o nome do administrador, identifique a pessoa citada no poema publicado no blog; compare as iniciais dela com o padrão do endereço de e-mail da página de contratação.
+### Pergunta 1 - Análise web - executar Nmap
+
+Execute o comando acima e confirme que a varredura retornou o serviço web e RDP. Esta tarefa só pede marcar a etapa na sala.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 2 - Porta web
+
+No resultado de `nmap`, localize a linha cujo serviço é HTTP e copie o número antes de `/tcp`.
+
+Resposta: `8...`
+
+### Pergunta 3 - Porta RDP
+
+Na mesma varredura, localize `ms-wbt-server` ou RDP e copie a porta da linha correspondente.
+
+Resposta: `3...`
+
+Abra o serviço web e examine `robots.txt`, `sitemap.xml`, as páginas do blog e o código-fonte HTML.
+
+### Pergunta 4 - Possível senha em página para crawlers
+
+Leia `curl http://<IP_DA_SALA>/robots.txt`. Além do diretório do CMS, o texto traz uma frase que pode servir como senha. Copie essa frase e guarde-a para testar o painel e o RDP.
+
+Resposta: `Umb...`
+
+### Pergunta 5 - CMS
+
+Compare o diretório citado em `robots.txt` com o HTML das páginas e a tela de login. O nome do sistema de gerenciamento aparece nesses pontos.
+
+Resposta: `umb...`
+
+### Pergunta 6 - Domínio
+
+Inspecione os links e endereços de e-mail exibidos nas páginas públicas, especialmente **We are hiring**. Extraia o domínio do site como aparece no conteúdo, sem o protocolo.
+
+Resposta: `ant...`
+
+### Pergunta 7 - Nome do administrador
+
+Leia o poema publicado no blog, identifique a pessoa citada e compare suas iniciais com o endereço da página de contratação. O nome assim identificado é o administrador pedido.
+
+Resposta: `Sol...`
+
+### Pergunta 8 - E-mail do administrador
+
+Use o padrão do e-mail da página **We are hiring** e as iniciais do nome da pergunta anterior. Confirme o endereço tentando entrar no painel do CMS com a frase de `robots.txt`.
+
+Resposta: `SG@...`
 
 ## Quatro flags no site
 
-Procure as flags nos seguintes pontos, sem depender de enumeração agressiva:
+### Pergunta 9 - Flag 1
 
-1. Metadados da página **We are hiring**. Inspecione o HTML ou entre no painel do CMS com o e-mail inferido e a senha encontrada em `robots.txt`.
-2. Atributos do campo de busca, especialmente o texto do `placeholder` no HTML.
-3. Página pública de autor associada às publicações.
-4. Metadados da outra publicação do blog.
+Inspecione os metadados da página **We are hiring** pelo código-fonte HTML ou entre no painel Umbraco com o e-mail e a senha inferidos. Procure a primeira cadeia `THM{...}` ligada a essa página e copie-a integralmente.
 
-As respostas têm formato `THM{...}`. Copie os valores exatamente como aparecem; letras, números e sinais de pontuação importam.
+Resposta: `THM{L0L...}`
+
+### Pergunta 10 - Flag 2
+
+No HTML da página pública, localize o campo de busca e leia seu atributo `placeholder` (`curl -s http://<IP_DA_SALA>/ | grep -i placeholder`). A segunda flag aparece ali.
+
+Resposta: `THM{G!T...}`
+
+### Pergunta 11 - Flag 3
+
+Abra a página pública de autor associada às publicações do blog. Inspecione seu HTML, incluindo metadados não visíveis no texto renderizado, e copie a flag encontrada.
+
+Resposta: `THM{L0L...}`
+
+### Pergunta 12 - Flag 4
+
+Abra a outra publicação do blog e inspecione seus metadados no código-fonte. Diferencie esta flag das três anteriores pelo local da página em que aparece.
+
+Resposta: `THM{AN0...}`
 
 ## Acesso Windows e administrador
+
+### Pergunta 13 - Usuário e senha da máquina
 
 O serviço de área de trabalho remota permite testar as credenciais obtidas no site. Use o nome curto do administrador do blog como usuário local, sem prefixo de domínio:
 
@@ -32,34 +97,33 @@ O serviço de área de trabalho remota permite testar as credenciais obtidas no 
 xfreerdp /v:"$IP" /u:<USUARIO_LOCAL> /p:'<SENHA_ENCONTRADA>'
 ```
 
-No desktop da conta inicial, leia `user.txt`. Ative a exibição de arquivos ocultos e procure o diretório de backup na unidade `C:`. O arquivo de restauração contém uma credencial de administrador, mas seu acesso depende das permissões NTFS: examine **Propriedades → Segurança** e conceda leitura à conta local usada no RDP dentro do laboratório. Leia a credencial, acesse a área do usuário `Administrator` com ela e procure `root.txt` no desktop.
+Confirme que o RDP abriu a sessão Windows. Esta pergunta só pede a confirmação na sala.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 14 - user.txt
+
+No desktop da conta inicial do RDP, abra `user.txt` e copie a flag completa.
+
+Resposta: `THM{N00...}`
+
+### Pergunta 15 - Senha do administrador
+
+Ative a exibição de arquivos ocultos e procure o diretório de backup na unidade `C:`. O arquivo de restauração contém uma credencial de administrador, mas seu acesso depende das permissões NTFS: examine **Propriedades → Segurança** e conceda leitura à conta local usada no RDP dentro do laboratório. Abra o arquivo e copie somente a senha do administrador.
+
+Resposta: `Cha...`
+
+### Pergunta 16 - root.txt
+
+Com a senha obtida, acesse a área do usuário `Administrator` e leia `root.txt` no desktop. Confira o caminho e copie a flag inteira.
+
+Resposta: `THM{Y0U...}`
 
 Envie as respostas na sala uma por vez, confirme os 100% e encerre a Lab Machine.
 
 ## Referência complementar
 
 - [Análise de Anthem por Jasper Alblas](https://www.jalblas.com/blog/tryhackme-anthem-walkthrough/) — percurso detalhado pela interface do CMS e pelas permissões do arquivo de backup.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Análise web - executar Nmap | Sem resposta; clique em **Check** |
-| - | 2 | Porta web | `...` |
-| - | 3 | Porta RDP | `33...` |
-| - | 4 | Possível senha em página para crawlers | `Umb...` |
-| - | 5 | CMS | `umb...` |
-| - | 6 | Domínio | `ant...` |
-| - | 7 | Nome do administrador | `Sol...` |
-| - | 8 | E-mail do administrador | `SG@...` |
-| - | 9 | Flag 1 | `THM{L0L...}` |
-| - | 10 | Flag 2 | `THM{G!T...}` |
-| - | 11 | Flag 3 | `THM{L0L...}` |
-| - | 12 | Flag 4 | `THM{AN0...}` |
-| - | 13 | Usuário e senha da máquina | Sem resposta; clique em **Check** |
-| - | 14 | user.txt | `THM{N00...}` |
-| - | 15 | Senha do administrador | `Cha...` |
-| - | 16 | root.txt | `THM{Y0U...}` |
 
 ## Arquivos auxiliares
 

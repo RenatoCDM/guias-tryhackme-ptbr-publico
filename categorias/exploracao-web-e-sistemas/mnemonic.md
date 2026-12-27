@@ -1,43 +1,131 @@
 # Mnemonic
 
-- Sala: [TryHackMe — Mnemonic](https://tryhackme.com/room/mnemonic)
+- Sala: [TryHackMe - Mnemonic](https://tryhackme.com/room/mnemonic)
 - Categoria: exploração web e sistemas
-- Técnicas: enumeração web, arquivos ZIP e chaves SSH, senha escondida em imagem e execução privilegiada de comandos.
+- Técnicas: enumeração web e FTP, ZIP e chave SSH protegidos, esteganografia e execução privilegiada.
 
-## Reconhecimento e FTP
+## Preparação
 
-Varra todas as portas TCP com `nmap -p- -sV <IP>`. Os serviços incluem FTP, HTTP e SSH em uma porta alternativa. O `robots.txt` revela `/webmasters/`; enumere seus subdiretórios e extensões de arquivos até localizar o ZIP de backup. Use `zip2john <ARQUIVO>.zip > zip.hash` e `john --wordlist=<WORDLIST> zip.hash` para recuperar sua senha. A nota extraída indica o nome de uma conta FTP; teste a senha com Hydra, se necessário.
+Inicie somente a Lab Machine e conecte a Kali local à VPN. Use o IP da instância em todos os comandos. Prepare uma pasta temporária para o ZIP, a chave e a imagem; não publique esses artefatos.
 
-No FTP, procure as pastas `data-*`. A pasta com conteúdo guarda uma chave `id_rsa` e uma nota que identifica o usuário SSH. A chave tem frase secreta: converta-a com `ssh2john id_rsa > ssh.hash` e quebre-a com John. Conecte-se com `ssh -p <PORTA> -i id_rsa <USUARIO>@<IP>`.
+### Tarefa 1, pergunta 1 - Iniciar a sala
 
-## Pista da imagem
+Leia a introdução e clique em **Check**. Esta pergunta não recebe texto.
 
-A sessão inicial é interrompida rapidamente. Inspecione os arquivos acessíveis no diretório pessoal e as pistas sobre a conta `condor`. Os nomes de duas pastas estão em Base64; decodifique-os com `printf '%s' '<NOME>' | base64 -d`. Um deles revela a flag de usuário; o outro aponta para uma imagem. Há também um arquivo de dados para o programa [Mnemonic](https://github.com/MustafaTanguner/Mnemonic). Use esse programa com a imagem e o arquivo de dados para revelar a senha da segunda conta. Não confunda a flag de usuário com a senha.
+Resposta: sem entrada; clique em **Check**.
 
-## Privilégios de root
+## Tarefa 2 - Enumerate
 
-Entre como `condor` e execute `sudo -l`. A permissão encontrada executa `/bin/examplecode.py` com Python como root. Leia o código: a opção de saída contém um ramo que chama `os.system(input(...))` quando a confirmação é um ponto (`.`). Execute `sudo /usr/bin/python3 /bin/examplecode.py`, selecione `0`, confirme com `.` e forneça `cat /root/root.txt` no prompt de comando. A pergunta da sala pede o MD5 do texto interno da flag, preservando `THM{...}` no formato da resposta. Calcule com `printf '%s' '<TEXTO_INTERNO>' | md5sum`; não inclua as chaves no texto submetido ao MD5.
+### Pergunta 1 - How many open ports?
 
-## Referência
+Varra todas as portas TCP. Conte apenas as linhas marcadas como `open` na saída, sem contar serviços filtrados:
 
-- [Análise técnica de Mnemonic](https://www.aldeid.com/wiki/TryHackMe-Mnemonic)
+```bash
+nmap -Pn -sV -p- <IP>
+```
 
-## Perguntas e respostas mascaradas
+Resposta: `...`
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Iniciar a sala | Sem resposta (Check) |
-| 2 | 1 | How many open ports? | `3...` |
-| 2 | 2 | what is the ssh port number? | `13...` |
-| 2 | 3 | what is the name of the secret file? | `bac...` |
-| 3 | 1 | ftp user name? | `ftp...` |
-| 3 | 2 | ftp password? | `lov...` |
-| 3 | 3 | What is the ssh username? | `jam...` |
-| 3 | 4 | What is the ssh password? | `blu...` |
-| 3 | 5 | What is the condor password? | `pas...` |
-| 4 | 1 | user.txt | `THM{a5f...}` |
-| 4 | 2 | root.txt | `THM{2a4...}` |
+### Pergunta 2 - what is the ssh port number?
+
+Na mesma varredura, identifique a linha cujo serviço é `ssh`. Anote o número da porta TCP antes da barra. Uma varredura apenas das portas comuns pode deixar esse serviço de fora.
+
+Resposta: `1...`
+
+### Pergunta 3 - what is the name of the secret file?
+
+Leia `robots.txt` no HTTP e siga o diretório indicado. Enumere os caminhos e extensões até encontrar o arquivo ZIP de backup; confirme sua existência pelo status HTTP e pelo tipo do arquivo após baixá-lo:
+
+```bash
+curl -s http://<IP>/robots.txt
+curl -I http://<IP>/webmasters/<CAMINHO>/<ARQUIVO>.zip
+file <ARQUIVO>.zip
+```
+
+Resposta: `bac...`
+
+## Tarefa 3 - Credentials
+
+### Pergunta 1 - ftp user name?
+
+Converta o ZIP em hash e recupere sua senha com John. Extraia a nota dentro do arquivo: ela identifica a conta do FTP. Confirme o nome tentando um login antes de responder.
+
+```bash
+zip2john <ARQUIVO>.zip > zip.hash
+john --wordlist=/usr/share/wordlists/rockyou.txt zip.hash
+unzip <ARQUIVO>.zip
+```
+
+Resposta: `ftp...`
+
+### Pergunta 2 - ftp password?
+
+Teste a conta da nota no serviço FTP. Se a senha não estiver em outra pista da sala, use uma lista de palavras autorizada e valide o resultado com um login real:
+
+```bash
+hydra -l <USUARIO_FTP> -P /usr/share/wordlists/rockyou.txt ftp://<IP>
+ftp <IP>
+```
+
+Resposta: `lov...`
+
+### Pergunta 3 - What is the ssh username?
+
+No FTP, liste também diretórios ocultos e procure as pastas `data-*`. A pasta com conteúdo traz `id_rsa` e uma nota que indica a conta SSH. Baixe os dois arquivos; responda com o usuário identificado na nota.
+
+Resposta: `jam...`
+
+### Pergunta 4 - What is the ssh password?
+
+A chave `id_rsa` está protegida por frase secreta. Converta-a para John, recupere a frase e teste o acesso SSH na porta descoberta na tarefa 2:
+
+```bash
+ssh2john id_rsa > ssh.hash
+john --wordlist=/usr/share/wordlists/rockyou.txt ssh.hash
+chmod 600 id_rsa
+ssh -p <PORTA_SSH> -i id_rsa <USUARIO_SSH>@<IP>
+```
+
+Resposta: `blu...`
+
+### Pergunta 5 - What is the condor password?
+
+Na conta SSH inicial, inspecione as pistas do diretório pessoal. Um nome em Base64 aponta para uma imagem; há também um arquivo de dados para o programa [Mnemonic](https://github.com/MustafaTanguner/Mnemonic). Decodifique os nomes, use a imagem e os dados no programa, e teste a senha obtida com `ssh -p <PORTA_SSH> condor@<IP>`. A outra pasta em Base64 contém uma flag, não a senha.
+
+```bash
+printf '%s' '<NOME_BASE64>' | base64 -d
+```
+
+Resposta: `pas...`
+
+## Tarefa 4 - Hack the machine
+
+### Pergunta 1 - user.txt
+
+Decodifique os nomes das duas pastas em Base64 vistas na conta SSH inicial. Uma delas revela diretamente a flag de usuário; copie o texto decodificado completo para a sala.
+
+Resposta: `THM{a5f...}`
+
+### Pergunta 2 - root.txt
+
+Entre como `condor` e execute `sudo -l`. Leia `/bin/examplecode.py`: a opção de saída usa `os.system(input(...))` quando a confirmação é um ponto. Execute o script permitido como root, selecione `0`, confirme com `.` e forneça `cat /root/root.txt` no prompt seguinte.
+
+```bash
+sudo /usr/bin/python3 /bin/examplecode.py
+```
+
+A pergunta pede o MD5 do **texto interno** da flag lida, sem `THM{` e `}` no cálculo. Monte a resposta final no formato `THM{<MD5>}`:
+
+```bash
+printf '%s' '<TEXTO_INTERNO_DA_FLAG>' | md5sum
+```
+
+Resposta: `THM{2a4...}`
 
 ## Arquivos auxiliares
 
 Este guia não requer arquivos auxiliares; os comandos estão no próprio texto.
+
+## Referência
+
+- [Análise técnica de Mnemonic](https://www.aldeid.com/wiki/TryHackMe-Mnemonic)

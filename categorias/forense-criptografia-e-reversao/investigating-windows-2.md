@@ -63,40 +63,185 @@ $amostra = Join-Path '<DIRETORIO_DA_AMOSTRA>' '<BINARIO>.exe'
 
 Para responder, use a grafia e a ordem pedidas no campo da sala. Confirme 100%, encerre a Lab Machine e apague capturas, logs e cópias temporárias. Os caminhos em `C:\` acima são da **VM do laboratório**, não do Windows local.
 
-## Perguntas e respostas mascaradas
+## Evidência por pergunta### Pergunta 1 - Chave de registro igual à tarefa agendada
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Chave de registro igual à tarefa agendada | `HKC...` |
-| - | 2 | Ferramenta que fecha ao iniciar | `pro...` |
-| - | 3 | Consulta WQL completa | `SEL...` |
-| - | 4 | Linguagem do script | `VBS...` |
-| - | 5 | Outro script | `Lau...` |
-| - | 6 | Empresa no script | `Mot...` |
-| - | 7 | Dois sites da empresa | `htt...` |
-| - | 8 | Script de ataque encontrado | `WMI...` |
-| - | 9 | Diretório local do arquivo | `C:\...` |
-| - | 10 | Dois processos de curta duração | `mim...` |
-| - | 11 | Processo pai | `svc...` |
-| - | 12 | Primeira operação | `Pro...` |
-| - | 13 | Quatro dados na guia Event | `Par...` |
-| - | 14 | Processo incomum nas operações de disco | `No ...` |
-| - | 15 | Módulo depois de Init | `WMI...` |
-| - | 16 | EventFilter do segundo aviso | `Pro...` |
-| - | 17 | Classe do quarto aviso | `__F...` |
-| - | 18 | Binário com os FIRST_BYTES indicados | `nbt...` |
-| - | 19 | Descrição da primeira razão | `Kno...` |
-| - | 20 | Binário APT Cloaked | `p.e...` |
-| - | 21 | Correspondências str1 e str2 | `pse...` |
-| - | 22 | Alerta associado a somethingwindows.dmp | `sch...` |
-| - | 23 | Binário cifrado semelhante a trojan | `xCm...` |
-| - | 24 | Caminho do falso processo Windows | `C:\...` |
-| - | 25 | Caminho do processo legítimo | `C:\...` |
-| - | 26 | Descrição da primeira razão | `Stu...` |
-| - | 27 | Hacktool na mesma pasta | `en-...` |
-| - | 28 | Regra YARA | `CAC...` |
-| - | 29 | Binário ausente dos resultados Loki | `mim...` |
-| - | 30 | Três strings da regra YARA | `mk....` |
+Compare a ação de `schtasks /query /fo LIST /v` com os valores de `reg query "HKCU\Environment"`. Envie o caminho completo da chave e do valor que reproduz o comando da tarefa.
+
+Resposta: `HKC...`
+
+### Pergunta 2 - Ferramenta que fecha ao iniciar
+
+Abra a pasta `Desktop\Tools\SysinternalsSuite` e tente a ferramenta de processos. Anote o nome do executável que fecha logo após a abertura; esse comportamento orienta a busca WMI.
+
+Resposta: `pro...`
+
+### Pergunta 3 - Consulta WQL completa
+
+Em `root\subscription`, liste `__EventFilter` e leia a propriedade `Query` do filtro acionado ao iniciar a ferramenta anterior. Copie o WQL literal.
+
+Resposta: `SEL...`
+
+### Pergunta 4 - Linguagem do script
+
+Localize o consumer vinculado ao filtro em `__FilterToConsumerBinding`. Na propriedade `ScriptingEngine` do consumer, leia a linguagem usada pelo script.
+
+Resposta: `VBS...`
+
+### Pergunta 5 - Outro script
+
+No `ScriptText` do mesmo consumer, procure o nome do segundo script chamado pela rotina, sem confundir com o nome do filtro.
+
+Resposta: `Lau...`
+
+### Pergunta 6 - Empresa no script
+
+No texto do consumer, localize os comentários da biblioteca de conversão Base64. O aviso de autoria fornece o nome da empresa.
+
+Resposta: `Mot...`
+
+### Pergunta 7 - Dois sites da empresa
+
+No mesmo bloco de autoria da biblioteca, transcreva os dois URLs de sites da empresa na ordem em que aparecem.
+
+Resposta: `htt...`
+
+### Pergunta 8 - Script de ataque encontrado
+
+Com os nomes extraídos do consumer, pesquise o disco da VM pelo script de ataque em PowerShell. Use `Get-ChildItem C:\ -Recurse -Filter "*.ps1" -ErrorAction SilentlyContinue` e confirme o conteúdo.
+
+Resposta: `WMI...`
+
+### Pergunta 9 - Diretório local do arquivo
+
+No resultado da busca anterior, separe apenas o diretório pai do script, sem seu nome de arquivo.
+
+Resposta: `C:\...`
+
+### Pergunta 10 - Dois processos de curta duração
+
+No Procmon, abra **Tools → Process Tree** e observe processos breves durante alguns minutos. Anote os dois nomes que aparecem periodicamente e correlacione horários.
+
+Resposta: `mim...`
+
+### Pergunta 11 - Processo pai
+
+Na árvore de processos do Procmon, selecione um dos processos breves e leia seu pai na hierarquia ou em **Parent PID**; confirme a associação com a mesma janela temporal.
+
+Resposta: `svc...`
+
+### Pergunta 12 - Primeira operação
+
+Filtre os eventos do Procmon ligados à criação dos processos breves. O texto da coluna **Operation** no primeiro evento é a resposta.
+
+Resposta: `Pro...`
+
+### Pergunta 13 - Quatro dados na guia Event
+
+Clique duas vezes no primeiro evento de criação de processo. Na guia **Event**, copie os quatro nomes de campos solicitados, na ordem apresentada.
+
+Resposta: `Par...`
+
+### Pergunta 14 - Processo incomum nas operações de disco
+
+No Procmon, isole operações de disco e procure a linha sem processo atribuível. Copie exatamente o valor exibido na coluna **Process Name**.
+
+Resposta: `No ...`
+
+### Pergunta 15 - Módulo depois de Init
+
+No log `C:\loki.log`, procure a sequência de linhas `MODULE`. Depois do `Init` apontado na pergunta, leia o nome do módulo imediatamente seguinte.
+
+Resposta: `WMI...`
+
+### Pergunta 16 - EventFilter do segundo aviso
+
+No `loki.log`, filtre `WARNING` de WMI. Conte as ocorrências e leia o nome de `EventFilter` no segundo aviso.
+
+Resposta: `Pro...`
+
+### Pergunta 17 - Classe do quarto aviso
+
+Na mesma sequência de avisos WMI, abra o quarto e leia a classe CIM/WMI mencionada. Preserve os dois sublinhados iniciais.
+
+Resposta: `__F...`
+
+### Pergunta 18 - Binário com os FIRST_BYTES indicados
+
+Filtre `FIRST_BYTES` no log completo do Loki e associe a assinatura indicada pela pergunta ao caminho de arquivo. Copie o basename do binário.
+
+Resposta: `nbt...`
+
+### Pergunta 19 - Descrição da primeira razão
+
+Na primeira detecção `REASON` do arquivo pertinente, leia o campo `DESCRIPTION` adjacente. Não use uma descrição de outro alerta.
+
+Resposta: `Kno...`
+
+### Pergunta 20 - Binário APT Cloaked
+
+Procure no `loki.log` a descrição `APT Cloaked` e siga o mesmo bloco até `FILE`; o nome do binário desse bloco responde.
+
+Resposta: `p.e...`
+
+### Pergunta 21 - Correspondências str1 e str2
+
+Busque `str1` e `str2` nos blocos de correspondência de regras. Leia o executável e o nome da ferramenta identificada, mantendo ordem e pontuação.
+
+Resposta: `pse...`
+
+### Pergunta 22 - Alerta associado a somethingwindows.dmp
+
+Filtre `somethingwindows.dmp` no log e leia o alerta associado no mesmo bloco. Anote o nome de arquivo do script que disparou a indicação.
+
+Resposta: `sch...`
+
+### Pergunta 23 - Binário cifrado semelhante a trojan
+
+Examine o alerta sobre binário cifrado semelhante a trojan. No mesmo bloco, leia o basename do executável, sem inferir pela descrição geral.
+
+Resposta: `xCm...`
+
+### Pergunta 24 - Caminho do falso processo Windows
+
+Para o falso processo Windows, filtre o nome do processo no log e confira a pasta inusual onde foi encontrado. Copie seu caminho completo.
+
+Resposta: `C:\...`
+
+### Pergunta 25 - Caminho do processo legítimo
+
+Compare com a instalação real do sistema e com a linha do processo legítimo no log. Copie o caminho completo do executável autêntico.
+
+Resposta: `C:\...`
+
+### Pergunta 26 - Descrição da primeira razão
+
+No primeiro `REASON` ligado ao processo falso, leia `DESCRIPTION`. Essa razão descreve execução fora do local esperado.
+
+Resposta: `Stu...`
+
+### Pergunta 27 - Hacktool na mesma pasta
+
+No diretório do processo falso, liste os arquivos adjacentes e identifique o arquivo de ferramenta ofensiva citado pelo Loki.
+
+Resposta: `en-...`
+
+### Pergunta 28 - Regra YARA
+
+Entre as detecções do Loki, leia o campo de nome da regra YARA que marca o artefato. Confirme no arquivo `.yar` em `Desktop\Tools`.
+
+Resposta: `CAC...`
+
+### Pergunta 29 - Binário ausente dos resultados Loki
+
+Compare os arquivos do diretório com a lista de resultados do Loki. O binário ausente é aquele que a regra YARA incompleta deveria detectar; confirme nome e conteúdo com `strings64.exe`.
+
+Resposta: `mim...`
+
+### Pergunta 30 - Três strings da regra YARA
+
+Abra a regra `.yar` incompleta e use `strings64.exe` no binário ausente. Substitua os três marcadores pelas strings observadas na amostra, preserve `condition: all of them` e teste com `yara64.exe`. Envie as strings na ordem da regra.
+
+Resposta: `mk....`
 
 ## Arquivos auxiliares
 

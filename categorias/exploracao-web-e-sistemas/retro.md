@@ -2,26 +2,25 @@
 
 Sala: [Retro](https://tryhackme.com/room/retro) · Categoria: Challenge
 
-## Caminho de resolução
+## Pergunta 1 - Diretório oculto do site
 
-1. Inicie somente a Lab Machine e acesse pela Kali local via VPN. A máquina não responde a ICMP: use `nmap -Pn -sC -sV -p- IP`.
-2. Enumere diretórios do IIS com `gobuster` ou `ffuf`; o caminho encontrado contém um blog WordPress. Examine posts, comentários e autores antes de tentar adivinhar senhas.
-3. Um comentário em *Ready Player One* revela uma senha associada ao autor. Teste-a no painel WordPress e no RDP exposto. No desktop do usuário, procure o arquivo da primeira flag; confira também extensões duplas.
-4. Para o segundo acesso, há duas rotas documentadas. Pela interface gráfica, o arquivo `hhupd.exe` aponta para CVE-2019-1388 e seu fluxo de certificado/UAC. Pela rota sem interface, acesso de administrador ao WordPress permite editar um arquivo de tema PHP, obter execução como identidade do IIS e avaliar `whoami /priv` para uma técnica de impersonação apropriada à versão do Windows. Outra rota explora CVE-2017-0213, desde que a versão e a arquitetura correspondam.
-5. Com contexto `NT AUTHORITY\\SYSTEM`, liste `C:\\Users\\Administrator\\Desktop` usando `dir /a` e leia o arquivo da segunda flag. A extensão pode aparecer duplicada; não conclua que o arquivo falta apenas porque `root.txt` não existe.
-6. Encerre a VM após validar as três perguntas.
+Inicie somente a Lab Machine e use a Kali local pela VPN. O alvo não responde a ICMP; varra com `nmap -Pn -sC -sV -p- IP`. Enumere diretórios do IIS com `gobuster` ou `ffuf` e abra o caminho que contém o blog WordPress. O nome desse diretório é a primeira resposta.
 
-## Validação desta execução
+Resposta: `/re...`
 
-As três respostas foram aceitas e a sala marcou 100%; o modal de conclusão informou **0 pontos ganhos**. A exploração da VM não foi reexecutada nesta sessão. O roteiro foi conferido com as análises de [Steflan Security](https://steflan-security.com/tryhackme-retro-walkthrough/), [BobTheSkull](https://bobtheskull.org/writeups/thm/rooms/retro/retro/) e [Classroom](https://classroom.anir0y.in/post/thm-room-retro/). As flags e credenciais não são reproduzidas aqui.
+## Pergunta 2 - user.txt
 
-## Perguntas e respostas mascaradas
+Examine posts, comentários e autores do blog. Um comentário em *Ready Player One* revela uma senha ligada ao autor. Teste-a no painel WordPress e no RDP exposto. No desktop do usuário, procure o arquivo da primeira flag com `dir /a` e confira extensões duplicadas antes de lê-lo.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Diretório oculto do site | `/re...` |
-| - | 2 | user.txt | `3b9...` |
-| - | 3 | root.txt | `795...` |
+Resposta: `3b9...`
+
+## Pergunta 3 - root.txt
+
+Para elevar privilégios, o arquivo `hhupd.exe` indica CVE-2019-1388 e o fluxo de certificado/UAC. Uma alternativa é editar um arquivo de tema PHP com acesso de administrador ao WordPress, obter execução como identidade do IIS e avaliar `whoami /priv` para uma técnica de impersonação apropriada à versão do Windows. Confirme a versão antes de usar CVE-2017-0213 por outra rota.
+
+Com contexto `NT AUTHORITY\\SYSTEM`, liste `C:\\Users\\Administrator\\Desktop` com `dir /a` e leia o arquivo da segunda flag. A extensão pode estar duplicada. Encerre a Lab Machine após validar as três respostas.
+
+Resposta: `795...`
 
 ## Arquivos auxiliares
 

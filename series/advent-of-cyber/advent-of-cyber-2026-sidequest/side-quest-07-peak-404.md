@@ -23,7 +23,9 @@ sudo ip route get "$TARGET" uid 0  # root: RED, tun2
 
 Se os dois perfis receberem o **mesmo** IP, não os mantenha conectados simultaneamente: a rota de retorno ficará instável. Também é possível trabalhar em dupla, cada pessoa com sua própria VPN. Ao terminar, remova a regra e a rota da tabela 123, desligue o túnel temporário e restaure as rotas anteriores.
 
-## RED: colisão após normalização do nome
+## Tarefa 1, pergunta 1 - RED path's base permit flag
+
+### RED: colisão após normalização do nome
 
 Abra a intranet em `:8080` e observe o fluxo de cadastro e login. O formulário de cadastro aceita um ponto Unicode de largura total: `．` (U+FF0E). Cadastre `expedition．lead` com uma senha escolhida para o laboratório. Ao normalizar Unicode, a aplicação transforma esse caractere em `.` e passa a tratar o novo cadastro como `expedition.lead`. A diferença entre a validação do nome no cadastro e seu uso posterior cria a colisão de identidade.
 
@@ -50,7 +52,11 @@ else:
 
 Salve o trecho como `extrair_cauda_png.py` e execute `python3 extrair_cauda_png.py <PNG_DO_RELATORIO>`. Confira o valor `THM{...}` ou o permit correspondente no texto extraído, sem se basear apenas na imagem renderizada.
 
-## BLUE: extensão de comprimento no cookie
+Resposta: `THM{pea...}`
+
+## Tarefa 1, pergunta 2 - BLUE path's base permit flag
+
+### BLUE: extensão de comprimento no cookie
 
 Entre na mesma intranet com a conta de visitante indicada no relatório de onboarding (`guest` / `summit-guest`) e inspecione o cookie de sessão. Ele tem dois campos separados por ponto:
 
@@ -78,7 +84,11 @@ Use a nova sequência **binária** produzida pela ferramenta, inclusive os bytes
 
 Baixe o PNG do permit BLUE e extraia os bytes após `IEND` com o mesmo procedimento usado no RED. Guarde o permit junto da identificação do lado a que pertence. O texto integral das provas não aparece neste guia.
 
-## Camp Blue: SQLi e referência do permit
+Resposta: `THM{pea...}`
+
+## Tarefa 1, pergunta 4 - Camp Blue permit flag
+
+### Camp Blue: SQLi e referência do permit
 
 O permit BLUE abre o RoutePlanner em `:9200`. Leia `/docs`. `POST /routes/upload` aceita rotas GPX; um agregador processa os nomes dos waypoints a cada 30 segundos. O campo `<name>` é interpolado em uma consulta SQLite. Uma aspa isolada resulta em `failed`, enquanto uma condição booleana terminada com `-- ` aparece em `/summary` como `indexed` (verdadeira) ou `no match` (falsa):
 
@@ -110,9 +120,13 @@ mac = hmac.new(bytes.fromhex("<CHAVE_DE_MIRA_HEX>"),
 print(solution, mac)
 ```
 
-Envie `solution` e `mac` por formulário a `POST /aim/publish`; siga a URL do boletim retornado e baixe `/reference`. Extraia a cauda do PNG após `IEND` para obter o permit do Camp Blue. Resgate-o no Permit Office a partir do **IP BLUE**.
+Envie `solution` e `mac` por formulário a `POST /aim/publish`; siga a URL do boletim retornado e baixe `/reference`. Extraia a cauda do PNG após `IEND` para obter o permit do Camp Blue. Resgate-o no Permit Office a partir do **IP BLUE**. A chave de mira necessária para esta última etapa vem do Camp Red na pergunta 3, que pode ser resolvida em paralelo pelo parceiro.
 
-## Camp Red: protocolo MST1 e matrícula
+Resposta: `THM{pea...}`
+
+## Tarefa 1, pergunta 3 - Camp Red permit flag
+
+### Camp Red: protocolo MST1 e matrícula
 
 O permit RED abre o coletor de sensores em `:9100` e a porta administrativa em `:9101`. O banner do coletor fornece bytes para baixar a nota do protocolo e uma captura PCAP. A nota descreve um cabeçalho de 12 bytes, big endian: `MST1`, operação, flags, comprimento do payload, contagem de amostras e serial da estação. A captura mostra amostras de oito bytes: serial (`u16`), canal (`u16`) e valor (`i32`).
 
@@ -132,7 +146,11 @@ print(f"ENROLL {serial} {token}")
 
 Envie `ENROLL` por uma conexão TCP a `:9101`, aguarde `OK` e envie `DIAG` na mesma conexão. O diagnóstico entrega um PNG em Base64. Decodifique-o e extraia a cauda após `IEND` para obter o permit do Camp Red. Resgate-o no Permit Office a partir do **IP RED**.
 
-## High Camp Blue: chave de assinatura e manutenção
+Resposta: `THM{pea...}`
+
+## Tarefa 1, pergunta 6 - High Camp Blue flag (engineer-blue)
+
+### High Camp Blue: chave de assinatura e manutenção
 
 O permit L2 BLUE abre SSH em `:2202` para o usuário inicial informado pelo Permit Office. Leia `~/NOTES.txt` e `/opt/blue-archive/doc/maintctl.7`. O binário antigo `/opt/blue-archive/bin/cfg-sign` contém a chave `cfg-sign/v2`, necessária no caminho RED. Copie-o para a Kali e examine a rotina que monta os 32 bytes: na versão analisada, ela parte do `u32` em `0x4010` combinado por XOR com `0x2709dff9`; a cada byte atualiza um LCG por `v = v * 0x19660d + 0x3c6ef35f` (módulo `2^32`) e aplica XOR entre `rodata[0x2280+i]`, `i*0x3b` e `v>>24`. Confira offsets na sua cópia e valide a chave reconstruída com `cfg-sign --verify` antes de enviá-la ao parceiro. O caminho BLUE, por sua vez, precisa da chave `maint-op/v1` do repositório RED para assinar um pedido ao socket de manutenção.
 
@@ -145,9 +163,13 @@ cc -O2 -Wall -Wextra -o /tmp/sq7_maint_pid_race sq7_maint_pid_race.c -lcrypto
 /tmp/sq7_maint_pid_race '<64_HEX_DA_CHAVE_MAINT_OP>'
 ```
 
-Inicie o programa antes da próxima criação do helper e confirme no retorno `MATCH` que `MAINT-RUN` foi aceito. Então acesse `engineer-blue` com a chave privada correspondente à pública instalada e procure o PNG da prova. A flag completa permanece fora deste guia.
+Inicie o programa antes da próxima criação do helper e confirme no retorno `MATCH` que `MAINT-RUN` foi aceito. Então acesse `engineer-blue` com a chave privada correspondente à pública instalada e procure o PNG da prova. A chave `maint-op/v1` necessária nesta etapa vem do High Camp Red na pergunta 5; avance em dupla ou retome esta etapa depois de recuperá-la. A flag completa permanece fora deste guia.
 
-## High Camp Red: cache de template por symlink
+Resposta: `THM{pea...}`
+
+## Tarefa 1, pergunta 5 - High Camp Red flag (engineer-red)
+
+### High Camp Red: cache de template por symlink
 
 O permit L2 RED abre SSH em `:2201` para o usuário inicial informado pelo Permit Office. Em `/opt/red-operator-kit/maint-tools.git`, há um *pack* Git órfão sem índice. Copie-o para uma pasta temporária e use `git index-pack` para recuperar os objetos; um commit antigo contém `keys/maint-op.key`. Entregue os 32 bytes dessa chave ao caminho BLUE.
 
@@ -159,7 +181,11 @@ Para chegar a `engineer-red`, use a chave `cfg-sign/v2` recebida do BLUE. O dire
 
 Rode `sensorctl --import /tmp/<bundle>` na conta inicial. O binário SUID escreve o cache `.norm` seguindo o symlink, o que instala sua chave pública no `authorized_keys` de `engineer-red`. Entre via SSH com sua chave privada, leia o PNG no diretório pessoal da conta e extraia a cauda depois de `IEND` para obter a flag de High Camp RED. Remova o template e o symlink temporários após a leitura.
 
-## Cume
+Resposta: `THM{pea...}`
+
+## Tarefa 1, pergunta 7 - Summit flag
+
+### Cume
 
 Depois de obter `engineer-red` e `engineer-blue`, analise o serviço Key Lock **na própria máquina High Camp**. As duas contas compartilham `/tmp` e o relógio `time.monotonic_ns()` do host. O slot RED atende em `127.0.0.1:9400`; o BLUE, em `127.0.0.1:9401`. Transfira os quatro scripts [scheduler](scripts/sq7_keylock_schedule.py), [TURN e leitura do vazamento](scripts/sq7_keylock_turn.py), [NOTE BLUE](scripts/sq7_keylock_blue_note.py) e [ABORT final RED](scripts/sq7_keylock_final_abort.py) para um diretório acessível por ambas as contas, preservando a subpasta `scripts/`. Todos os comandos abaixo rodam **no High Camp**, em sessões SSH distintas, a partir do diretório pai de `scripts/`. Antes de cada rodada, remova somente o arquivo de deadline daquela rodada, inicie os processos, espere **todos** imprimirem `ARMED` e então publique o deadline. Os exemplos usam 6 segundos de preparo:
 
@@ -250,19 +276,9 @@ printf 'id\ntail -c 120 /root/flag5.png | strings\n' | \
   engineer-red@<HOST_HIGH_CAMP> '/usr/local/bin/beacon-release'
 ```
 
-Na sala, as perguntas aparecem na ordem: base RED, base BLUE, Camp Red, Camp Blue, High Camp Red, High Camp Blue e cume.
+A cauda de `/root/flag5.png` contém a prova do cume.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | RED path's base permit flag | `THM{pea...}` |
-| 1 | 2 | BLUE path's base permit flag | `THM{pea...}` |
-| 1 | 3 | Camp Red permit flag | `THM{pea...}` |
-| 1 | 4 | Camp Blue permit flag | `THM{pea...}` |
-| 1 | 5 | High Camp Red flag (engineer-red) | `THM{pea...}` |
-| 1 | 6 | High Camp Blue flag (engineer-blue) | `THM{pea...}` |
-| 1 | 7 | Summit flag | `THM{pea...}` |
+Resposta: `THM{pea...}`
 
 ## Arquivos auxiliares
 

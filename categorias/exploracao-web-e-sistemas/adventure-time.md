@@ -2,31 +2,39 @@
 
 Sala: [Adventure Time](https://tryhackme.com/room/adventuretime) · Categoria: Challenge
 
-## Entrada e primeira conta
+## Preparação
 
-1. Inicie a Lab Machine e enumere todas as portas. Baixe as imagens do FTP e examine metadados com `exiftool`. Inspecione o site HTTPS e seus caminhos recursivamente; as pistas complementam as imagens.
-2. Conecte-se ao serviço de perguntas na porta `31337` e resolva a primeira palavra mágica a partir das pistas coletadas. O serviço revela a conta e senha iniciais de SSH. Entre na máquina e leia a primeira flag no diretório do usuário.
+Inicie a Lab Machine e enumere os serviços com `nmap -Pn -sC -sV -p- <IP>`. Baixe as imagens disponíveis no FTP, examine seus metadados com `exiftool` e inspecione o site HTTPS e seus caminhos. Anote as pistas antes de responder ao serviço na porta `31337` com `nc <IP> 31337`.
 
-## Pistas entre usuários
+### Pergunta 1 - Content of flag1
 
-3. Examine o arquivo `mbox` da primeira conta. Ele aponta para uma mensagem e um desafio de cifra. Localize o arquivo mencionado e resolva a palavra cifrada para receber a senha de `marceline`. Use `su` e leia a segunda flag.
-4. Na casa de `marceline`, o arquivo de segredo parece binário, mas usa a linguagem esotérica **Spoon**. Decodifique a sequência e envie a nova palavra mágica ao serviço da porta `31337`. Ele fornece a senha de `peppermint-butler`; entre nessa conta e leia a terceira flag.
-5. Encontre `butler-1.jpg` e as duas pistas de senha em arquivos de texto pertencentes a `peppermint-butler`. Use a primeira senha no `steghide` para extrair um ZIP da imagem e a segunda para abrir o ZIP. O diário resultante contém um padrão parcial da senha de `gunter`. Monte uma lista curta de palavras que completam o padrão e teste apenas essa conta no SSH; depois leia a quarta flag.
+Combine as pistas do FTP, dos metadados e do site para determinar a primeira palavra mágica. Envie-a ao serviço `31337`; ele devolve a conta e a senha iniciais. Entre com `ssh <USUARIO>@<IP>`, liste os arquivos da casa com `ls -la ~` e leia o arquivo de flag indicado ali com `cat <ARQUIVO_FLAG1>`. Transcreva o conteúdo integral, inclusive a pontuação.
 
-## Código de BMO
+Resposta: `try...`
 
-6. Enumere arquivos SUID e versões. O Exim 4.90_1 é a pista de elevação; confira sua configuração local e o serviço SMTP vinculado a `127.0.0.1:60000`. Estude a CVE-2019-10149 e adapte a prova de conceito à porta observada antes de executá-la no laboratório.
-7. Com privilégio de root, procure o arquivo referente ao projeto BMO e leia o código de reinicialização pedido na quinta pergunta. Encerre a máquina e elimine os arquivos temporários de esteganografia e listas de senha.
+### Pergunta 2 - Content of flag2
 
-## Perguntas e respostas mascaradas
+Na primeira conta, leia `mbox` e localize a mensagem e o arquivo cifrado que ela menciona. Resolva a palavra cifrada conforme a pista, apresente-a ao serviço `31337` para obter a senha de `marceline` e execute `su - marceline`. Liste a casa dessa usuária e leia sua flag com `cat <ARQUIVO_FLAG2>`; confirme que a mudança de usuário ocorreu com `whoami`.
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | Content of flag1 | `try...` |
-| - | 2 | Content of flag2 | `try...` |
-| - | 3 | Content of flag3 | `try...` |
-| - | 4 | Content of flag4 | `try...` |
-| - | 5 | Content of flag5 | `try...` |
+Resposta: `try...`
+
+### Pergunta 3 - Content of flag3
+
+Na casa de `marceline`, examine o arquivo de segredo com `file` e `cat`. A sequência é escrita na linguagem esotérica **Spoon**; decodifique-a para obter a próxima palavra mágica. Envie essa palavra a `nc <IP> 31337`, use a senha retornada para entrar como `peppermint-butler` e leia a flag dessa conta. Confira a identidade com `whoami` antes de copiar o valor.
+
+Resposta: `try...`
+
+### Pergunta 4 - Content of flag4
+
+Localize `butler-1.jpg` e as duas pistas de senha nos arquivos de `peppermint-butler`. Use `steghide extract -sf butler-1.jpg` com a primeira senha, examine o ZIP extraído com `unzip -l <ARQUIVO>.zip` e abra-o com a segunda senha. O diário contém um padrão parcial para a senha de `gunter`: monte uma lista curta de candidatos coerentes com esse padrão e teste somente essa conta. Após entrar no SSH de `gunter`, localize e leia a quarta flag.
+
+Resposta: `try...`
+
+### Pergunta 5 - Content of flag5
+
+Na conta de `gunter`, enumere binários SUID com `find / -perm -4000 -type f 2>/dev/null` e verifique `exim -bV`. A versão Exim 4.90_1 e o SMTP local em `127.0.0.1:60000` apontam à CVE-2019-10149; adapte uma prova de conceito à porta observada e confirme `id` após executá-la no laboratório. Com acesso root, procure o arquivo do projeto BMO (`find / -iname '*bmo*' 2>/dev/null`) e leia nele o código de reinicialização pedido como quinta resposta. Encerre a máquina e apague os arquivos temporários de esteganografia e a lista de candidatos.
+
+Resposta: `try...`
 
 ## Arquivos auxiliares
 

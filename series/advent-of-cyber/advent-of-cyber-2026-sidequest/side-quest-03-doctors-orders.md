@@ -4,7 +4,7 @@ Este guia acompanha a sala [SQ3: Doctor's Orders](https://tryhackme.com/room/sq3
 
 Use uma máquina Linux conectada à VPN do TryHackMe ou a AttackBox. A máquina própria ajuda a manter os scripts, os arquivos e o histórico entre sessões. Substitua os endereços dos exemplos pelos da sua instância. Os comandos abaixo são destinados à Lab Machine desta sala.
 
-## 1. Reconhecer os serviços
+## Preparação - reconhecer os serviços
 
 Inicie a Lab Machine e copie o IP mostrado pela sala. Na máquina de ataque:
 
@@ -24,7 +24,9 @@ python3 -m venv .venv
 python -m pip install requests pydicom pynetdicom
 ```
 
-## 2. Seguir as pistas até o AE Title
+## Tarefa 1, pergunta 1 - What is the AE title?
+
+### Seguir as pistas até o AE Title
 
 Pesquise `clinic` no Town Cryer. A postagem que menciona a clínica leva ao perfil `RidgeRunner_84`. O perfil cita `cherry pie` e a reutilização do mesmo nome de usuário. Outra discussão do Town Cryer, em `/towncryer/thread/7`, explica o padrão de senha: uma palavra das postagens seguida de um ano. O Handle Hunter confirma a presença do mesmo identificador em mais de um serviço.
 
@@ -59,9 +61,13 @@ export CALLING_AE='VALOR_DO_CALLING_AE_TITLE_DA_FOTO'
 echoscu -v -aec "$CALLED_AE" "$TARGET" 11112
 ```
 
-Uma associação aceita e um C-ECHO bem-sucedido confirmam que o título corresponde ao serviço. A foto mostra também um endereço de configuração, mas use o IP da **Lab Machine** e a porta DICOM descoberta na instância atual. Insira o **Called AE Title** na primeira pergunta.
+Uma associação aceita e um C-ECHO bem-sucedido confirmam que o título corresponde ao serviço. A foto mostra também um endereço de configuração, mas use o IP da **Lab Machine** e a porta DICOM descoberta na instância atual. O **Called AE Title** é a primeira resposta.
 
-## 3. Enviar uma imagem DICOM e obter a prova do usuário
+Resposta: `CCP...`
+
+## Tarefa 1, pergunta 2 - What is the user.txt flag?
+
+### Enviar uma imagem DICOM e obter a prova do usuário
 
 O serviço aceita imagens por C-STORE. O [script de envio DICOM](scripts/sq3_dicom_store.py), adaptado do teste usado nesta sala, cria uma imagem *Secondary Capture* de um pixel e permite definir `InstitutionName`. Clone este repositório e entre no diretório deste guia, ou baixe o script e ajuste o caminho usado nos comandos.
 
@@ -124,9 +130,13 @@ python scripts/sq3_dicom_store.py \
   --institution "$INSTITUTION"
 ```
 
-O C-STORE deve retornar `0x0000`. O receptor mostra `uid=... (orthanc)` e o conteúdo de `user.txt`. Use a prova recebida na segunda pergunta. Se o C-STORE funcionar, mas não houver retorno, confira se o alvo alcança `CALLBACK_IP` nas portas `9998` e `9999`, se os dois servidores estão ativos e se o arquivo `s` está no diretório servido.
+O C-STORE deve retornar `0x0000`. O receptor mostra `uid=... (orthanc)` e o conteúdo de `user.txt`, que resolve a segunda pergunta. Se o C-STORE funcionar, mas não houver retorno, confira se o alvo alcança `CALLBACK_IP` nas portas `9998` e `9999`, se os dois servidores estão ativos e se o arquivo `s` está no diretório servido.
 
-## 4. Explorar o backup e obter a prova de administrador
+Resposta: `THM{th1...}`
+
+## Tarefa 1, pergunta 3 - What is the root.txt flag?
+
+### Explorar o backup e obter a prova de administrador
 
 Com execução como `orthanc`, consulte a configuração da tarefa e as permissões do diretório de arquivamento. Troque temporariamente o conteúdo de `s` por este script de enumeração e envie outra imagem com o mesmo comando DICOM:
 
@@ -161,9 +171,11 @@ touch -- '--checkpoint=1' '--checkpoint-action=exec=sh payload.sh'
 EOF
 ```
 
-Envie outra imagem DICOM com o comando da seção 3. Aguarde a próxima execução da tarefa (até cinco minutos). O receptor deve mostrar `uid=0(root)` junto ao conteúdo de `root.txt`. Insira essa prova na terceira pergunta.
+Envie outra imagem DICOM com o comando da pergunta 2. Aguarde a próxima execução da tarefa (até cinco minutos). O receptor deve mostrar `uid=0(root)` junto ao conteúdo de `root.txt`, que resolve a terceira pergunta.
 
-## 5. Remover os arquivos temporários
+Resposta: `THM{d4s...}`
+
+## Encerramento - remover os arquivos temporários
 
 Depois de confirmar as três respostas, use o mesmo método de C-STORE para retirar apenas os arquivos criados no diretório do laboratório:
 
@@ -177,14 +189,6 @@ EOF
 ```
 
 Envie uma última imagem com o comando DICOM da seção 3. Encerre os servidores locais e a Lab Machine quando não precisar mais deles.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the AE title? | `CCP...` |
-| 1 | 2 | What is the user.txt flag? | `THM{th1...}` |
-| 1 | 3 | What is the root.txt flag? | `THM{d4s...}` |
 
 ## Arquivos auxiliares
 

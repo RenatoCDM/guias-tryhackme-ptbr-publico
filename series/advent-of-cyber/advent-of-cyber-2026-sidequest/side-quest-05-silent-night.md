@@ -4,7 +4,9 @@ Guia da sala [SQ5: Silent Night](https://tryhackme.com/room/sq5-silent-night-h2r
 
 Use a AttackBox ou uma máquina Kali conectada à VPN do TryHackMe. A máquina própria é conveniente para manter os arquivos e o histórico dos comandos. A VM Windows da sala fornece as ferramentas e os dois artefatos originais. O script [sq5_recover.py](scripts/sq5_recover.py) automatiza as etapas de reconstrução depois que você extrair o dump do processo e copiar a captura.
 
-## 1. Obter os artefatos da VM
+## Tarefa 1, pergunta 1 - What is the flag?
+
+### Obter os artefatos da VM
 
 Inicie a Lab Machine e copie o endereço IP mostrado na página. As credenciais RDP aparecem na própria sala. Prepare uma pasta na Kali e conecte-se, compartilhando essa pasta com a VM:
 
@@ -27,7 +29,7 @@ Copy-Item -LiteralPath "$evidence\capture.pcapng" `
 
 O dump `memory.mem` tem vários gigabytes. Não é preciso transferi-lo inteiro: use o Volatility instalado em `C:\Users\Administrator\Desktop\tools\volatility3-2.28.2` para extrair somente a memória do processo pertinente.
 
-## 2. Identificar o programa e a DLL carregada
+### Identificar o programa e a DLL carregada
 
 Na VM, execute:
 
@@ -64,7 +66,7 @@ strings -a -el "pid.$pidDepot.dmp" | grep 'DepotToken'
 
 O script localiza a imagem PE da `VERSION.dll` dentro do dump. Se quiser acompanhar manualmente, procure a assinatura `MZ` anterior à cadeia UTF-16LE `\StringFileInfo\040904b0\DepotToken`, confirme a assinatura `PE\0\0` no deslocamento indicado pelo cabeçalho e abra a DLL reconstruída em um desmontador. A função `VerQueryValueW` dessa DLL procura `DepotToken`. Quando o campo não existe, lê `DEPOT_SESSION` e aplica XOR a 23 bytes de `.rdata`, repetindo os bytes da sessão como chave. O resultado é a primeira parte da prova.
 
-## 3. Localizar e decifrar a conexão TLS
+### Localizar e decifrar a conexão TLS
 
 Na Kali, filtre os nomes SNI da captura:
 
@@ -94,15 +96,11 @@ python3 sq5_recover.py "pid.$pidDepot.dmp" capture.pcapng
 
 Copie o [script](scripts/sq5_recover.py) para o diretório de trabalho antes de executá-lo. Ele procura o certificado pelo nome `silent-night.thm`, fatora o módulo, reconstrói o segredo TLS e lê a resposta HTTP. Os arquivos de chave são temporários e não precisam ser copiados para o repositório.
 
-## 4. Abrir o manifesto e formar a prova
+### Abrir o manifesto e formar a prova
 
-Depois da decifração TLS, a requisição é `GET /manifest/latest`. A resposta é JSON com os campos `cipher`, `key`, `encoding` e `sealed`. Eles indicam RC4, a chave chamada `depot token`, e dados codificados em hexadecimal. O `DepotToken` obtido na etapa 2 é a chave RC4: decodifique `sealed` de hex para bytes, aplique RC4 e concatene o texto resultante à primeira parte. O script imprime a prova reconstruída para você inserir na única pergunta da sala.
+Depois da decifração TLS, a requisição é `GET /manifest/latest`. A resposta é JSON com os campos `cipher`, `key`, `encoding` e `sealed`. Eles indicam RC4, a chave chamada `depot token`, e dados codificados em hexadecimal. O `DepotToken` obtido na etapa de DLL é a chave RC4: decodifique `sealed` de hex para bytes, aplique RC4 e concatene o texto resultante à primeira parte. O script imprime a prova reconstruída que resolve a pergunta.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | `THM{Th3...}` |
+Resposta: `THM{Th3...}`
 
 ## Arquivos auxiliares
 

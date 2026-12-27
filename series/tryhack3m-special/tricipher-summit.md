@@ -2,7 +2,7 @@
 
 Sala: [TryHack3M: TriCipher Summit](https://tryhackme.com/room/tryhack3mencryptionchallenge)
 
-Esta sala reúne três desafios no mesmo laboratório. Inicie a **Lab Machine**, espere os serviços terminarem de subir e use a AttackBox ou uma máquina conectada à VPN. Todas as URLs abaixo usam o IP da sua instância:
+Esta sala reúne três desafios no mesmo laboratório. Inicie a **Lab Machine**, espere os serviços terminarem de subir e use a Kali local conectada à VPN. Todas as URLs abaixo usam o IP da sua instância:
 
 ```bash
 export IP=<IP_DA_SALA>
@@ -11,7 +11,7 @@ nmap -Pn -sT -sV -p22,443,5000,8000,3000,8545 "$IP"
 
 As portas 443 e 8000 servem um repositório de objetos compatível com S3; a 5000 mostra a página de login. A aplicação carrega seu código de login de `https://cdn.tryhackm3.loc/libraries/form-submit.js`. O nome de host pode ser associado ao IP com `/etc/hosts` ou `curl --resolve`.
 
-## Prova 1: cadeia de suprimentos do login
+## Tarefa 1, pergunta 1 - What is Flag 1?
 
 Enumere o bucket e leia os dois arquivos JavaScript. Em `form-submit.js`, localize a criação da variável `rawdata`: ela contém o usuário e a senha **antes** de serem cifrados para envio ao servidor. O bucket permite a substituição anônima desse arquivo, então é possível acrescentar uma requisição que grave o valor em um arquivo recuperável no próprio bucket.
 
@@ -41,7 +41,9 @@ curl -s "http://$IP:8000/libraries/creds.txt"
 
 Com as credenciais capturadas, examine a lógica de `form-submit.js`: ela gera uma chave AES de 16 bytes, transforma seu Base64 com ROT13 para compor `mac`, cifra `username=...&password=...` com AES-CBC e IV fixo, e assina o mesmo texto com a chave RSA privada **incluída no próprio JavaScript**. Reproduza esse POST em `/login` ou faça o login no navegador. Decodifique o valor Base64 de `result=` retornado pela API. A resposta traz a primeira flag e aponta a etapa seguinte.
 
-## Prova 2: analisar o OTP
+Resposta: `THM{the...}`
+
+## Tarefa 1, pergunta 2 - What is Flag 2?
 
 Abra `https://<IP_DA_SALA>:5000/supersecretotp` e leia `static/form-submit2.js`. A rotina usa o mesmo esquema criptográfico, agora sobre o texto `otp=<VALOR>`. O segredo RSA já está exposto e a chave AES vai dentro de `mac`; por isso você pode montar uma requisição válida sem depender do formulário.
 
@@ -58,7 +60,11 @@ python3 scripts/tricipher_otp.py "$IP" 0000
 python3 scripts/tricipher_otp.py "$IP" <OTP_REVELADO>
 ```
 
-## Prova 3: tomar o controle do contrato
+O resultado decodificado da segunda chamada mostra a flag após o OTP correto.
+
+Resposta: `THM{Cus...}`
+
+## Tarefa 1, pergunta 3 - What is Flag 3?
 
 Após o OTP correto, a porta 3000 abre o desafio de blockchain. Consulte `/challenge` para obter endereço do contrato, carteira e chave privada **temporária do laboratório**, além do endereço RPC. Não publique a chave. Consulte `/challenge/source` e decodifique o texto Base64 para ler o contrato Solidity:
 
@@ -76,6 +82,10 @@ O script [tricipher_contract.py](scripts/tricipher_contract.py) executa e confer
 python3 scripts/tricipher_contract.py "$IP"
 ```
 
+O script confirma `isSolved()` e lê a terceira resposta em `/challenge/solve`.
+
+Resposta: `THM{emp...}`
+
 ## Limpeza
 
 Restaure o JavaScript original e remova o arquivo temporário de credenciais. Em seguida, encerre a Lab Machine:
@@ -85,14 +95,6 @@ curl -s -X PUT --data-binary @form-submit.original.js \
   "http://$IP:8000/libraries/form-submit.js"
 curl -s -X DELETE "http://$IP:8000/libraries/creds.txt"
 ```
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is Flag 1? | `THM{the...}` |
-| 1 | 2 | What is Flag 2? | `THM{Cus...}` |
-| 1 | 3 | What is Flag 3? | `THM{emp...}` |
 
 ## Arquivos auxiliares
 

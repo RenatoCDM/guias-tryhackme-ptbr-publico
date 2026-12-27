@@ -1,31 +1,32 @@
 # Azure: Eyes Wide Shut
 
-Este guia resolve a sala [Azure: Eyes Wide Shut](https://tryhackme.com/room/eyeswideshut) do path Defending Azure. O objetivo é descobrir como uma VM exposta permite usar sua identidade gerenciada para acessar um segredo no Azure Key Vault.
+Este guia acompanha [Azure: Eyes Wide Shut](https://tryhackme.com/room/eyeswideshut), do path Defending Azure. A investigação usa uma VM exposta, sua identidade gerenciada e um segredo do Azure Key Vault. Use a máquina Linux própria para SSH; os endereços e credenciais temporários aparecem na sua instância. O acesso ao portal e à VM pública não depende da VPN do TryHackMe.
 
-Você pode usar uma máquina Linux própria ou a AttackBox para o acesso SSH. A máquina própria é recomendada quando você quer conservar o histórico e os arquivos depois da sessão; a AttackBox também funciona. O acesso ao portal Azure e à VM pública deste exercício não depende da VPN do TryHackMe.
+## Tarefa 1, pergunta 1 - I have initiated the challenge deployment.
 
-## 1. Iniciar o laboratório e localizar a VM
+Em **Cloud Details**, selecione **Join Lab** e, em **Actions**, clique em **Deploy Lab**. Aguarde o estado `success` antes de marcar a pergunta. A aba **Credentials** apresenta o usuário e a **Temporary Access Pass** do portal. Não é preciso criar uma conta pessoal.
 
-Na tarefa 1, abra **Cloud Details**, selecione **Join Lab** e, em **Actions**, clique em **Deploy Lab**. Aguarde o estado `success`. Na aba **Credentials**, copie o usuário e a **Temporary Access Pass**. Abra o [portal Azure](https://portal.azure.com/) e entre com esses dados temporários. Não é necessário criar uma conta pessoal.
+Resposta: sem entrada; clique em **Check**.
 
-Em **All resources**, identifique a VM `LinuxVM` e seu endereço IP público. Se a lista não mostrar todos os recursos, o reconhecimento poderá continuar dentro da própria VM, depois de obter o token da identidade gerenciada. Abra a VM e consulte **Connect** para confirmar o usuário SSH, normalmente `azureuser`.
+## Preparação para as demais perguntas
 
-A tarefa 4 fornece uma senha obtida durante o reconhecimento. Use essa senha **somente** no prompt SSH da VM indicada pela sua instância:
+Entre no [portal Azure](https://portal.azure.com/) com os dados temporários. Em **All resources**, identifique a VM `LinuxVM` e seu IP público. Se a lista não mostrar todos os recursos, continue o reconhecimento dentro da VM. Abra **Connect** para confirmar o usuário SSH, normalmente `azureuser`. A tarefa 4 fornece uma senha obtida durante o reconhecimento; use-a somente na VM indicada pela sala.
 
 ```bash
 ssh azureuser@<IP_PUBLICO_DA_LINUXVM>
-```
-
-Confirme que está na VM do Azure e observe a identidade do usuário:
-
-```bash
 hostname
 id
 ```
 
-## 2. Reconhecer a identidade gerenciada
+## Tarefa 2, pergunta 1 - What type of managed identity's life cycle is independent from the resource?
 
-O endereço `169.254.169.254` oferece o serviço de metadados da instância (IMDS) dentro da VM. Peça os metadados da instância e um token para o Azure Resource Manager:
+No portal, abra a página **Identity** da VM e compare os dois tipos de identidade gerenciada. A identidade de sistema nasce e desaparece com o recurso; a identidade atribuída pelo usuário é um recurso Azure separado e pode continuar existindo após a remoção da VM. Responda com o nome desse segundo tipo, em inglês.
+
+Resposta: `Use...`
+
+## Tarefa 3, pergunta 1 - Where can the attackers obtain a token of managed identity if a resource is compromised?
+
+Dentro da VM, consulte o endereço de metadados `169.254.169.254`. O cabeçalho `Metadata: true` é exigido. A primeira consulta revela os metadados da instância; a segunda confirma que o serviço fornece um token da identidade gerenciada para o Azure Resource Manager, sem imprimir o token:
 
 ```bash
 curl -s -H 'Metadata: true' \
@@ -37,38 +38,35 @@ curl -s -H 'Metadata: true' \
   | python3 -c 'import json,sys; j=json.load(sys.stdin); print("Token recebido:", bool(j.get("access_token")))'
 ```
 
-O token é uma credencial da identidade da VM. Não o cole em páginas públicas nem o inclua no guia. No laboratório, a identidade possui privilégios excessivos no grupo de recursos. O Azure Resource Manager lista um Key Vault da mesma instância, embora ele possa não aparecer no inventário exibido para o usuário temporário do portal.
+O nome por extenso do serviço de metadados é a resposta. Não acrescente a sigla entre parênteses.
 
-Na pergunta da tarefa 3, informe apenas o nome por extenso do serviço de metadados, sem acrescentar a sigla entre parênteses.
+Resposta: `Ins...`
 
-## 3. Acessar o segredo e desfazer a permissão
+## Tarefa 4, pergunta 1 - Which misconfiguration did you abuse?
 
-O Key Vault da sala usa autorização por Azure RBAC. A função `Owner` da identidade da VM permite gerenciar atribuições de funções, mas não permite ler segredos diretamente. Uma consulta inicial à API de segredos retorna `403 Forbidden`. Para demonstrar o impacto, atribua temporariamente **Key Vault Secrets User** à própria identidade, restrito ao Key Vault do laboratório. Leia o segredo e remova imediatamente a atribuição.
+Use o token da VM para listar recursos e atribuições de função no grupo de recursos. O Azure Resource Manager revela um Key Vault da mesma instância, embora ele possa não aparecer no inventário do usuário temporário do portal. Compare a identidade da VM, o escopo e a função em **Access control (IAM)**. A função `Owner` permite gerenciar atribuições, mas uma leitura inicial do segredo retorna `403 Forbidden`: a identidade não possui acesso direto a segredos.
 
-O [script criado para esta sala](scripts/eyes_wide_shut.py) faz as consultas com Python 3 e usa `finally` para remover a atribuição mesmo se a leitura falhar. Ele descobre o grupo de recursos pelos metadados da VM e encontra o Key Vault pelo Azure Resource Manager. Na máquina Linux que contém o clone do repositório, envie o script à VM do desafio:
+A possibilidade de a própria identidade ampliar sua permissão no Key Vault demonstra a configuração inadequada. Descreva-a em inglês com o plural usado pela pergunta, a partir da evidência da função e da tentativa inicial negada.
+
+Resposta: `Ove...`
+
+## Tarefa 4, pergunta 2 - What is the flag?
+
+Para comprovar o impacto, atribua temporariamente **Key Vault Secrets User** à identidade da VM, restrita ao Key Vault do laboratório; leia o segredo `flag` e remova a atribuição em seguida. O [script da sala](scripts/eyes_wide_shut.py) descobre o grupo de recursos nos metadados, encontra o Key Vault pelo ARM, faz a atribuição, aguarda sua propagação, lê o segredo e usa `finally` para remover a permissão mesmo se ocorrer erro.
+
+Na máquina com o clone do repositório, envie o script à VM e execute-o pela sessão SSH:
 
 ```bash
 scp series/defending-azure/scripts/eyes_wide_shut.py \
   azureuser@<IP_PUBLICO_DA_LINUXVM>:/tmp/eyes_wide_shut.py
-
 ssh azureuser@<IP_PUBLICO_DA_LINUXVM>
 python3 /tmp/eyes_wide_shut.py
 ```
 
-Se estiver usando apenas o navegador e o terminal da AttackBox, você também pode copiar o conteúdo do script para `/tmp/eyes_wide_shut.py` na VM via um editor de texto. O script mostra o nome do Key Vault, o estado das tentativas durante a propagação da função e o valor do segredo chamado `flag`. Ao final, deve mostrar `Atribuição removida`. Caso a leitura não seja liberada imediatamente, a rotina aguarda e tenta novamente. Execute esta etapa somente na instância da sala.
+Confira na saída o valor do segredo e a mensagem `Atribuição removida`. Se a leitura não for liberada imediatamente, o script aguarda e tenta novamente. Envie somente o valor do segredo à sala e termine em **Cloud Details > Leave Lab**.
 
-O resultado da exploração é uma identidade gerenciada com permissões excessivas. A resposta da primeira pergunta da tarefa 4 descreve essa configuração em inglês e usa o plural para as identidades. A segunda é o valor do segredo `flag`. Depois de conferir as duas respostas na sala, encerre o laboratório em **Cloud Details > Leave Lab**.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | I have initiated the challenge deployment. | Sem resposta (Check) |
-| 2 | 1 | What type of managed identity's life cycle is independent from the resource? | `Use...` |
-| 3 | 1 | Where can the attackers obtain a token of managed identity if a resource is compromised? | `Ins...` |
-| 4 | 1 | Which misconfiguration did you abuse? | `Ove...` |
-| 4 | 2 | What is the flag? | `THM{323...}` |
+Resposta: `THM{323...}`
 
 ## Arquivos auxiliares
 
-- [eyes_wide_shut.py](scripts/eyes_wide_shut.py) - Automatiza as consultas Azure da investigação.
+- [eyes_wide_shut.py](scripts/eyes_wide_shut.py) - consulta a identidade e o Key Vault, lê o segredo e remove a atribuição temporária.

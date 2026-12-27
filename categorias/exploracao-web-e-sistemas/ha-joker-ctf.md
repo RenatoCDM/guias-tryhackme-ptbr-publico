@@ -38,30 +38,127 @@ Verifique imagens disponíveis com `lxc image list`. Se houver uma imagem apropr
 
 Envie as respostas individualmente na sala e encerre a Lab Machine após a confirmação de 100%.
 
-## Perguntas e respostas mascaradas
+## Conferência das perguntas
 
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | 1 - Enumerar serviços | Sem resposta; clique em **Check** |
-| - | 2 | 2 - Versão do Apache | `2.4...` |
-| - | 3 | 3 - Porta sem autenticação | `...` |
-| - | 4 | 4 - Arquivo secreto | `sec...` |
-| - | 5 | 5 - Arquivo com informação do backend | `php...` |
-| - | 6 | 6 - Usuário no diálogo | `jok...` |
-| - | 7 | 7 - Porta com Basic Authentication | `80...` |
-| - | 8 | 8 - Senha do Basic Authentication | `han...` |
-| - | 9 | 9 - Diretório de administração | `/ad...` |
-| - | 10 | 10 - Arquivo de backup | `bac...` |
-| - | 11 | 11 - Senha do ZIP | `han...` |
-| - | 12 | 12 - Super Duper User | `adm...` |
-| - | 13 | 13 - Senha do Super Duper User | `abc...` |
-| - | 14 | 14 - Dono da shell | `www...` |
-| - | 15 | 15 - Grupo adicional | `l...` |
-| - | 16 | 16 - Criar shell TTY | Sem resposta; clique em **Check** |
-| - | 17 | 17 - Pesquisa sobre LXD | Sem resposta; clique em **Check** |
-| - | 18 | 18 - Pesquisar LXD e verificar imagens disponíveis | Sem resposta; clique em **Check** |
-| - | 19 | 19 - Montar raiz no contêiner | Sem resposta; clique em **Check** |
-| - | 20 | 20 - Arquivo em /root | `fin...` |
+### Pergunta 1 - Enumerar serviços
+
+Execute `nmap -Pn -sT -sV -p- <IP>` e confira os serviços identificados; esta etapa só pede confirmação.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 2 - Versão do Apache
+
+Leia a versão do Apache no Nmap e compare-a ao cabeçalho `Server` da página HTTP.
+
+Resposta: `2.4...`
+
+### Pergunta 3 - Porta sem autenticação
+
+Compare as duas portas HTTP com `curl -I`; registre a que permite abrir a página sem credenciais.
+
+Resposta: `8...`
+
+### Pergunta 4 - Arquivo secreto
+
+Na porta aberta, enumere arquivos comuns com `gobuster` e abra o texto de segredo encontrado. Copie o nome do arquivo, com extensão.
+
+Resposta: `sec...`
+
+### Pergunta 5 - Arquivo com informação do backend
+
+No mesmo servidor, localize a página PHP que mostra módulos e configuração do backend. Copie o nome do arquivo.
+
+Resposta: `php...`
+
+### Pergunta 6 - Usuário no diálogo
+
+Leia a conversa no arquivo de segredo. Anote a conta citada pelos interlocutores e use-a na tentativa de Basic Auth.
+
+Resposta: `jok...`
+
+### Pergunta 7 - Porta com Basic Authentication
+
+Consulte o cabeçalho da outra porta HTTP e confirme `WWW-Authenticate: Basic`. Copie seu número de porta.
+
+Resposta: `8...`
+
+### Pergunta 8 - Senha do Basic Authentication
+
+Execute Hydra para somente a conta do diálogo na porta Basic Auth e valide a senha entrando na página protegida.
+
+Resposta: `han...`
+
+### Pergunta 9 - Diretório de administração
+
+Com o Basic Auth, enumere os diretórios do CMS e abra a rota do painel de administração. Copie o caminho relativo.
+
+Resposta: `/ad...`
+
+### Pergunta 10 - Arquivo de backup
+
+Amplie a enumeração para `.zip` e baixe o arquivo de backup identificado na área protegida. Copie seu nome, com extensão.
+
+Resposta: `bac...`
+
+### Pergunta 11 - Senha do ZIP
+
+Execute `zip2john` e `john` conforme os comandos acima. Valide a frase encontrada abrindo o ZIP.
+
+Resposta: `han...`
+
+### Pergunta 12 - Super Duper User
+
+No SQL extraído do ZIP, localize a tabela de usuários do Joomla e copie o login da conta com privilégios máximos, não o nome de exibição.
+
+Resposta: `adm...`
+
+### Pergunta 13 - Senha do Super Duper User
+
+Extraia o hash bcrypt dessa conta, teste-o com John e valide a senha no painel Joomla.
+
+Resposta: `abc...`
+
+### Pergunta 14 - Dono da shell
+
+Após executar um comando pelo template PHP, rode `id` e copie o nome do usuário efetivo da shell web.
+
+Resposta: `www...`
+
+### Pergunta 15 - Grupo adicional
+
+Na mesma saída `id`, identifique o grupo extra que permite gerenciar contêineres.
+
+Resposta: `l...`
+
+### Pergunta 16 - Criar shell TTY
+
+Execute `python3 -c 'import pty; pty.spawn("/bin/bash")'` e confirme que a shell aceita comandos interativos.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 17 - Pesquisa sobre LXD
+
+Confira os grupos de `id` e a documentação do LXD para entender a montagem de diretórios do host em contêiner privilegiado.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 18 - Pesquisar LXD e verificar imagens disponíveis
+
+Execute `lxc image list` e anote uma imagem existente antes de criar o contêiner.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 19 - Montar raiz no contêiner
+
+Crie um contêiner privilegiado com a raiz do host mapeada em `/mnt` e confirme que `/mnt/root` contém os arquivos do host.
+
+Resposta: Sem resposta; clique em **Check**.
+
+### Pergunta 20 - Arquivo em /root
+
+Liste `/mnt/root` dentro do contêiner e copie somente o nome do arquivo pedido, com sua extensão.
+
+Resposta: `fin...`
 
 ## Arquivos auxiliares
 

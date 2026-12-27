@@ -2,7 +2,7 @@
 
 Este guia acompanha a sala [The Great Disappearing Act](https://tryhackme.com/room/sq1-aoc2025-FzPnrt2SAu), missão opcional do Advent of Cyber 2025. O objetivo é libertar Hopper de HopSec Asylum, obter três flags e verificar as três no terminal de saída. A chave de entrada fica na imagem descoberta pelo [desafio opcional do dia 1](../advent-of-cyber-2025/dia-01-linux-cli-shells-bells.md#desafio-opcional-chave-da-side-quest-1). Use uma máquina Linux própria conectada à VPN ou a AttackBox do TryHackMe. Recomendamos a máquina própria para conservar histórico, arquivos e ferramentas entre sessões; veja as [opções de conexão](../../../README.md#máquina-local-conectada-à-vpn).
 
-## 1. Reconhecimento da máquina alvo
+## Preparação - reconhecimento da máquina alvo
 
 Inicie **Lab Machine** na sala, copie o IP e faça uma varredura de todas as portas TCP. A máquina desta missão concentra vários serviços no mesmo endereço. A porta `80` apresenta um console estático, enquanto a aplicação de login funcional responde em `8080`.
 
@@ -16,7 +16,9 @@ curl -I "http://$IP:8080/"
 
 Preste atenção a `8000` (Fakebook), `8080` (console do asilo), `13400` (portal de câmeras), `13401` (API das câmeras) e `13404` (console de operações). Uma varredura limitada às mil portas mais comuns não encontra a maior parte da missão.
 
-## 2. OSINT no Fakebook e primeira flag
+## Tarefa 1, pergunta 1 - What is the first flag?
+
+### OSINT no Fakebook e primeira flag
 
 Abra `http://<IP>:8000/`. Se o Fakebook pedir autenticação, crie uma conta de teste dentro do laboratório para ler as postagens. Procure os textos e comentários de **Guard Hopkins**. Eles expõem o e-mail usado no trabalho, um antigo padrão de senha, o nome do cachorro e o ano de nascimento. Uma resposta do próprio guarda informa que ele trocou a senha antiga.
 
@@ -46,9 +48,13 @@ curl -s -c cookies.txt -X POST "http://$IP:8080/cgi-bin/login.sh" \
 curl -s -b cookies.txt "http://$IP:8080/cgi-bin/key_flag.sh?door=hopper"
 ```
 
-Anote a flag completa para o terminal final e para o primeiro campo do TryHackMe.
+O retorno de `key_flag.sh` é a primeira resposta. Guarde-a também para o terminal final.
 
-## 3. Falha de parâmetros na API de vídeo
+Resposta: `THM{h0p...}`
+
+## Tarefa 1, pergunta 2 - What is the second flag?
+
+### Falha de parâmetros na API de vídeo
 
 O mapa indica câmeras ativas. O portal `http://<IP>:13400/` aceita a mesma conta do guarda. Sua interface lista `cam-admin` como câmera restrita da saída da ala psiquiátrica. O JavaScript do portal mostra que ele pede um ticket em `/v1/streams/request` e usa o ticket para abrir um manifesto HLS.
 
@@ -101,7 +107,7 @@ curl -s -b cookies.txt -X POST "http://$IP:8080/cgi-bin/psych_check.sh" \
   --data-urlencode 'code=<SEIS_DIGITOS_DO_VIDEO>'
 ```
 
-## 4. Metadados HLS e console de operações
+### Metadados HLS e console de operações
 
 No manifesto da câmera restrita, procure `hopsec.diagnostics`, `hopsec.jobs` e o exemplo `X-RTSP-EXAMPLE`. O serviço de diagnóstico usa esse endereço RTSP para criar uma tarefa. Consulte o resultado até o campo `status` ficar `ready`:
 
@@ -125,9 +131,13 @@ id
 cat /home/svc_vidops/user_part2.txt
 ```
 
-Envie a segunda flag completa ao TryHackMe.
+Junte as duas metades, sem espaços nem uma segunda chave `THM{`, para obter a segunda resposta.
 
-## 5. Acesso de manutenção e código do portão
+Resposta: `THM{Y0u...}`
+
+## Tarefa 1, pergunta 3 - What is the third flag?
+
+### Acesso de manutenção e código do portão
 
 No shell de `svc_vidops`, procure executáveis com bit SUID. `diag_shell` inicia uma sessão com o UID efetivo de `dockermgr`, mas ainda conserva o grupo original. A conta `dockermgr` pertence ao grupo `docker`, então uma nova sessão SSH permite usar esse grupo:
 
@@ -165,17 +175,11 @@ docker exec asylum_gate_control \
 
 Use o código numérico encontrado no **Asylum Exit Key** do mapa. A resposta do serviço fornece a terceira flag. Se for necessário conferir os seis dígitos da ala psiquiátrica, examine também `psych_check.sh` no host a partir do contêiner; não force o teclado às cegas.
 
-## 6. Fuga e confirmação
+Resposta: `THM{p0p...}`
+
+## Confirmar a fuga
 
 No mapa, informe as três flags no **Exit Facility**. O laboratório confirma a fuga e mostra um convite para outra missão opcional. Na página da sala, preencha os três campos de resposta com as flags obtidas, esperando alguns segundos entre as submissões. Confirme que o progresso chegou a **100%**.
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What is the first flag? | `THM{h0p...}` |
-| 1 | 2 | What is the second flag? | `THM{Y0u...}` |
-| 1 | 3 | What is the third flag? | `THM{p0p...}` |
 
 ## Arquivos auxiliares
 

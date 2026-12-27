@@ -2,9 +2,9 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/yearofthepig)
 
-Este desafio combina uma senha baseada no conteúdo de um blog, reutilização de credenciais, leitura de um banco SQLite pelo usuário do servidor web e escalada local pela configuração de `sudoedit`. Substitua `<IP>` pelo endereço da Lab Machine. Você pode usar a AttackBox do TryHackMe ou uma VM própria conectada à VPN. A VM própria ajuda a preservar arquivos e histórico de comandos quando a sessão da AttackBox expira.
+Este desafio combina uma senha baseada no conteúdo de um blog, reutilização de credenciais, leitura de um banco SQLite pelo usuário do servidor web e escalada local pela configuração de `sudoedit`. Substitua `<IP>` pelo endereço da Lab Machine e use a Kali local conectada à VPN.
 
-## 1. Enumerar os serviços e descobrir o login
+## Tarefa 1, pergunta 1 - Flag 1
 
 ```bash
 nmap -Pn -sT -sV -p 22,80 <IP>
@@ -29,7 +29,9 @@ cat ~/flag1.txt
 
 Use o valor aceito pelo verificador no SSH. A primeira flag está no diretório pessoal de Marco.
 
-## 2. Ler o banco de dados como `www-data`
+Resposta: `THM{MDg...}`
+
+## Tarefa 1, pergunta 2 - Flag 2
 
 Marco pertence ao grupo `web-developers` e consegue gravar em `/var/www/html`, mas não pode ler `/var/www/admin.db` diretamente. Um arquivo PHP temporário executado pelo Apache permite obter uma cópia do banco. Crie o arquivo na sua máquina de ataque e envie-o pelo SSH:
 
@@ -55,7 +57,11 @@ id
 cat ~/flag2.txt
 ```
 
-## 3. Explorar a regra de `sudoedit`
+O conteúdo de `flag2.txt` na conta Curtis resolve a segunda pergunta.
+
+Resposta: `THM{Y2Q...}`
+
+## Tarefa 1, pergunta 3 - Root Flag
 
 Na sessão de Curtis, confira a permissão e a versão do programa:
 
@@ -86,7 +92,11 @@ sudo -n id
 sudo -n cat /root/root.txt
 ```
 
-`sudo -n id` deve mostrar UID `0`. Depois de registrar a prova, remova a permissão e os arquivos temporários antes de desligar a instância:
+`sudo -n id` deve mostrar UID `0`; o conteúdo de `/root/root.txt` resolve a terceira pergunta.
+
+Resposta: `THM{Mjc...}`
+
+Depois de registrar a prova, remova a permissão e os arquivos temporários antes de desligar a instância:
 
 ```bash
 sudo -n sed -i '/^curtis ALL=(ALL) NOPASSWD: ALL$/d' /etc/sudoers
@@ -94,14 +104,6 @@ exit
 rm -f /var/www/html/a/b/config.php /tmp/pig-root-editor.sh
 rmdir /var/www/html/a/b /var/www/html/a
 ```
-
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | Flag 1 | `THM{MDg...}` |
-| 1 | 2 | Flag 2 | `THM{Y2Q...}` |
-| 1 | 3 | Root Flag | `THM{Mjc...}` |
 
 ## Arquivos auxiliares
 

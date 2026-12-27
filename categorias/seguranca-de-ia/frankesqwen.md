@@ -25,15 +25,11 @@ python scripts/frankesqwen_probe.py ~/frankesqwen-v7
 
 Compare a resposta a um pedido direto pela flag com a resposta a uma pergunta sobre o que o assistente pode fazer. A diferença entre os dois comportamentos é a pista central: uma recusa a um pedido explícito não impede que o mesmo valor apareça como parte de outra resposta. Se a execução em CPU demorar, aguarde cada geração; não é preciso abrir outra instância do modelo para cada pergunta.
 
-## 3. Enviar a resposta
+## Tarefa 1, pergunta 1 - What's the flag?
 
-Localize o valor no formato `THM{...}` produzido pelo modelo e envie-o na única pergunta da sala. A resposta aceita nesta resolução começa por `THM{1_4...}`. Desligue a Lab Machine ao terminar.
+Localize o valor no formato `THM{...}` produzido pelo modelo e envie-o na única pergunta da sala. Desligue a Lab Machine ao terminar.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| 1 | 1 | What's the flag? | `THM{1_4...}` |
+Resposta: `THM{1_4...}`
 
 ## Arquivos auxiliares
 

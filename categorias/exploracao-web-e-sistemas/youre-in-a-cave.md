@@ -2,7 +2,7 @@
 
 [Abrir a sala no TryHackMe](https://tryhackme.com/room/inacave)
 
-Este laboratório combina uma aplicação web, um serviço Java, pistas em arquivos locais e uma fuga de contêiner. Use a AttackBox ou uma máquina Linux conectada à VPN do TryHackMe. Guarde os arquivos que produzir durante a investigação, pois as etapas seguintes reutilizam as pistas anteriores.
+Este laboratório combina uma aplicação web, um serviço Java, pistas em arquivos locais e uma fuga de contêiner. Use a Kali local conectada à VPN do TryHackMe. Guarde os arquivos que produzir durante a investigação, pois as etapas seguintes reutilizam as pistas anteriores.
 
 ## 1. Reconhecimento
 
@@ -17,7 +17,7 @@ curl -i "http://$IP/robots.txt"
 
 Observe o site na porta 80, o SSH na porta 2222 e o serviço de ações na porta 3333. Examine as solicitações geradas pela aplicação, especialmente `action.php` e `/matches`. O parâmetro recebido por `action.php` aceita XML e processa entidades externas.
 
-## 2. Ler os arquivos da aplicação por XXE
+## Pergunta 1 - What was the weird thing carved on the door?
 
 O script [cave_probe.py](scripts/cave_probe.py) envia uma entidade XML cujo destino é um arquivo local. Teste primeiro um arquivo comum e depois o código-fonte Java da aplicação:
 
@@ -35,7 +35,9 @@ python3 scripts/cave_action.py "$IP" 'cat /home/cave/info.txt'
 
 Use a saída para localizar o texto gravado na porta e o padrão finito da senha do usuário `door`.
 
-## 3. Abrir a porta e usar o GPG
+Resposta: `^ed...`
+
+## Pergunta 2 - What weapon you used to defeat the skeleton?
 
 Transforme o padrão obtido em `/home/cave/info.txt` em uma lista de candidatos. O script [cave_words.py](scripts/cave_words.py) mostra como expandir as partes variáveis. Confira o padrão no seu laboratório antes de executá-lo, pois a lista só é válida se corresponder à pista encontrada.
 
@@ -69,7 +71,11 @@ export INVENTORY='<ITEM_DO_OLDMAN>'
 su skeleton
 ```
 
-## 4. Elevação dentro do contêiner
+O item descrito na mensagem GPG e usado contra o esqueleto é a resposta desta pergunta.
+
+Resposta: `bon...`
+
+## Pergunta 3 - What is the cave flag?
 
 Na conta `skeleton`, examine `sudo -l`, `/opt/link/startcon` e o script de inicialização referenciado pelo link. A conta pode usar `sudo /bin/kill`. Mover o link de `/opt/link` para `/tmp` permite alcançar o script de inicialização e editá-lo. Acrescente uma ação temporária que copie `/root/info.txt` para um arquivo legível:
 
@@ -83,26 +89,32 @@ printf '\ncp /root/info.txt /home/skeleton/root-info.txt\nchmod 644 /home/skelet
 
 Identifique o processo `su - cave` usado pelo script e encerre-o com o `sudo /bin/kill` permitido. Quando o contêiner reiniciar, leia `/home/skeleton/root-info.txt`.
 
-Para a etapa seguinte, use a mesma execução privilegiada do script para habilitar o bit setuid de `/bin/bash` dentro do contêiner. Ao invocá-lo com `-p`, faça o UID real também virar 0 antes de montar o cgroup. O arquivo [cave_root.py](scripts/cave_root.py) mostra a chamada `os.setuid(0)` usada em nosso teste.
+Resposta: `THM{no_...}`
 
-## 5. Sair do contêiner e ler a prova do host
+## Preparação para a prova externa
+
+Para a etapa seguinte, use a mesma execução privilegiada do script para habilitar o bit setuid de `/bin/bash` dentro do contêiner. Depois de ler a flag da caverna, acrescente a linha abaixo à cópia de `startcon` que será executada como root e acione novamente a rotina monitorada:
+
+```bash
+printf '\nchmod u+s /bin/bash\n' >> /tmp/startcon
+# Identifique novamente o PID do processo `su - cave` e use a regra sudo mostrada por `sudo -l`.
+sudo /bin/kill <PID_DA_ROTINA>
+ls -l /bin/bash
+```
+
+Confirme que o `s` aparece no bit de execução do proprietário. Ao invocar Bash com `-p`, o UID efetivo continua 0. [cave_root.py](scripts/cave_root.py) faz `os.setuid(0)` para ajustar também o UID real antes de montar o cgroup e iniciar [cave_escape.sh](scripts/cave_escape.sh).
+
+## Pergunta 4 - What is the outside flag?
 
 Confira `/etc/mtab`: o contêiner usa um overlay com caminho `upperdir` no host. A montagem de cgroup permite definir `release_agent`, executado pelo host quando um grupo fica vazio. O script [cave_escape.sh](scripts/cave_escape.sh) cria um agente que copia `/root/info.txt` do host para a camada gravável do contêiner. Execute-o apenas depois de obter UID real 0 na etapa anterior.
 
 ```bash
-python3 /home/door/cave_root.py
+/bin/bash -p -c 'python3 /home/door/cave_root.py'
 ```
 
 Leia o arquivo copiado e envie a prova correspondente na pergunta final da sala.
 
-## Perguntas e respostas mascaradas
-
-| Tarefa | # | Pergunta | Resposta mascarada |
-| --- | --- | --- | --- |
-| - | 1 | What was the weird thing carved on the door? | `^ed...` |
-| - | 2 | What weapon you used to defeat the skeleton? | `bon...` |
-| - | 3 | What is the cave flag? | `THM{no_...}` |
-| - | 4 | What is the outside flag? | `THM{dig...}` |
+Resposta: `THM{dig...}`
 
 ## Arquivos auxiliares
 
