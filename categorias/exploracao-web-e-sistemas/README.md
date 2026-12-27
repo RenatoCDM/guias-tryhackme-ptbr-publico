@@ -68,6 +68,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [RazorBlack](razorblack.md) | NFS, Kerberos, WinRM, SeBackupPrivilege e extração de hives. |
 | [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |
 | [Retro](retro.md) | IIS, WordPress, RDP, credencial em comentário e elevação no Windows. |
+| [Robots](robots.md) | XSS armazenado, sessão administrativa, inclusão `data://`, MD5 duplo e regras sudo para curl e Apache. |
 | [Rocket](rocket.md) | Rocket.Chat, mongo-express, Bolt CMS, AppArmor e Ruby com `cap_setuid`. |
 | [RootMe](rootme.md) | Enumeração HTTP, bypass de extensão no upload e Python SUID. |
 | [Rubber Stamp](rubber-stamp.md) | IIS, exposição de machineKey, ViewState, AD CS e ESC1. |
