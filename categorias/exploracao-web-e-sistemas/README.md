@@ -51,6 +51,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [IronHold](ironhold.md) | Actuator, vazamento de credencial, SQLi, alteração de papel e desserialização Java. |
 | [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
 | [Jurassic Park](jurassic-park.md) | SQL injection na loja, enumeração de banco, SSH, pistas locais e sudo/scp. |
+| [K2](k2.md) | XSS cego, SQLi, senhas em logs, Active Directory, Backup Operators, tarefa agendada e RBCD. |
 | [Kernel Blackout](kernel-blackout.md) | Driver Windows, `_EPROCESS`, WinDbg, DKOM e ocultação de processo no laboratório. |
 | [kiba](kiba.md) | Kibana, prototype pollution, CVE-2019-7609 e capabilities. |
 | [Ledger](ledger.md) | LDAP anônimo, senha em descrição, RDP, AD CS ESC1 e Kerberos. |
