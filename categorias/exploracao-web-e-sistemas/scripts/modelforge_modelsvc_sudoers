@@ -1,0 +1,1 @@
+modelsvc ALL=(root) NOPASSWD: ALL

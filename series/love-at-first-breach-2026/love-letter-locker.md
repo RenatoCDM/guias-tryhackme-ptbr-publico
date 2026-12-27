@@ -63,7 +63,7 @@ Se o aplicativo exibir uma carta que não aparece na sua lista pessoal, o contro
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | Pendente |
+| 1 | 1 | What is the flag? | `THM{1_c...}` |
 
 ## Arquivos auxiliares
 

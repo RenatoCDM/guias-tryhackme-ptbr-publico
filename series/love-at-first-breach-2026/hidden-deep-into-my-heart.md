@@ -44,7 +44,7 @@ Na resposta, o painel mostra **Welcome, Cupid!** e a flag. Envie a flag no campo
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | Pendente |
+| 1 | 1 | What is the flag? | `THM{l0v...}` |
 
 ## Arquivos auxiliares
 

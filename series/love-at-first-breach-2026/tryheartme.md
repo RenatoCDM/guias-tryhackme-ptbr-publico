@@ -47,7 +47,7 @@ O teste deve mostrar `/product/valenflag` no catálogo, papel `admin` e crédito
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | Pendente |
+| 1 | 1 | What is the flag? | `THM{v4l...}` |
 
 ## Arquivos auxiliares
 

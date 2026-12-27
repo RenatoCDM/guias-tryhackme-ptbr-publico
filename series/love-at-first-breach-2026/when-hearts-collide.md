@@ -52,7 +52,7 @@ O resultado deve conter `data-match="true"` e uma flag `THM{...}`. A primeira im
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | What is the flag obtained by finding your one true dog? | Pendente |
+| 1 | 1 | What is the flag obtained by finding your one true dog? | `THM{has...}` |
 
 ## Arquivos auxiliares
 
