@@ -27,6 +27,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [CyberCrafted](cybercrafted.md) | Virtual hosts, SQLi, hash SHA-1, plugin Minecraft, SSH e GNU Screen. |
 | [Daily Bugle](daily-bugle.md) | Joomla, SQL injection, hash bcrypt, edição de template e plugin sudo do yum. |
 | [Dave's Blog](daves-blog.md) | NoSQL injection, JWT, execução no Node.js, MongoDB e overflow em binário sudo. |
+| [Different CTF](different-ctf.md) | WordPress, esteganografia, FTP, hospedagem virtual, autenticação local e SUID. |
 | [dogcat](dogcat.md) | LFI, log poisoning, sudo/env e escape de contêiner via backup. |
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |

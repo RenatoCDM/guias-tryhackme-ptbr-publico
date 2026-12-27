@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**357 challenges pendentes**: 213 gratuitos, 125 Premium e 19 MAX.
+**356 challenges pendentes**: 212 gratuitos, 125 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -71,7 +71,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Debug](https://tryhackme.com/room/debug) | Pendente |
 | [Dev Diaries](https://tryhackme.com/room/devdiaries) | Pendente |
 | [Develpy](https://tryhackme.com/room/bsidesgtdevelpy) | Pendente |
-| [Different CTF](https://tryhackme.com/room/adana) | Pendente |
 | [Dig Dug](https://tryhackme.com/room/digdug) | Pendente |
 | [Digital Footprint](https://tryhackme.com/room/osintchallengeiv) | Pendente |
 | [Dreaming](https://tryhackme.com/room/dreaming) | Pendente |
