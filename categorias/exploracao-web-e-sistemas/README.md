@@ -1,6 +1,6 @@
 # Exploração web e sistemas
 
-Guias de salas independentes sobre exploração de aplicações, serviços, sistemas e contêineres. Cada guia reúne as etapas de reconhecimento, exploração e obtenção das provas no próprio laboratório.
+Guias de salas e Networks independentes sobre exploração de aplicações, serviços, sistemas e contêineres. Cada guia reúne as etapas de reconhecimento, exploração e obtenção das provas no próprio laboratório.
 
 | Sala | Assuntos principais |
 | --- | --- |
@@ -25,6 +25,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [ConvertMyVideo](convertmyvideo.md) | Injeção de comando em `yt_url`, Basic Auth e cron gravável. |
 | [Couch](couch.md) | CouchDB exposto, credenciais em JSON, SSH e API Docker local. |
 | [Crocc Crew](crocc-crew.md) | SMB, LDAP, Kerberoasting, delegação Kerberos, DCSync e WinRM. |
+| [Cross-Forest Trust Exploitation](cross-forest-trust-exploitation.md) | AD CS ESC1, autenticação por certificado, grupos estrangeiros, shadow principals, Kerberoasting e DCSync entre florestas. |
 | [CTF collection Vol.2](ctf-collection-vol-2.md) | Enumeração web, SQL injection, cabeçalhos HTTP, cookies, JavaScript e decodificação de dados. |
 | [CyberCrafted](cybercrafted.md) | Virtual hosts, SQLi, hash SHA-1, plugin Minecraft, SSH e GNU Screen. |
 | [Daily Bugle](daily-bugle.md) | Joomla, SQL injection, hash bcrypt, edição de template e plugin sudo do yum. |
