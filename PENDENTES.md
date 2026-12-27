@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**352 challenges pendentes**: 208 gratuitos, 125 Premium e 19 MAX.
+**350 challenges pendentes**: 206 gratuitos, 125 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -43,7 +43,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Bypass Disable Functions](https://tryhackme.com/room/bypassdisablefunctions) | Pendente |
 | [Cache Me Outside](https://tryhackme.com/room/cachemeoutside) | Pendente |
 | [Capture!](https://tryhackme.com/room/capture) | Pendente |
-| [Carpe Diem 1](https://tryhackme.com/room/carpediem1) | Pendente |
 | [Cat Pictures](https://tryhackme.com/room/catpictures) | Pendente |
 | [Cat Pictures 2](https://tryhackme.com/room/catpictures2) | Pendente |
 | [Cheese CTF](https://tryhackme.com/room/cheesectfv10) | Pendente |
@@ -100,7 +99,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [harder](https://tryhackme.com/room/harder) | Pendente |
 | [HaskHell](https://tryhackme.com/room/haskhell) | Pendente |
 | [Have a Break](https://tryhackme.com/room/haveabreak) | Pendente |
-| [hc0n Christmas CTF](https://tryhackme.com/room/hc0nchristmasctf) | Pendente |
 | [HeartBleed](https://tryhackme.com/room/heartbleed) | Pendente |
 | [Hijack](https://tryhackme.com/room/hijack) | Pendente |
 | [IDE](https://tryhackme.com/room/ide) | Pendente |

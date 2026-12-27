@@ -17,6 +17,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Borderlands](borderlands.md) | Git exposto, APK e Vigenère, SQLi, pivô por vsftpd e sequestro de rotas BGP. |
 | [Brainpan 1](brainpan-1.md) | Buffer overflow em PE executado no Wine, shellcode Linux x86 e sudo no paginador. |
 | [Brute It](brute-it.md) | Login web, Hydra, chave SSH, John e leitura privilegiada com sudo. |
+| [Carpe Diem 1](carpe-diem-1.md) | Vazamento de memória, XSS cego, GraphQL interno, decriptação e KeePass. |
 | [Capture Returns](capture-returns.md) | Automação de CAPTCHAs, enumeração de credenciais e sessão autenticada. |
 | [Clocky](clocky.md) | Token de reset por horário, SSRF, MySQL e hashes de senha. |
 | [CMSpit](cmspit.md) | Cockpit CMS, injeção NoSQL, MongoDB, ExifTool e DJVU. |
