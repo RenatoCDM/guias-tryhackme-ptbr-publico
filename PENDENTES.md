@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**350 challenges pendentes**: 206 gratuitos, 125 Premium e 19 MAX.
+**348 challenges pendentes**: 206 gratuitos, 123 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -253,7 +253,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Epoch](https://tryhackme.com/room/epoch) | Pendente |
 | [Evil-GPT](https://tryhackme.com/room/hfb1evilgpt) | Pendente |
 | [Evil-GPT v2](https://tryhackme.com/room/hfb1evilgptv2) | Pendente |
-| [Exfilibur](https://tryhackme.com/room/exfilibur) | Pendente |
 | [Expose](https://tryhackme.com/room/expose) | Pendente |
 | [Flag Vault](https://tryhackme.com/room/hfb1flagvault) | Pendente |
 | [Flag Vault 2](https://tryhackme.com/room/hfb1flagvault2) | Pendente |

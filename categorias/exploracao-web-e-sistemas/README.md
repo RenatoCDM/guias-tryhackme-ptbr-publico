@@ -36,6 +36,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [El Bandito](el-bandito.md) | Normalização de caminho entre Nginx e Spring Boot, H2.CL, captura de requisição de bot e cookie. |
 | [EnterPrize](enterprize.md) | TYPO3, desserialização, HMAC, biblioteca compartilhada, SSH e NFS sem root squash. |
 | [envizon](envizon.md) | Notas Hashids, upload de NSE, contêiner, backup Borg e SSH. |
+| [Exfilibur](exfilibur.md) | BlogEngine.NET, travessia de diretórios, XXE, execução ASP.NET e `SeImpersonatePrivilege`. |
 | [Extract](extract.md) | SSRF, gopher, aplicação Next.js interna, cabeçalho de middleware e cookie PHP serializado. |
 | [For Business Reasons](for-business-reasons.md) | WordPress, pivô entre contêiner e host, túnel Chisel e LXD. |
 | [Fusion Corp](fusion-corp.md) | IIS, planilha ODS, AS-REP roasting, LDAP, WinRM e `SeBackupPrivilege`. |
