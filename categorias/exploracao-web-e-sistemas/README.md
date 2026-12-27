@@ -36,6 +36,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [envizon](envizon.md) | Notas Hashids, upload de NSE, contêiner, backup Borg e SSH. |
 | [Extract](extract.md) | SSRF, gopher, aplicação Next.js interna, cabeçalho de middleware e cookie PHP serializado. |
 | [For Business Reasons](for-business-reasons.md) | WordPress, pivô entre contêiner e host, túnel Chisel e LXD. |
+| [Fusion Corp](fusion-corp.md) | IIS, planilha ODS, AS-REP roasting, LDAP, WinRM e `SeBackupPrivilege`. |
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |

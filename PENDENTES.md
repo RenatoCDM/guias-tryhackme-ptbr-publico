@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**354 challenges pendentes**: 210 gratuitos, 125 Premium e 19 MAX.
+**353 challenges pendentes**: 209 gratuitos, 125 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -88,7 +88,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Frank & Herby make an app](https://tryhackme.com/room/frankandherby) | Pendente |
 | [Frank and Herby try again.....](https://tryhackme.com/room/frankandherbytryagain) | Pendente |
 | [Friday Overtime](https://tryhackme.com/room/fridayovertime) | Pendente |
-| [Fusion Corp](https://tryhackme.com/room/fusioncorp) | Pendente |
 | [Gallery](https://tryhackme.com/room/gallery666) | Pendente |
 | [GamingServer](https://tryhackme.com/room/gamingserver) | Pendente |
 | [Gatekeeper](https://tryhackme.com/room/gatekeeper) | Pendente |
