@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**360 challenges pendentes**: 214 gratuitos, 127 Premium e 19 MAX.
+**358 challenges pendentes**: 214 gratuitos, 125 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -280,7 +280,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Intranet](https://tryhackme.com/room/securesolacodersintra) | Pendente |
 | [Investigating with Splunk](https://tryhackme.com/room/investigatingwithsplunk) | Pendente |
 | [Invite Only](https://tryhackme.com/room/invite-only) | Pendente |
-| [IronHold](https://tryhackme.com/room/ironhold) | Pendente |
 | [ItsyBitsy](https://tryhackme.com/room/itsybitsy) | Pendente |
 | [Jump](https://tryhackme.com/room/jump) | Pendente |
 | [Jurassic Park](https://tryhackme.com/room/jurassicpark) | Pendente |
@@ -343,7 +342,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [ToolsRus](https://tryhackme.com/room/toolsrus) | Pendente |
 | [Trusted By Default](https://tryhackme.com/room/trustedbydefault) | Pendente |
 | [TryPwnMe One](https://tryhackme.com/room/trypwnmeone) | Pendente |
-| [TryPwnMe Two](https://tryhackme.com/room/trypwnmetwo) | Pendente |
 | [TShark Challenge I: Teamwork](https://tryhackme.com/room/tsharkchallengesone) | Pendente |
 | [TShark Challenge II: Directory](https://tryhackme.com/room/tsharkchallengestwo) | Pendente |
 | [UnIndexed](https://tryhackme.com/room/unindexedchallenge) | Pendente |
