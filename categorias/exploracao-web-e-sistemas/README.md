@@ -62,6 +62,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Plant Photographer](plant-photographer.md) | Traceback Flask, SSRF, leitura de arquivo local, PDF interno e console Werkzeug. |
 | [Poster](poster.md) | PostgreSQL exposto, módulos Metasploit, leitura de arquivos e sudo. |
 | [Python Playground](python-playground.md) | Login validado em JavaScript, execução Python em contêiner e montagem de logs com SUID. |
+| [Rabbit Hole](rabbit-hole.md) | SQL injection de segunda ordem, `information_schema.processlist`, captura de consulta de login e SSH. |
 | [Racetrack Bank](racetrack-bank.md) | Condição de corrida em transferências, calculadora Node.js e cron de limpeza. |
 | [RazorBlack](razorblack.md) | NFS, Kerberos, WinRM, SeBackupPrivilege e extração de hives. |
 | [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |

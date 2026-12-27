@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**361 challenges pendentes**: 215 gratuitos, 127 Premium e 19 MAX.
+**360 challenges pendentes**: 214 gratuitos, 127 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -164,7 +164,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [pyLon](https://tryhackme.com/room/pylonzf) | Pendente |
 | [Pyrat](https://tryhackme.com/room/pyrat) | Pendente |
 | [Python Playground](https://tryhackme.com/room/pythonplayground) | Pendente |
-| [Rabbit Hole](https://tryhackme.com/room/rabbitholeqq) | Pendente |
 | [Rabbit Store](https://tryhackme.com/room/rabbitstore) | Pendente |
 | [Race Conditions Challenge](https://tryhackme.com/room/raceconditions) | Pendente |
 | [Red](https://tryhackme.com/room/redisl33t) | Pendente |
