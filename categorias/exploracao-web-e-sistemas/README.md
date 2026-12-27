@@ -15,6 +15,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Biohazard](biohazard.md) | Enumeração web, cifras e codificações, esteganografia, FTP, SSH e elevação de privilégios. |
 | [Boiler CTF](boiler-ctf.md) | FTP anônimo, Joomla, credenciais em backup, SSH e SUID find. |
 | [Borderlands](borderlands.md) | Git exposto, APK e Vigenère, SQLi, pivô por vsftpd e sequestro de rotas BGP. |
+| [Brainpan 1](brainpan-1.md) | Buffer overflow em PE executado no Wine, shellcode Linux x86 e sudo no paginador. |
 | [Brute It](brute-it.md) | Login web, Hydra, chave SSH, John e leitura privilegiada com sudo. |
 | [Capture Returns](capture-returns.md) | Automação de CAPTCHAs, enumeração de credenciais e sessão autenticada. |
 | [Clocky](clocky.md) | Token de reset por horário, SSRF, MySQL e hashes de senha. |
