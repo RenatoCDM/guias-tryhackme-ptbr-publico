@@ -20,6 +20,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Capture Returns](capture-returns.md) | Automação de CAPTCHAs, enumeração de credenciais e sessão autenticada. |
 | [Clocky](clocky.md) | Token de reset por horário, SSRF, MySQL e hashes de senha. |
 | [CMSpit](cmspit.md) | Cockpit CMS, injeção NoSQL, MongoDB, ExifTool e DJVU. |
+| [Contrabando](contrabando.md) | Leitura de arquivo, divisão de requisição HTTP, SSRF, SSTI em Jinja e escalada pelo `sudo` com Python 2. |
 | [ConvertMyVideo](convertmyvideo.md) | Injeção de comando em `yt_url`, Basic Auth e cron gravável. |
 | [Couch](couch.md) | CouchDB exposto, credenciais em JSON, SSH e API Docker local. |
 | [Crocc Crew](crocc-crew.md) | SMB, LDAP, Kerberoasting, delegação Kerberos, DCSync e WinRM. |
