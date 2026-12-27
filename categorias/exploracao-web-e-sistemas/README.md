@@ -35,6 +35,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |
 | [El Bandito](el-bandito.md) | Normalização de caminho entre Nginx e Spring Boot, H2.CL, captura de requisição de bot e cookie. |
+| [Enterprise](enterprise.md) | GitHub e histórico Git, Kerberoasting, RDP e serviço Windows com caminho sem aspas. |
 | [EnterPrize](enterprize.md) | TYPO3, desserialização, HMAC, biblioteca compartilhada, SSH e NFS sem root squash. |
 | [envizon](envizon.md) | Notas Hashids, upload de NSE, contêiner, backup Borg e SSH. |
 | [Exfilibur](exfilibur.md) | BlogEngine.NET, travessia de diretórios, XXE, execução ASP.NET e `SeImpersonatePrivilege`. |
