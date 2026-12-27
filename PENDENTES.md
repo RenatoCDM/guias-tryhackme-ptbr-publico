@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**348 challenges pendentes**: 206 gratuitos, 123 Premium e 19 MAX.
+**347 challenges pendentes**: 206 gratuitos, 122 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -321,7 +321,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Surfer](https://tryhackme.com/room/surfer) | Pendente |
 | [Tempest](https://tryhackme.com/room/tempestincident) | Pendente |
 | [Templates](https://tryhackme.com/room/templates) | Pendente |
-| [Tempus Fugit Durius](https://tryhackme.com/room/tempusfugitdurius) | Pendente |
 | [The Clean Exit](https://tryhackme.com/room/thecleanexit) | Pendente |
 | [The Finance Trail](https://tryhackme.com/room/thefinancetrail) | Pendente |
 | [The Game](https://tryhackme.com/room/hfb1thegame) | Pendente |
