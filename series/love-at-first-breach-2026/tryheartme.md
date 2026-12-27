@@ -2,7 +2,7 @@
 
 Na sala [TryHeartMe](https://tryhackme.com/room/lafb2026e5), o objetivo é comprar o produto oculto **ValenFlag**. A loja guarda o papel do usuário e seus créditos dentro de um cookie JWT. O servidor aceita o conteúdo alterado mesmo quando a assinatura original deixa de corresponder aos dados do token.
 
-Use uma Kali conectada à VPN do TryHackMe ou a AttackBox e inicie a **Lab Machine**. A loja da instância responde na porta `5000`.
+Use a Kali local conectada à VPN do TryHackMe e inicie a **Lab Machine**. A loja da instância responde na porta `5000`.
 
 ```bash
 export TARGET='IP_DA_LAB_MACHINE'

@@ -73,8 +73,8 @@ Se usar a AttackBox sem clonar o repositório, copie o conteúdo do script para 
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | I have initiated the challenge deployment. | Pendente |
-| 2 | 1 | What is the flag? | Pendente |
+| 1 | 1 | I have initiated the challenge deployment. | Sem resposta (Check) |
+| 2 | 1 | What is the flag? | `THM{753...}` |
 
 ## Arquivos auxiliares
 

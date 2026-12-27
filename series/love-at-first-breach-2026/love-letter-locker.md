@@ -2,7 +2,7 @@
 
 Este guia acompanha a sala [Love Letter Locker](https://tryhackme.com/room/lafb2026e2). O aplicativo permite que cada usuário crie cartas privadas. A falha está na rota que abre uma carta pelo seu número: ela entrega o conteúdo sem conferir se a carta pertence ao usuário autenticado.
 
-Use uma máquina Kali conectada à VPN do TryHackMe ou a AttackBox. Inicie a **Lab Machine** e substitua o endereço abaixo pelo IP da sua instância. No laboratório usado para este guia, o aplicativo respondia na porta `5000`.
+Use a Kali local conectada à VPN do TryHackMe. Inicie a **Lab Machine** e substitua o endereço abaixo pelo IP da sua instância. No laboratório usado para este guia, o aplicativo respondia na porta `5000`.
 
 ```bash
 export TARGET='IP_DA_LAB_MACHINE'

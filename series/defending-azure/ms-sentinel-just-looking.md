@@ -4,13 +4,13 @@ Guia para a sala [MS Sentinel: Just Looking](https://tryhackme.com/room/justlook
 
 ## 1. Preparar o laboratório
 
-Na tarefa 1, entre no laboratório e aguarde o estado **Joined**. Copie o usuário, a senha e a **Temporary Access Pass** exibidos em **Credentials**. Entre no [portal Azure](https://portal.azure.com/) com essa conta temporária e abra o workspace do Microsoft Sentinel criado para a sua instância. O nome do workspace e o identificador da assinatura mudam entre sessões.
+Na tarefa 1, abra **Cloud Details > Environment > Join Lab**. Copie o usuário e a **Temporary Access Pass** exibidos em **Credentials**. Entre no [portal Azure](https://portal.azure.com/) com essa conta temporária e abra o workspace do Microsoft Sentinel criado para a sua instância. O nome do workspace começa com `law-lab-`; o identificador da assinatura muda entre sessões. O laboratório é removido 60 minutos após a entrada.
 
-Na sala, use **Ingest Logs** e depois **Deploy Rules**. Aguarde a ingestão antes de consultar os dados. A indicação **Accepted** ao lado de Deploy Rules confirma o recebimento do pedido, mas não garante que a implantação das regras terminou. Em **Resource groups > seu grupo > Deployments**, confira o estado da implantação. Se a implantação falhar porque as tabelas ainda não existiam, as perguntas podem ser investigadas diretamente em **Microsoft Sentinel > Logs** depois que os dados aparecerem. Não é necessário aceitar uma nova implantação do Azure Marketplace só para responder às perguntas da sala.
+Na versão atual da sala, os registros e as cinco regras já estão preparados. Não há botões **Ingest Logs** ou **Deploy Rules** nas instruções. A conta do laboratório tem acesso de leitura ao workspace. Se as regras ou os incidentes não aparecerem, atualize o portal e amplie o intervalo para **Últimos 7 dias** antes de recorrer a **Resource groups > seu grupo > Deployments** para conferir o estado.
 
 ## 2. Ajustar o período e conferir as tabelas
 
-Em **Sentinel > Logs**, feche o catálogo de consultas se ele cobrir o editor e selecione **Modo KQL**. Defina um intervalo **Personalizado** que inclua os registros históricos; o intervalo padrão de 24 horas pode retornar zero linhas. Para os dados desta sala, um início em `2020-01-01` e um fim na data atual incluem os eventos fornecidos.
+Em **Sentinel > Logs**, feche o catálogo de consultas se ele cobrir o editor e selecione **Modo KQL**. Defina o intervalo como **Últimos 7 dias**: o próprio enunciado diz que os registros foram inseridos quando o laboratório foi criado, possivelmente no dia anterior. O intervalo padrão de 24 horas pode omitir linhas.
 
 Execute separadamente:
 
@@ -26,7 +26,7 @@ Use os números apresentados na coluna `Count` para as duas perguntas da tarefa 
 
 ## 3. Examinar as regras analíticas
 
-Em **Sentinel > Configuration > Analytics**, procure os nomes das regras criadas pela implantação. Abra cada regra para conferir a consulta KQL, a frequência, as táticas e as técnicas MITRE. Se a implantação tiver falhado, abra **Resource groups > seu grupo > Deployments > implantação das regras > Template**: o modelo da própria instância contém as mesmas definições. Use a busca do navegador pelos títulos das regras.
+Em **Sentinel > Configuration > Analytics**, procure os nomes das regras da sala. Elas aparecem como **Disabled**, mas podem ser abertas para conferir a consulta KQL, a frequência, as táticas e as técnicas MITRE. Se a implantação tiver falhado, abra **Resource groups > seu grupo > Deployments > implantação das regras > Template**: o modelo da própria instância contém as mesmas definições. Use a busca do navegador pelos títulos das regras.
 
 As cinco perguntas da tarefa 3 pedem campos diferentes do modelo:
 
@@ -86,10 +86,10 @@ Abra a regra **Explicit MFA Deny** para ler a tática, a técnica MITRE e o cód
 SigninLogs_CL
 | where ResultType == "<RESULTTYPE_DA_REGRA>"
 | project UserPrincipalName_s, ResultType,
-          ConditionalAccessPolicies_s, MfaDetail_s, DeviceDetail_s
+          ConditionalAccessPolicies_s, MfaDetail_s, UserAgent_s
 ```
 
-Em `ConditionalAccessPolicies_s`, leia `displayName` da política que exigiu MFA. Em `MfaDetail_s`, leia `authMethod`. Em `DeviceDetail_s`, o valor de `browser` contém o nome e a versão; a pergunta pede somente a versão. Para contar as entidades mapeadas, abra o incidente no Sentinel e examine **Entities**. O número de tipos em `entityMappings` da regra não substitui a contagem de entidades efetivamente associadas ao incidente.
+Em `ConditionalAccessPolicies_s`, leia `displayName` da política que exigiu MFA. Em `MfaDetail_s`, leia `authMethod`. Em `UserAgent_s`, identifique a versão do navegador no fim da cadeia; a pergunta pede somente a versão. Para contar as entidades mapeadas, abra o incidente no Sentinel e examine **Entities**. O número de tipos em `entityMappings` da regra não substitui a contagem de entidades efetivamente associadas ao incidente.
 
 ## 7. Investigar a atribuição de função privilegiada
 
@@ -107,36 +107,36 @@ Filtre mentalmente ou por KQL `OperationName == "Add member to role"`. Em `Initi
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | I have successfully started the challenge lab and logged in to the Azure portal. | Pendente |
-| 2 | 1 | What's the row count for SigninLogs_CL table? | Pendente |
-| 2 | 2 | What's the row count for AuditLogs_CL table? | Pendente |
-| 2 | 3 | Key combination for running KQL queries in Query Editor? _____ + Enter | Pendente |
-| 3 | 1 | MITRE ATT&CK sub-technique for rule: Account Created and Deleted in Short Timeframe | Pendente |
-| 3 | 2 | Rule frequency (in hrs) for rule: Attempts to sign in to disabled accounts | Pendente |
-| 3 | 3 | ResultType filter in rule: Explicit MFA Deny | Pendente |
-| 3 | 4 | AppDisplayName filter in rule: Brute force attack against Azure Portal | Pendente |
-| 3 | 5 | Category filter in rule: Privileged Role Assigned Outside PIM | Pendente |
-| 4 | 1 | How many accounts were created and deleted in a short time frame? | Pendente |
-| 4 | 2 | Which entity deleted these accounts? | Pendente |
-| 4 | 3 | Tactic for this incident? | Pendente |
-| 4 | 4 | Workflow Id involved in this incident? | Pendente |
-| 4 | 5 | UPNSuffix | Pendente |
-| 5 | 1 | What's the IP Address involved in this incident? | Pendente |
-| 5 | 2 | IP Geolocation (City) | Pendente |
-| 5 | 3 | Disabled account? | Pendente |
-| 5 | 4 | ResultType filter in rule? | Pendente |
-| 6 | 1 | Tactic for this incident? | Pendente |
-| 6 | 2 | How about its technique? | Pendente |
-| 6 | 3 | What's the error code when MFA is denied? | Pendente |
-| 6 | 4 | What's the name of the Access Policy that triggered this MFA during authentication? | Pendente |
-| 6 | 5 | Which authentication method was used for this MFA? | Pendente |
-| 6 | 6 | Browser version of the device initiated this authentication? | Pendente |
-| 6 | 7 | How many entities are mapped in this incident? | Pendente |
-| 7 | 1 | Which UPN escalated Marcus' privileges? | Pendente |
-| 7 | 2 | Which privileged role has been assigned to Marcus? | Pendente |
-| 7 | 3 | In which source table has this privilege escalation been logged? | Pendente |
-| 7 | 4 | Which other user has been a target? | Pendente |
-| 7 | 5 | What's the initiating IP Address? | Pendente |
+| 1 | 1 | I have successfully started the challenge lab and logged in to the Azure portal. | Sem resposta (Check) |
+| 2 | 1 | What's the row count for SigninLogs_CL table? | `9...` |
+| 2 | 2 | What's the row count for AuditLogs_CL table? | `...` |
+| 2 | 3 | Key combination for running KQL queries in Query Editor? _____ + Enter | `Shi...` |
+| 3 | 1 | MITRE ATT&CK sub-technique for rule: Account Created and Deleted in Short Timeframe | `T10...` |
+| 3 | 2 | Rule frequency (in hrs) for rule: Attempts to sign in to disabled accounts | `...` |
+| 3 | 3 | ResultType filter in rule: Explicit MFA Deny | `500...` |
+| 3 | 4 | AppDisplayName filter in rule: Brute force attack against Azure Portal | `Azu...` |
+| 3 | 5 | Category filter in rule: Privileged Role Assigned Outside PIM | `Rol...` |
+| 4 | 1 | How many accounts were created and deleted in a short time frame? | `...` |
+| 4 | 2 | Which entity deleted these accounts? | `thm...` |
+| 4 | 3 | Tactic for this incident? | `Ini...` |
+| 4 | 4 | Workflow Id involved in this incident? | `b3f...` |
+| 4 | 5 | UPNSuffix | `try...` |
+| 5 | 1 | What's the IP Address involved in this incident? | `181...` |
+| 5 | 2 | IP Geolocation (City) | `Mia...` |
+| 5 | 3 | Disabled account? | `mar...` |
+| 5 | 4 | ResultType filter in rule? | `500...` |
+| 6 | 1 | Tactic for this incident? | `Cre...` |
+| 6 | 2 | How about its technique? | `Bru...` |
+| 6 | 3 | What's the error code when MFA is denied? | `500...` |
+| 6 | 4 | What's the name of the Access Policy that triggered this MFA during authentication? | `Sec...` |
+| 6 | 5 | Which authentication method was used for this MFA? | `Mob...` |
+| 6 | 6 | Browser version of the device initiated this authentication? | `125...` |
+| 6 | 7 | How many entities are mapped in this incident? | `...` |
+| 7 | 1 | Which UPN escalated Marcus' privileges? | `bre...` |
+| 7 | 2 | Which privileged role has been assigned to Marcus? | `Pri...` |
+| 7 | 3 | In which source table has this privilege escalation been logged? | `Aud...` |
+| 7 | 4 | Which other user has been a target? | `usr...` |
+| 7 | 5 | What's the initiating IP Address? | `2.5...` |
 
 ## Arquivos auxiliares
 

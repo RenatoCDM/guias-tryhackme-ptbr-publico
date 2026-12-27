@@ -2,7 +2,7 @@
 
 Na sala [Signed Messages](https://tryhackme.com/room/lafb2026e8), a aplicação LoveNote afirma que suas mensagens são protegidas por assinatura RSA. Entretanto, um endpoint de depuração revela como o par de chaves de cada usuário é derivado de seu nome. Com essa informação, podemos reconstruir a chave privada de `admin` e assinar a mensagem pública dele.
 
-Inicie a **Lab Machine**. Use uma Kali conectada à VPN do TryHackMe ou a AttackBox, substituindo o endereço da instância:
+Inicie a **Lab Machine**. Use a Kali local conectada à VPN do TryHackMe, substituindo o endereço da instância:
 
 ```bash
 export TARGET='IP_DA_LAB_MACHINE'
@@ -35,7 +35,7 @@ O script calcula `n = p × q`, `d = 65537⁻¹ mod ((p−1)(q−1))` e os parâm
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | What is the flag? | Pendente |
+| 1 | 1 | What is the flag? | `THM{PR3...}` |
 
 ## Arquivos auxiliares
 

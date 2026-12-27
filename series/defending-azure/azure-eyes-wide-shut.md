@@ -25,7 +25,7 @@ id
 
 ## 2. Reconhecer a identidade gerenciada
 
-O endereço `169.254.169.254` é o Instance Metadata Service (IMDS) acessível de dentro da VM. Peça os metadados da instância e um token para o Azure Resource Manager:
+O endereço `169.254.169.254` oferece o serviço de metadados da instância (IMDS) dentro da VM. Peça os metadados da instância e um token para o Azure Resource Manager:
 
 ```bash
 curl -s -H 'Metadata: true' \
@@ -38,6 +38,8 @@ curl -s -H 'Metadata: true' \
 ```
 
 O token é uma credencial da identidade da VM. Não o cole em páginas públicas nem o inclua no guia. No laboratório, a identidade possui privilégios excessivos no grupo de recursos. O Azure Resource Manager lista um Key Vault da mesma instância, embora ele possa não aparecer no inventário exibido para o usuário temporário do portal.
+
+Na pergunta da tarefa 3, informe apenas o nome por extenso do serviço de metadados, sem acrescentar a sigla entre parênteses.
 
 ## 3. Acessar o segredo e desfazer a permissão
 
@@ -55,17 +57,17 @@ python3 /tmp/eyes_wide_shut.py
 
 Se estiver usando apenas o navegador e o terminal da AttackBox, você também pode copiar o conteúdo do script para `/tmp/eyes_wide_shut.py` na VM via um editor de texto. O script mostra o nome do Key Vault, o estado das tentativas durante a propagação da função e o valor do segredo chamado `flag`. Ao final, deve mostrar `Atribuição removida`. Caso a leitura não seja liberada imediatamente, a rotina aguarda e tenta novamente. Execute esta etapa somente na instância da sala.
 
-O resultado da exploração é uma identidade gerenciada com permissões excessivas. A resposta da primeira pergunta da tarefa 4 descreve essa configuração em inglês. A segunda é o valor do segredo `flag`. Depois de conferir as duas respostas na sala, encerre o laboratório em **Cloud Details > Leave Lab**.
+O resultado da exploração é uma identidade gerenciada com permissões excessivas. A resposta da primeira pergunta da tarefa 4 descreve essa configuração em inglês e usa o plural para as identidades. A segunda é o valor do segredo `flag`. Depois de conferir as duas respostas na sala, encerre o laboratório em **Cloud Details > Leave Lab**.
 
 ## Perguntas e respostas mascaradas
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | I have initiated the challenge deployment. | Pendente |
-| 2 | 1 | What type of managed identity's life cycle is independent from the resource? | Pendente |
-| 3 | 1 | Where can the attackers obtain a token of managed identity if a resource is compromised? | Pendente |
-| 4 | 1 | Which misconfiguration did you abuse? | Pendente |
-| 4 | 2 | What is the flag? | Pendente |
+| 1 | 1 | I have initiated the challenge deployment. | Sem resposta (Check) |
+| 2 | 1 | What type of managed identity's life cycle is independent from the resource? | `Use...` |
+| 3 | 1 | Where can the attackers obtain a token of managed identity if a resource is compromised? | `Ins...` |
+| 4 | 1 | Which misconfiguration did you abuse? | `Ove...` |
+| 4 | 2 | What is the flag? | `THM{323...}` |
 
 ## Arquivos auxiliares
 

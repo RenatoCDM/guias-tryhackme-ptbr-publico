@@ -2,7 +2,7 @@
 
 Na sala [Hidden Deep Into my Heart](https://tryhackme.com/room/lafb2026e9), a aplicação Cupid's Vault oculta a área administrativa em um caminho que aparece no arquivo público `robots.txt`. Um comentário no mesmo arquivo revela a senha do cofre.
 
-Inicie a **Lab Machine** e use uma Kali conectada à VPN do TryHackMe ou a AttackBox. Substitua o endereço abaixo pelo IP da sua instância:
+Inicie a **Lab Machine** e use a Kali local conectada à VPN do TryHackMe. Substitua o endereço abaixo pelo IP da sua instância:
 
 ```bash
 export TARGET='IP_DA_LAB_MACHINE'

@@ -2,7 +2,7 @@
 
 Na sala [Corp Website](https://tryhackme.com/room/lafb2026e7), o site Romance & Co usa Next.js. A aplicação da instância aceita a exploração de React Server Components conhecida como React2Shell, que permite executar comandos no servidor. O processo roda como `daniel`; essa conta pode executar o Python do sistema via `sudo`, o que permite ler a segunda flag.
 
-Use uma Kali conectada à VPN do TryHackMe ou a AttackBox. Inicie a **Lab Machine** e substitua o IP da sua instância:
+Use a Kali local conectada à VPN do TryHackMe. Inicie a **Lab Machine** e substitua o IP da sua instância:
 
 ```bash
 export TARGET='IP_DA_LAB_MACHINE'
@@ -63,8 +63,8 @@ Envie o valor retornado no segundo campo da sala.
 
 | Tarefa | # | Pergunta | Resposta mascarada |
 | --- | --- | --- | --- |
-| 1 | 1 | What is the user flag? | Pendente |
-| 1 | 2 | What is the root flag? | Pendente |
+| 1 | 1 | What is the user flag? | `THM{R34...}` |
+| 1 | 2 | What is the root flag? | `THM{Pr1...}` |
 
 ## Arquivos auxiliares
 

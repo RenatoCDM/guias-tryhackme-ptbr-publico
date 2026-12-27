@@ -2,7 +2,7 @@
 
 Na sala [When Hearts Collide](https://tryhackme.com/room/lafb2026e1), o aplicativo Matchmaker compara o MD5 de uma imagem enviada com hashes já armazenados. O objetivo é fazer o segundo envio encontrar um hash igual, apesar de os arquivos serem diferentes.
 
-Use uma Kali conectada à VPN do TryHackMe ou a AttackBox. Inicie a **Lab Machine** e substitua o IP abaixo pelo da sua instância. O aplicativo responde na porta 80.
+Use a Kali local conectada à VPN do TryHackMe. Inicie a **Lab Machine** e substitua o IP abaixo pelo da sua instância. O aplicativo responde na porta 80.
 
 ```bash
 export TARGET='IP_DA_LAB_MACHINE'
