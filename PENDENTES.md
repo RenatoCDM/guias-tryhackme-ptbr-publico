@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**362 challenges pendentes**: 216 gratuitos, 127 Premium e 19 MAX.
+**361 challenges pendentes**: 215 gratuitos, 127 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -110,7 +110,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [IDE](https://tryhackme.com/room/ide) | Pendente |
 | [Ignite](https://tryhackme.com/room/ignite) | Pendente |
 | [Inferno](https://tryhackme.com/room/inferno) | Pendente |
-| [Internal](https://tryhackme.com/room/internal) | Pendente |
 | [Jack-of-All-Trades](https://tryhackme.com/room/jackofalltrades) | Pendente |
 | [Jackpot](https://tryhackme.com/room/jackpot) | Pendente |
 | [Jacob the Boss](https://tryhackme.com/room/jacobtheboss) | Pendente |

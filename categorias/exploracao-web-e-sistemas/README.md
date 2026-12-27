@@ -37,6 +37,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
+| [Internal](internal.md) | WordPress, editor de tema, SSH, túnel local e console Groovy do Jenkins. |
 | [Iron Corp](iron-corp.md) | DNS, autenticação HTTP, SSRF, injeção de comando e token Windows. |
 | [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
 | [Jurassic Park](jurassic-park.md) | SQL injection na loja, enumeração de banco, SSH, pistas locais e sudo/scp. |
