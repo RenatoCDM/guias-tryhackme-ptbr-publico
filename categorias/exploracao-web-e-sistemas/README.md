@@ -44,6 +44,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Fusion Corp](fusion-corp.md) | IIS, planilha ODS, AS-REP roasting, LDAP, WinRM e `SeBackupPrivilege`. |
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
+| [Hack Back](hack-back.md) | Engenharia reversa de binário Windows, automação de e-mail e contrato Solidity. |
 | [hc0n Christmas CTF](hc0n-christmas-ctf.md) | Cookie CBC, cifra AES, SSH e ROP em binário SUID. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
 | [Internal](internal.md) | WordPress, editor de tema, SSH, túnel local e console Groovy do Jenkins. |
