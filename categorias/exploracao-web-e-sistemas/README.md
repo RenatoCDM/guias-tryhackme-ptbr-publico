@@ -73,6 +73,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Operation Reroute](operation-reroute.md) | BGP, prefixo mais específico, roteamento e captura de consultas DNS. |
 | [Plant Photographer](plant-photographer.md) | Traceback Flask, SSRF, leitura de arquivo local, PDF interno e console Werkzeug. |
 | [Plotted-EMR](plotted-emr.md) | OpenEMR, MariaDB sem senha, execução autenticada, injeção em `rsync` pelo cron e capabilities. |
+| [Plotted-LMS](plotted-lms.md) | Moodle, CVE-2020-14321, injeção em tarefa cron e logrotate; a rota depende de PHP funcional na Lab Machine. |
 | [Poster](poster.md) | PostgreSQL exposto, módulos Metasploit, leitura de arquivos e sudo. |
 | [Python Playground](python-playground.md) | Login validado em JavaScript, execução Python em contêiner e montagem de logs com SUID. |
 | [Rabbit Hole](rabbit-hole.md) | SQL injection de segunda ordem, `information_schema.processlist`, captura de consulta de login e SSH. |

@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**342 challenges pendentes**: 205 gratuitos, 118 Premium e 19 MAX.
+**341 challenges pendentes**: 204 gratuitos, 118 Premium e 19 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -149,7 +149,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Peak Hill](https://tryhackme.com/room/peakhill) | Pendente |
 | [Phantom Fob](https://tryhackme.com/room/phantomfob) | Pendente |
 | [Pickle Rick](https://tryhackme.com/room/picklerick) | Pendente |
-| [Plotted-LMS](https://tryhackme.com/room/plottedlms) | Pendente |
 | [Plotted-TMS](https://tryhackme.com/room/plottedtms) | Pendente |
 | [Prioritise](https://tryhackme.com/room/prioritise) | Pendente |
 | [Publisher](https://tryhackme.com/room/publisher) | Pendente |
