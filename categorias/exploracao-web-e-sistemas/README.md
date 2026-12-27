@@ -38,6 +38,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
 | [Iron Corp](iron-corp.md) | DNS, autenticação HTTP, SSRF, injeção de comando e token Windows. |
 | [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
+| [Jurassic Park](jurassic-park.md) | SQL injection na loja, enumeração de banco, SSH, pistas locais e sudo/scp. |
 | [Kernel Blackout](kernel-blackout.md) | Driver Windows, `_EPROCESS`, WinDbg, DKOM e ocultação de processo no laboratório. |
 | [kiba](kiba.md) | Kibana, prototype pollution, CVE-2019-7609 e capabilities. |
 | [Ledger](ledger.md) | LDAP anônimo, senha em descrição, RDP, AD CS ESC1 e Kerberos. |
