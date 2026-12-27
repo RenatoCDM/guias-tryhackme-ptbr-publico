@@ -70,6 +70,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Sea Surfer](sea-surfer.md) | Geração de PDF, leitura local via redirecionamento, WordPress, tar e agente SSH. |
 | [Second](second.md) | SQL injection de segunda ordem, SSTI em Jinja2, `/etc/hosts` e captura de login HTTP. |
 | [Simple CTF](simple-ctf.md) | CMS Made Simple, SQL injection, quebra de hash, SSH e sudo/Vim. |
+| [Spring](spring.md) | Git exposto, Spring Actuator, H2, reutilização de senha e logs gravados como root. |
 | [Sweettooth Inc.](sweettooth-inc.md) | InfluxDB, JWT com segredo vazio, Docker API e acesso ao disco do host. |
 | [Temple](temple.md) | SSTI em Jinja2, execução no Flask e pipeline Logstash gravável. |
 | [Tokyo Ghoul](tokyo-ghoul.md) | FTP anônimo, steghide, Morse, LFI, John e escape de Python. |
