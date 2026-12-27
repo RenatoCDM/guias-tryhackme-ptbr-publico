@@ -31,6 +31,7 @@ Guias de salas independentes sobre exploração de aplicações, serviços, sist
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |
 | [El Bandito](el-bandito.md) | Normalização de caminho entre Nginx e Spring Boot, H2.CL, captura de requisição de bot e cookie. |
 | [envizon](envizon.md) | Notas Hashids, upload de NSE, contêiner, backup Borg e SSH. |
+| [Extract](extract.md) | SSRF, gopher, aplicação Next.js interna, cabeçalho de middleware e cookie PHP serializado. |
 | [For Business Reasons](for-business-reasons.md) | WordPress, pivô entre contêiner e host, túnel Chisel e LXD. |
 | [GoldenEye](goldeneye.md) | Enumeração web e POP3, Moodle, injeção em Aspell e elevação local via OverlayFS. |
 | [HA Joker CTF](ha-joker-ctf.md) | Enumeração HTTP, Basic Auth, backup Joomla, hash bcrypt e LXD. |
