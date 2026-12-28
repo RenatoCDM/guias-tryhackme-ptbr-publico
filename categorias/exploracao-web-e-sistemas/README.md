@@ -48,6 +48,7 @@ Guias de salas e Networks independentes sobre exploração de aplicações, serv
 | [Hack Back](hack-back.md) | Engenharia reversa de binário Windows, automação de e-mail e contrato Solidity. |
 | [hc0n Christmas CTF](hc0n-christmas-ctf.md) | Cookie CBC, cifra AES, SSH e ROP em binário SUID. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
+| [Holo](holo.md) | Vhosts, LFI, RCE, Docker, pivô, reset de senha, PrintNightmare e NoPac. |
 | [Internal](internal.md) | WordPress, editor de tema, SSH, túnel local e console Groovy do Jenkins. |
 | [Iron Corp](iron-corp.md) | DNS, autenticação HTTP, SSRF, injeção de comando e token Windows. |
 | [IronHold](ironhold.md) | Actuator, vazamento de credencial, SQLi, alteração de papel e desserialização Java. |
