@@ -1,6 +1,6 @@
 # Exploração web e sistemas
 
-Guias de salas e Networks independentes sobre exploração de aplicações, serviços, sistemas e contêineres. Cada guia reúne as etapas de reconhecimento, exploração e obtenção das provas no próprio laboratório.
+Guias e referências de salas e Networks independentes sobre exploração de aplicações, serviços, sistemas e contêineres. Nos Challenges, cada guia reúne as etapas de reconhecimento, exploração e obtenção das provas; nas salas walkthrough, as instruções da própria sala bastam para encontrar as respostas.
 
 | Sala | Assuntos principais |
 | --- | --- |
@@ -10,6 +10,8 @@ Guias de salas e Networks independentes sobre exploração de aplicações, serv
 | [Anonymous Playground](anonymous-playground.md) | Cookie, cifra de pares de letras, overflow SUID e tar em cron. |
 | [Anthem](anthem.md) | Umbraco, pistas em HTML, RDP e permissões NTFS. |
 | [Archangel](archangel.md) | Hospedagem virtual, LFI, log poisoning, cron e PATH hijacking. |
+| [Attacking Legacy Wi-Fi](https://tryhackme.com/room/attackinglegacywifi) | WEP, captura de IVs, recuperação de chave, falsificação de tráfego e WPS. |
+| [Azure: Privilege Escalation](https://tryhackme.com/room/azureprivesc) | Investigação de alerta no Azure, disco de VM, papéis e elevação de privilégios. |
 | [Bandit](bandit.md) | ATS request smuggling, XSS, upload PHP, SSH, WinRM restrito e injeção em PowerShell. |
 | [Basic Pentesting](basic-pentesting.md) | Enumeração web e SMB, Hydra, SSH e John para chave privada. |
 | [Biohazard](biohazard.md) | Enumeração web, cifras e codificações, esteganografia, FTP, SSH e elevação de privilégios. |
@@ -34,6 +36,7 @@ Guias de salas e Networks independentes sobre exploração de aplicações, serv
 | [DX2: Hell's Kitchen](dx2-hells-kitchen.md) | Cookie Base58, SQLi SQLite, WebSocket, troca de usuários e NFS via VPN. |
 | [dogcat](dogcat.md) | LFI, log poisoning, sudo/env e escape de contêiner via backup. |
 | [Dotwut's ModelForge](dotwuts-modelforge.md) | PickleScan, desserialização Python, escape de contêiner por hooks e escalada via sudo/rsync. |
+| [Drupal Commerce: CVE-2026-118539](https://tryhackme.com/room/drupalcve2026118539) | Rotas e acesso a entidades no Drupal Commerce, exploração e correção da CVE. |
 | [Easy Peasy](easy-peasy.md) | Enumeração de duas portas web, Base64/62, steganografia, SSH e cron. |
 | [El Bandito](el-bandito.md) | Normalização de caminho entre Nginx e Spring Boot, H2.CL, captura de requisição de bot e cookie. |
 | [Enterprise](enterprise.md) | GitHub e histórico Git, Kerberoasting, RDP e serviço Windows com caminho sem aspas. |
@@ -49,12 +52,14 @@ Guias de salas e Networks independentes sobre exploração de aplicações, serv
 | [hc0n Christmas CTF](hc0n-christmas-ctf.md) | Cookie CBC, cifra AES, SSH e ROP em binário SUID. |
 | [Hamlet](hamlet.md) | FTP, WebAnno, arquivos PHP em repositório, yescrypt e escape de contêiner. |
 | [Holo](holo.md) | Vhosts, LFI, RCE, Docker, pivô, reset de senha, PrintNightmare e NoPac. |
+| [IIS2Bleed: CVE-2026-145705](https://tryhackme.com/room/iis2bleedcve2026145705) | IIS, nomes curtos, cache de configuração e análise da CVE. |
 | [Internal](internal.md) | WordPress, editor de tema, SSH, túnel local e console Groovy do Jenkins. |
 | [Iron Corp](iron-corp.md) | DNS, autenticação HTTP, SSRF, injeção de comando e token Windows. |
 | [IronHold](ironhold.md) | Actuator, vazamento de credencial, SQLi, alteração de papel e desserialização Java. |
 | [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
 | [Jurassic Park](jurassic-park.md) | SQL injection na loja, enumeração de banco, SSH, pistas locais e sudo/scp. |
 | [K2](k2.md) | XSS cego, SQLi, senhas em logs, Active Directory, Backup Operators, tarefa agendada e RBCD. |
+| [Kerberos Tickets](https://tryhackme.com/room/kerberostickets) | KDC, TGT, tickets de serviço e análise de autenticação Kerberos. |
 | [Kernel Blackout](kernel-blackout.md) | Driver Windows, `_EPROCESS`, WinDbg, DKOM e ocultação de processo no laboratório. |
 | [kiba](kiba.md) | Kibana, prototype pollution, CVE-2019-7609 e capabilities. |
 | [Ledger](ledger.md) | LDAP anônimo, senha em descrição, RDP, AD CS ESC1 e Kerberos. |
@@ -67,8 +72,10 @@ Guias de salas e Networks independentes sobre exploração de aplicações, serv
 | [Moebius](moebius.md) | SQL injection aninhada, HMAC, filtros PHP, escape de contêiner e MariaDB. |
 | [Motunui](motunui.md) | SMB, PCAP, API de tarefas agendadas, Packet Tracer e segredos de sessão TLS. |
 | [Mountaineer](mountaineer.md) | Travessia em alias nginx, Roundcube, plugin WordPress, KeePass e histórico. |
+| [n8n: CVE-2026-119408](https://tryhackme.com/room/n8ncve2026119408) | Nós de código no n8n, escape de vm2, detecção e correção. |
 | [NahamStore](nahamstore.md) | XSS, redirecionamento, CSRF, IDOR, LFI, SSRF, XXE, RCE e SQLi. |
 | [Nax](nax.md) | Elementos químicos, Piet, Nagios XI e execução remota autenticada. |
+| [NemesIIS - CVE-2026-142748](https://tryhackme.com/room/nemesiiscve2026142748) | IIS e ASP.NET, tratamento de caminhos, configuração web e análise da CVE. |
 | [Ninja Skills](ninja-skills.md) | Busca de arquivos, metadados, regex IPv4, SHA-1 e permissões Linux. |
 | [One Piece](one-piece.md) | FTP anônimo, esteganografia, pistas web, cookies, decodificação e sudo/less. |
 | [Operation Endgame](operation-endgame.md) | Kerberoasting, BloodHound, GenericWrite, RDP e execução administrativa no AD. |
@@ -84,13 +91,17 @@ Guias de salas e Networks independentes sobre exploração de aplicações, serv
 | [Red Team Capstone Challenge](red-team-capstone-challenge.md) | VPNs, Active Directory, Kerberoasting, DCSync, trust entre domínios, pivôs SOCKS e fluxo SWIFT. |
 | [Reset](reset.md) | SMB/RID, AS-REP roasting, redefinições de senha em cadeia e delegação Kerberos para CIFS. |
 | [Retro](retro.md) | IIS, WordPress, RDP, credencial em comentário e elevação no Windows. |
+| [Return of the Wizard: CVE-2019-10149](https://tryhackme.com/room/returnofthewizardcve201910149) | Exim, execução remota, versões vulneráveis e exploração da CVE. |
 | [Robots](robots.md) | XSS armazenado, sessão administrativa, inclusão `data://`, MD5 duplo e regras sudo para curl e Apache. |
 | [Rocket](rocket.md) | Rocket.Chat, mongo-express, Bolt CMS, AppArmor e Ruby com `cap_setuid`. |
 | [RootMe](rootme.md) | Enumeração HTTP, bypass de extensão no upload e Python SUID. |
 | [Rubber Stamp](rubber-stamp.md) | IIS, exposição de machineKey, ViewState, AD CS e ESC1. |
 | [Sea Surfer](sea-surfer.md) | Geração de PDF, leitura local via redirecionamento, WordPress, tar e agente SSH. |
 | [Second](second.md) | SQL injection de segunda ordem, SSTI em Jinja2, `/etc/hosts` e captura de login HTTP. |
+| [Shoplift: CVE-2015-1397](https://tryhackme.com/room/shopliftcve20151397) | Magento Shoplift, injeção SQL e análise da CVE. |
+| [Sigma Potato](https://tryhackme.com/room/sigmapotato) | Escalada de privilégios no Windows por token de serviço e técnica Potato. |
 | [Simple CTF](simple-ctf.md) | CMS Made Simple, SQL injection, quebra de hash, SSH e sudo/Vim. |
+| [Smurf: CVE-1999-0513](https://tryhackme.com/room/smurfcve19990513) | Amplificação ICMP, broadcast direcionado e mitigação de ataque Smurf. |
 | [Spring](spring.md) | Git exposto, Spring Actuator, H2, reutilização de senha e logs gravados como root. |
 | [Sweettooth Inc.](sweettooth-inc.md) | InfluxDB, JWT com segredo vazio, Docker API e acesso ao disco do host. |
 | [Tempus Fugit Durius](tempus-fugit-durius.md) | Injeção no nome do upload, FTP interno, Batflat, `ispell` SGID e log de autenticação. |

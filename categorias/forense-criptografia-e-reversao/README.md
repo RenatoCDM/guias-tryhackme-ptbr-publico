@@ -1,6 +1,6 @@
 # Forense, criptografia e engenharia reversa
 
-Guias de salas que combinam análise de artefatos, decodificação de dados e estudo do funcionamento de programas.
+Guias e referências de salas que combinam análise de artefatos, decodificação de dados e estudo do funcionamento de programas. Nas salas walkthrough, as instruções da própria sala bastam para encontrar as respostas.
 
 | Sala | Assuntos principais |
 | --- | --- |
@@ -32,6 +32,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [Investigating Windows](investigating-windows.md) | Análise de contas, tarefas, eventos de segurança, webshell, firewall e arquivo hosts. |
 | [Investigating Windows 2.0](investigating-windows-2.md) | Persistência no registro, tarefas e WMI, Procmon, Loki e criação de regra YARA. |
 | [Investigating Windows 3.x](investigating-windows-3.md) | Autoruns, Sysmon, payload PowerShell, Procmon, cadeia de impressão e injeção de processo. |
+| [IR Process at Scale](https://tryhackme.com/room/irprocessatscale) | Resposta a incidentes em escala, coleta direcionada e triagem de múltiplos hosts. |
 | [Juicy Details](juicy-details.md) | Correlação de logs HTTP, FTP e SSH, brute force e SQL injection. |
 | [JVM Reverse Engineering](jvm-reverse-engineering.md) | Bytecode Java, pilha JVM, javap, ASM e ofuscação. |
 | [Masterminds](masterminds.md) | Análise de PCAPs em Brim, DNS, HTTP, Suricata e inteligência de ameaças. |
@@ -52,7 +53,10 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [The Impossible Challenge](the-impossible-challenge.md) | ROT13/47, Hex, Base64, texto Unicode de largura zero e ZIP com senha. |
 | [The Interview](the-interview.md) | Imagem E01, análise de projeto .NET, histórico do Defender, hash SHA-256 e engenharia reversa de payload. |
 | [The Silverline Disclosure](the-silverline-disclosure.md) | Artefatos KAPE, ShellBags, Jump Lists, histórico e cookies do Chrome, USN e recuperação na Lixeira. |
+| [Tracing Impact Actions](https://tryhackme.com/room/tracingimpactactions) | Rastreamento de ações de impacto, correlação de eventos Windows e linha do tempo forense. |
 | [Uncovering Attacker Infrastructure](https://tryhackme.com/room/uncoveringattackerinfrastructure) | Redirectors, hospedagem de C2, análise de IP, cabeçalhos HTTP, PsExec e configuração Cobalt Strike. |
+| [Velociraptor Basics](https://tryhackme.com/room/velociraptorbasics) | Coleta e busca de artefatos com Velociraptor em investigação de incidentes. |
 | [Volt Typhoon](volt-typhoon.md) | Splunk, ADSelfService Plus, WMIC, PowerShell, persistência, coleta e C2. |
+| [XDR: Help Desk Hijack](https://tryhackme.com/room/xdrhuntthethreat) | Investigação de sequestro de help desk em XDR, pivôs de alertas e correlação de eventos. |
 
 [Voltar aos guias](../../README.md)
