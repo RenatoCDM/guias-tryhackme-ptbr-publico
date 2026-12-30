@@ -35,6 +35,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [Identifying Ransomware Operations](https://tryhackme.com/room/identifyransomops) | Ransomware, negociação, análise de binário, logs Windows e investigação de movimentação lateral e GPO. |
 | [Identifying UAC Escalation Bypass](https://tryhackme.com/room/detectinguacbypass) | Bypass de UAC por chaves HKCU e tarefas agendadas; correlação de Sysmon, hives e triagem KAPE. |
 | [Investigating Data Discovery](https://tryhackme.com/room/investigatingdatadiscovery) | Descoberta de Active Directory e arquivos, AdFind, Snaffler, Sysmon, Prefetch e MFT; o procedimento da sala é suficiente para encontrar as respostas. |
+| [Investigating Lateral Movement via WMI](https://tryhackme.com/room/investigatinglateralmovementviawmi) | Movimento lateral via WMI e Impacket, correlação de Security e Sysmon entre origem e destino, Prefetch e triagem KAPE. |
 | [Investigating Windows](investigating-windows.md) | Análise de contas, tarefas, eventos de segurança, webshell, firewall e arquivo hosts. |
 | [Investigating Windows 2.0](investigating-windows-2.md) | Persistência no registro, tarefas e WMI, Procmon, Loki e criação de regra YARA. |
 | [Investigating Windows 3.x](investigating-windows-3.md) | Autoruns, Sysmon, payload PowerShell, Procmon, cadeia de impressão e injeção de processo. |
