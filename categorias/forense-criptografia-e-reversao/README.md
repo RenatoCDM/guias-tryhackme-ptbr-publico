@@ -77,6 +77,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [Uncovering Attacker Infrastructure](https://tryhackme.com/room/uncoveringattackerinfrastructure) | Redirectors, hospedagem de C2, análise de IP, cabeçalhos HTTP, PsExec e configuração Cobalt Strike. |
 | [Velociraptor Basics](https://tryhackme.com/room/velociraptorbasics) | Coleta e busca de artefatos com Velociraptor em investigação de incidentes. |
 | [Volt Typhoon](volt-typhoon.md) | Splunk, ADSelfService Plus, WMIC, PowerShell, persistência, coleta e C2. |
+| [WinRM and WinRS Lateral Movement Analysis](https://tryhackme.com/room/winrmandwinrslateralmovementanalysis) | Movimento lateral via WinRM/WinRS, comandos PowerShell remotos, eventos de autenticação e cache de clientes; o procedimento da sala orienta a análise dos artefatos. |
 | [XDR: Help Desk Hijack](https://tryhackme.com/room/xdrhuntthethreat) | Investigação de sequestro de help desk em XDR, pivôs de alertas e correlação de eventos. |
 
 [Voltar aos guias](../../README.md)
