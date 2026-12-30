@@ -4,6 +4,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 
 | Sala | Assuntos principais |
 | --- | --- |
+| [Analysing Data Collection](https://tryhackme.com/room/analysingdatacollection) | Coleta de dados, xcopy, compressão com WinRAR e análise de MFT, Prefetch e Sysmon. |
 | [Block](block.md) | PCAP SMB3, dump LSASS, NTLMv2 e decifração AES-GCM. |
 | [Break it](break-it.md) | Bases 32/58/64/85/91, ROT13/47, Vigenère e deslocamentos de bits. |
 | [Breaking RSA](breaking-rsa.md) | Chave RSA pública, fatoração de Fermat e reconstrução da chave privada. |
