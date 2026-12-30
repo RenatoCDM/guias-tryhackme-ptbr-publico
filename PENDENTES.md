@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**338 challenges pendentes**: 204 gratuitos, 117 Premium e 17 MAX.
+**337 challenges pendentes**: 204 gratuitos, 117 Premium e 16 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -356,5 +356,4 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [SigHunt](https://tryhackme.com/room/sighunt) | Pendente |
 | [The Rogue Pipeline](https://tryhackme.com/room/roguepipeline) | Pendente |
 | [The Silent Transfer](https://tryhackme.com/room/operationsilenttransfer) | Pendente |
-| [The Trust Cascade](https://tryhackme.com/room/thetrustcascade) | Pendente |
 | [Voyage](https://tryhackme.com/room/voyage) | Pendente |
