@@ -46,6 +46,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [MemProcFS Overview](https://tryhackme.com/room/memprocfs-overview) | Montagem de dumps de memória com MemProcFS, VAD, DLL sideloading, conexões de rede, linha do tempo e eventos de domínio; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Microsoft ADCS Abuse Detection Challenge](microsoft-adcs-abuse-detection-challenge.md) | EVTX, Sysmon, Kerberoasting, templates AD CS, emissão, PKINIT e certificados forjados. |
 | [OhSINT](ohsint.md) | EXIF, correlação de perfis, WiGLE e código-fonte web. |
+| [Pass-the-Ticket Attack Detection](https://tryhackme.com/room/passtheticketattackdetection) | Detecção de pass-the-ticket com Sysmon, Security.evtx, MFT, Prefetch e análise de memória com Volatility 3. |
 | [Plaso Timeline Analysis](https://tryhackme.com/room/plasotimelineanalysis) | Construção e filtragem de super timeline com log2timeline, pinfo, psort e Timeline Explorer; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Profiles](profiles.md) | Volatility 3, histórico Bash, page cache, sockets e cron. |
 | [PWN101](pwn101.md) | Buffer overflow, format string, canário, PIE, GOT, libc e ROP. |
