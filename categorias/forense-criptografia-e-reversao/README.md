@@ -43,6 +43,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [JVM Reverse Engineering](jvm-reverse-engineering.md) | Bytecode Java, pilha JVM, javap, ASM e ofuscação. |
 | [Masterminds](masterminds.md) | Análise de PCAPs em Brim, DNS, HTTP, Suricata e inteligência de ameaças. |
 | [Mayhem](mayhem.md) | PCAP, agente Havoc Demon, AES-CTR e reconstrução de comandos C2. |
+| [MemProcFS Overview](https://tryhackme.com/room/memprocfs-overview) | Montagem de dumps de memória com MemProcFS, VAD, DLL sideloading, conexões de rede, linha do tempo e eventos de domínio; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Microsoft ADCS Abuse Detection Challenge](microsoft-adcs-abuse-detection-challenge.md) | EVTX, Sysmon, Kerberoasting, templates AD CS, emissão, PKINIT e certificados forjados. |
 | [OhSINT](ohsint.md) | EXIF, correlação de perfis, WiGLE e código-fonte web. |
 | [Plaso Timeline Analysis](https://tryhackme.com/room/plasotimelineanalysis) | Construção e filtragem de super timeline com log2timeline, pinfo, psort e Timeline Explorer; o procedimento da sala é suficiente para encontrar as respostas. |
