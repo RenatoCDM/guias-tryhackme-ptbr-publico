@@ -4,6 +4,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 
 | Sala | Assuntos principais |
 | --- | --- |
+| [Advanced NTFS Analysis](https://tryhackme.com/room/advancedntfsanalysis) | MFT, diário USN, LogFile, ADS, timestomping e reconstrução de exclusões em NTFS. |
 | [Analysing Data Collection](https://tryhackme.com/room/analysingdatacollection) | Coleta de dados, xcopy, compressão com WinRAR e análise de MFT, Prefetch e Sysmon. |
 | [Block](block.md) | PCAP SMB3, dump LSASS, NTLMv2 e decifração AES-GCM. |
 | [Break it](break-it.md) | Bases 32/58/64/85/91, ROT13/47, Vigenère e deslocamentos de bits. |
