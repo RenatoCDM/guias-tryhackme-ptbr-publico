@@ -32,6 +32,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [Forensics](forensics.md) | Dump de memória Windows, Volatility, ShellBags, VADs e IOCs. |
 | [h4cked](h4cked.md) | PCAP, FTP, shell reverso PHP e escalada Linux. |
 | [Identifying Access Token Escalation](https://tryhackme.com/room/identifyingaccesstokenescalation) | Abuso de tokens e SeImpersonatePrivilege em serviços Windows; correlação de Security/Sysmon, Amcache e diário USN. |
+| [Identifying DLL Hijacking Escalation](https://tryhackme.com/room/privilegeescalationviadllsoh) | Hijacking de DLL, eventos Sysmon, MFT, USN, timestomping e classificação entre search order, phantom e side-loading. |
 | [Identifying Ransomware Operations](https://tryhackme.com/room/identifyransomops) | Ransomware, negociação, análise de binário, logs Windows e investigação de movimentação lateral e GPO. |
 | [Identifying UAC Escalation Bypass](https://tryhackme.com/room/detectinguacbypass) | Bypass de UAC por chaves HKCU e tarefas agendadas; correlação de Sysmon, hives e triagem KAPE. |
 | [Investigating Data Discovery](https://tryhackme.com/room/investigatingdatadiscovery) | Descoberta de Active Directory e arquivos, AdFind, Snaffler, Sysmon, Prefetch e MFT; o procedimento da sala é suficiente para encontrar as respostas. |
