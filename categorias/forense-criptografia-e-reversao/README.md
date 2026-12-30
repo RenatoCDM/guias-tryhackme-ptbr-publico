@@ -48,6 +48,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [IR Process at Scale](https://tryhackme.com/room/irprocessatscale) | Resposta a incidentes em escala, coleta direcionada e triagem de múltiplos hosts. |
 | [Juicy Details](juicy-details.md) | Correlação de logs HTTP, FTP e SSH, brute force e SQL injection. |
 | [JVM Reverse Engineering](jvm-reverse-engineering.md) | Bytecode Java, pilha JVM, javap, ASM e ofuscação. |
+| [Malicious Drivers and Rootkits Analysis](https://tryhackme.com/room/maliciousdriversandrootkitsanalysis) | MemProcFS, Volatility 3, BYOVD, DKOM, callbacks de kernel e hooks SSDT/IRP; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Masterminds](masterminds.md) | Análise de PCAPs em Brim, DNS, HTTP, Suricata e inteligência de ameaças. |
 | [Mayhem](mayhem.md) | PCAP, agente Havoc Demon, AES-CTR e reconstrução de comandos C2. |
 | [MemProcFS Overview](https://tryhackme.com/room/memprocfs-overview) | Montagem de dumps de memória com MemProcFS, VAD, DLL sideloading, conexões de rede, linha do tempo e eventos de domínio; o procedimento da sala é suficiente para encontrar as respostas. |
