@@ -2,7 +2,7 @@
 
 Inventário da busca Rooms do TryHackMe em 22/12/2026. Apenas salas Challenge (CTF) sem guia existente neste repositório. O tipo de acesso é registrado para planejar a resolução.
 
-**340 challenges pendentes**: 204 gratuitos, 117 Premium e 19 MAX.
+**338 challenges pendentes**: 204 gratuitos, 117 Premium e 17 MAX.
 
 Esta lista é um controle de trabalho. Cada guia será criado após a resolução da respectiva sala.
 
@@ -350,10 +350,8 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Juicy](https://tryhackme.com/room/juicy) | Pendente |
 | [Mac Hunt](https://tryhackme.com/room/machunt) | Pendente |
 | [Monday Monitor](https://tryhackme.com/room/mondaymonitor) | Pendente |
-| [Off the Brief](https://tryhackme.com/room/offthebrief) | Pendente |
 | [Padelify](https://tryhackme.com/room/padelify) | Pendente |
 | [Privilege Escalation via Agent Chain](https://tryhackme.com/room/privilegeescalationviaagentchain) | Pendente |
-| [Proxy Meeting](https://tryhackme.com/room/proxymeeting) | Pendente |
 | [Sequence](https://tryhackme.com/room/sequence) | Pendente |
 | [SigHunt](https://tryhackme.com/room/sighunt) | Pendente |
 | [The Rogue Pipeline](https://tryhackme.com/room/roguepipeline) | Pendente |
