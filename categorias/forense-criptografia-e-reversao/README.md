@@ -24,6 +24,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [Detecting Exfiltration Methods](https://tryhackme.com/room/detectingexfilmethods) | Detecção de exfiltração por rclone/MEGA, repositórios, mensageiros e blockchain; Sysmon e logs de autenticação. |
 | [Detecting LSA Secrets Dumping](https://tryhackme.com/room/detectinglsasecretsdumping) | Segredos LSA, Mimikatz e NetExec; correlação de eventos 4624/5140, Sysmon e artefatos de execução. |
 | [Detecting NTDS Database Dumping](https://tryhackme.com/room/detectingntdsdatabasedumping) | Detecção de cópias de NTDS e DCSync por logs VSS/ESENT/Security, histórico de comandos e MFT. |
+| [Detecting SAM Hive Dumping](https://tryhackme.com/room/detectingsamhivedumping) | Credenciais locais no SAM; detecção por eventos Security/Sysmon, MFT, USN e AppCompatCache. |
 | [DetectMare](detectmare.md) | Splunk, Sigma, Detection as Code e validação de cinco regras de detecção. |
 | [Directory](directory.md) | PCAP de Active Directory, AS-REP roast e WinRM selado por NTLM. |
 | [Disk Analysis & Autopsy](disk-analysis-autopsy.md) | Imagem E01, Autopsy, artefatos Windows, registro, histórico PowerShell e YARA. |
