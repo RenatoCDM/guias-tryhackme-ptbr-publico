@@ -22,6 +22,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [CTF collection Vol.1](ctf-collection-vol-1.md) | Base64 e Base58, EXIF, esteganografia, cifras, QR, OSINT, reparo de PNG e análise de PCAP. |
 | [Dead End?](dead-end.md) | Volatility 3, FTK Imager, BAM, hives SYSTEM/SOFTWARE e Base64. |
 | [Detecting Exfiltration Methods](https://tryhackme.com/room/detectingexfilmethods) | Detecção de exfiltração por rclone/MEGA, repositórios, mensageiros e blockchain; Sysmon e logs de autenticação. |
+| [Detecting LSA Secrets Dumping](https://tryhackme.com/room/detectinglsasecretsdumping) | Segredos LSA, Mimikatz e NetExec; correlação de eventos 4624/5140, Sysmon e artefatos de execução. |
 | [DetectMare](detectmare.md) | Splunk, Sigma, Detection as Code e validação de cinco regras de detecção. |
 | [Directory](directory.md) | PCAP de Active Directory, AS-REP roast e WinRM selado por NTLM. |
 | [Disk Analysis & Autopsy](disk-analysis-autopsy.md) | Imagem E01, Autopsy, artefatos Windows, registro, histórico PowerShell e YARA. |
