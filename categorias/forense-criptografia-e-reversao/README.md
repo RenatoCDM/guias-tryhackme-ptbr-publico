@@ -49,6 +49,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [OhSINT](ohsint.md) | EXIF, correlação de perfis, WiGLE e código-fonte web. |
 | [Pass-the-Ticket Attack Detection](https://tryhackme.com/room/passtheticketattackdetection) | Detecção de pass-the-ticket com Sysmon, Security.evtx, MFT, Prefetch e análise de memória com Volatility 3. |
 | [Plaso Timeline Analysis](https://tryhackme.com/room/plasotimelineanalysis) | Construção e filtragem de super timeline com log2timeline, pinfo, psort e Timeline Explorer; o procedimento da sala é suficiente para encontrar as respostas. |
+| [Process Objects Analysis](https://tryhackme.com/room/processobjectsanalysis) | Objetos e handles de processos no MemProcFS, conteúdo de heap, chaves de Registro, mutexes, semáforos e named pipes; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Profiles](profiles.md) | Volatility 3, histórico Bash, page cache, sockets e cron. |
 | [PWN101](pwn101.md) | Buffer overflow, format string, canário, PIE, GOT, libc e ROP. |
 | [Recovery](recovery.md) | Resposta a incidente Linux, cron, persistência, biblioteca alterada e reversão de XOR. |
