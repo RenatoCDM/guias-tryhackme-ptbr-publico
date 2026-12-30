@@ -56,6 +56,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [REvil Corp](revil-corp.md) | Redline, histórico de downloads, ransomware, timeline e indicadores de comprometimento. |
 | [Sakura Room](sakura-room.md) | OSINT em SVG, PGP, histórico Git, blockchain, Wi-Fi e geolocalização. |
 | [Searchlight – IMINT](searchlight-imint.md) | Investigação de imagens e vídeo, busca reversa, mapas e validação de fontes. |
+| [SMB Lateral Movement Analysis](https://tryhackme.com/room/smblateralmovementanalysis) | Movimentação lateral por SMB, eventos Security/Sysmon, serviços temporários, reconhecimento de compartilhamentos e triagem KAPE. |
 | [Squid Game](squid-game.md) | Análise estática de documentos OLE, macros VBA, PowerShell codificado, Gzip, XOR e shellcode Cobalt Strike. |
 | [The Hollow Process](the-hollow-process.md) | Coleta Kansa, correlação de processos, rede, tarefas, WMI, registro e recuperação de serviço. |
 | [The Impossible Challenge](the-impossible-challenge.md) | ROT13/47, Hex, Base64, texto Unicode de largura zero e ZIP com senha. |
