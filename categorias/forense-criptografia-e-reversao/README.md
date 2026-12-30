@@ -59,6 +59,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [REloaded](reloaded.md) | PE, strings, Ghidra, salto condicional, XOR e análise de memória. |
 | [Reversing ELF](reversing-elf.md) | Oito binários, strings, Base64, GDB, LD_PRELOAD e comparações. |
 | [REvil Corp](revil-corp.md) | Redline, histórico de downloads, ransomware, timeline e indicadores de comprometimento. |
+| [RMM Tools Lateral Movement Analysis](https://tryhackme.com/room/rmmtoolslateralmovementanalysis) | Abuso de PDQ Deploy e MeshCentral, correlação de Security e Sysmon, análise de banco SQLite e logs de auditoria. |
 | [Sakura Room](sakura-room.md) | OSINT em SVG, PGP, histórico Git, blockchain, Wi-Fi e geolocalização. |
 | [Searchlight – IMINT](searchlight-imint.md) | Investigação de imagens e vídeo, busca reversa, mapas e validação de fontes. |
 | [SMB Lateral Movement Analysis](https://tryhackme.com/room/smblateralmovementanalysis) | Movimentação lateral por SMB, eventos Security/Sysmon, serviços temporários, reconhecimento de compartilhamentos e triagem KAPE. |
