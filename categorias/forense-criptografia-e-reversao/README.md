@@ -49,6 +49,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [The Impossible Challenge](the-impossible-challenge.md) | ROT13/47, Hex, Base64, texto Unicode de largura zero e ZIP com senha. |
 | [The Interview](the-interview.md) | Imagem E01, análise de projeto .NET, histórico do Defender, hash SHA-256 e engenharia reversa de payload. |
 | [The Silverline Disclosure](the-silverline-disclosure.md) | Artefatos KAPE, ShellBags, Jump Lists, histórico e cookies do Chrome, USN e recuperação na Lixeira. |
+| [Uncovering Attacker Infrastructure](https://tryhackme.com/room/uncoveringattackerinfrastructure) | Redirectors, hospedagem de C2, análise de IP, cabeçalhos HTTP, PsExec e configuração Cobalt Strike. |
 | [Volt Typhoon](volt-typhoon.md) | Splunk, ADSelfService Plus, WMIC, PowerShell, persistência, coleta e C2. |
 
 [Voltar aos guias](../../README.md)
