@@ -64,6 +64,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [REvil Corp](revil-corp.md) | Redline, histórico de downloads, ransomware, timeline e indicadores de comprometimento. |
 | [RMM Tools Lateral Movement Analysis](https://tryhackme.com/room/rmmtoolslateralmovementanalysis) | Abuso de PDQ Deploy e MeshCentral, correlação de Security e Sysmon, análise de banco SQLite e logs de auditoria. |
 | [Sakura Room](sakura-room.md) | OSINT em SVG, PGP, histórico Git, blockchain, Wi-Fi e geolocalização. |
+| [Scheduled Task Lateral Movement Analysis](https://tryhackme.com/room/scheduledtasklateralmovementanalysis) | Movimento lateral por tarefas agendadas, logs Security/Sysmon, TaskCache, Prefetch e triagem KAPE. |
 | [Searchlight – IMINT](searchlight-imint.md) | Investigação de imagens e vídeo, busca reversa, mapas e validação de fontes. |
 | [SMB Lateral Movement Analysis](https://tryhackme.com/room/smblateralmovementanalysis) | Movimentação lateral por SMB, eventos Security/Sysmon, serviços temporários, reconhecimento de compartilhamentos e triagem KAPE. |
 | [Squid Game](squid-game.md) | Análise estática de documentos OLE, macros VBA, PowerShell codificado, Gzip, XOR e shellcode Cobalt Strike. |
