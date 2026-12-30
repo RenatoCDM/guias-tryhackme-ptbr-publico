@@ -13,6 +13,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [CherryBlossom](cherryblossom.md) | SMB, esteganografia em PNG, ZIP e 7z, CherryTree, hashes e sudo. |
 | [Chrome](chrome.md) | PCAP SMB, executável .NET, AES-CBC, DPAPI e credenciais armazenadas pelo Chrome. |
 | [Conti](conti.md) | Splunk, Sysmon, IIS, web shell Exchange e ransomware. |
+| [Critical Condition](critical-condition.md) | Splunk, Sigma, Detection as Code, DCSync, SMBexec e ransomware. |
 | [Crack the hash](crack-the-hash.md) | Identificação de hashes, Rockyou, regras, bcrypt e sal. |
 | [Crack The Hash Level 2](crack-the-hash-level-2.md) | Identificação de hashes, wordlists temáticas, regras de mutação, John e Hashcat. |
 | [CTF collection Vol.1](ctf-collection-vol-1.md) | Base64 e Base58, EXIF, esteganografia, cifras, QR, OSINT, reparo de PNG e análise de PCAP. |
