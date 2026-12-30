@@ -57,6 +57,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [Plaso Timeline Analysis](https://tryhackme.com/room/plasotimelineanalysis) | Construção e filtragem de super timeline com log2timeline, pinfo, psort e Timeline Explorer; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Process Objects Analysis](https://tryhackme.com/room/processobjectsanalysis) | Objetos e handles de processos no MemProcFS, conteúdo de heap, chaves de Registro, mutexes, semáforos e named pipes; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Profiles](profiles.md) | Volatility 3, histórico Bash, page cache, sockets e cron. |
+| [PsExec Lateral Movement Analysis](https://tryhackme.com/room/psexeclateralmovement) | Movimento lateral com PsExec, eventos Security/System/Sysmon e diário USN; o procedimento da sala é suficiente para encontrar as respostas. |
 | [PWN101](pwn101.md) | Buffer overflow, format string, canário, PIE, GOT, libc e ROP. |
 | [Recovery](recovery.md) | Resposta a incidente Linux, cron, persistência, biblioteca alterada e reversão de XOR. |
 | [REloaded](reloaded.md) | PE, strings, Ghidra, salto condicional, XOR e análise de memória. |
