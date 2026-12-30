@@ -27,6 +27,7 @@ Guias e referências de salas que combinam análise de artefatos, decodificaçã
 | [Disk Analysis & Autopsy](disk-analysis-autopsy.md) | Imagem E01, Autopsy, artefatos Windows, registro, histórico PowerShell e YARA. |
 | [DiskFiltration](diskfiltration.md) | Autopsy, registro Windows, ShellBags, Prefetch, diário USN e histórico PowerShell. |
 | [Diskrupt](diskrupt.md) | Reparo de MBR, NTFS e FAT32, MFT, diário USN e recuperação de ZIP por offset. |
+| [DLL Injections and Hollowing Analysis](https://tryhackme.com/room/dllinjectionsandhollowinganalysis) | MemProcFS, análise de VAD/PTE, DLL injection, process hollowing, reflective loading e correlação de Registro, usuários e linha do tempo. |
 | [Dunkle Materie](dunkle-materie.md) | ProcDOT, Procmon, PCAP, IOCs e atribuição de ransomware. |
 | [Event Horizon](event-horizon.md) | PCAP, POP3/SMTP, dump de PowerShell e decifração de tráfego Covenant. |
 | [Forensics](forensics.md) | Dump de memória Windows, Volatility, ShellBags, VADs e IOCs. |
