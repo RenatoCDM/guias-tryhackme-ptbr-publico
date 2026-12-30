@@ -38,6 +38,7 @@ Guias de salas que combinam análise de artefatos, decodificação de dados e es
 | [Mayhem](mayhem.md) | PCAP, agente Havoc Demon, AES-CTR e reconstrução de comandos C2. |
 | [Microsoft ADCS Abuse Detection Challenge](microsoft-adcs-abuse-detection-challenge.md) | EVTX, Sysmon, Kerberoasting, templates AD CS, emissão, PKINIT e certificados forjados. |
 | [OhSINT](ohsint.md) | EXIF, correlação de perfis, WiGLE e código-fonte web. |
+| [Plaso Timeline Analysis](https://tryhackme.com/room/plasotimelineanalysis) | Construção e filtragem de super timeline com log2timeline, pinfo, psort e Timeline Explorer; o procedimento da sala é suficiente para encontrar as respostas. |
 | [Profiles](profiles.md) | Volatility 3, histórico Bash, page cache, sockets e cron. |
 | [PWN101](pwn101.md) | Buffer overflow, format string, canário, PIE, GOT, libc e ROP. |
 | [Recovery](recovery.md) | Resposta a incidente Linux, cron, persistência, biblioteca alterada e reversão de XOR. |
