@@ -4,6 +4,8 @@ Guias e referências de salas e Networks independentes sobre exploração de apl
 
 | Sala | Assuntos principais |
 | --- | --- |
+| [ADCS: NTLM Relay](https://tryhackme.com/room/adcsntlmrelay) | Enumeração AD CS, coerção NTLM pelo Print Spooler, relay ESC8 para Web Enrollment, PKINIT e acesso SMB; os procedimentos da sala bastam para as respostas. |
+| [Advanced Container Escape Techniques](https://tryhackme.com/room/advancedcontainerattacks) | Escalada via volume compartilhado, montagem de disco do host, leitura de dispositivo e `CAP_SYS_MODULE`; os procedimentos da sala bastam para as respostas. |
 | [Adventure Time](adventure-time.md) | FTP, EXIF, cifras, Spoon, steghide, SSH e Exim. |
 | [Agent Sudo](agent-sudo.md) | User-Agent, FTP, ZIP em PNG, steghide, SSH e sudo. |
 | [Anonymous](anonymous.md) | FTP anônimo, script agendado, SMB e elevação via SUID/env. |
@@ -11,6 +13,7 @@ Guias e referências de salas e Networks independentes sobre exploração de apl
 | [Anthem](anthem.md) | Umbraco, pistas em HTML, RDP e permissões NTFS. |
 | [Archangel](archangel.md) | Hospedagem virtual, LFI, log poisoning, cron e PATH hijacking. |
 | [Attacking Legacy Wi-Fi](https://tryhackme.com/room/attackinglegacywifi) | WEP, captura de IVs, recuperação de chave, falsificação de tráfego e WPS. |
+| [Attacking Open and WPA2-PSK Networks](https://tryhackme.com/room/attackingopenandwpa2psknetworks) | Captura de handshakes, análise de redes abertas, WPA2-PSK e testes de autenticação; os procedimentos da sala bastam para as respostas. |
 | [Azure: Privilege Escalation](https://tryhackme.com/room/azureprivesc) | Investigação de alerta no Azure, disco de VM, papéis e elevação de privilégios. |
 | [Bandit](bandit.md) | ATS request smuggling, XSS, upload PHP, SSH, WinRM restrito e injeção em PowerShell. |
 | [Basic Pentesting](basic-pentesting.md) | Enumeração web e SMB, Hydra, SSH e John para chave privada. |
@@ -23,6 +26,7 @@ Guias e referências de salas e Networks independentes sobre exploração de apl
 | [Capture Returns](capture-returns.md) | Automação de CAPTCHAs, enumeração de credenciais e sessão autenticada. |
 | [Clocky](clocky.md) | Token de reset por horário, SSRF, MySQL e hashes de senha. |
 | [CMSpit](cmspit.md) | Cockpit CMS, injeção NoSQL, MongoDB, ExifTool e DJVU. |
+| [Constrained Language Mode Bypass](https://tryhackme.com/room/constrainedlanguagemodebypass) | PowerShell CLM, runspace via InstallUtil, caminho confiável gravável, CLMFlip em memória e telemetria Windows; os procedimentos da sala bastam para as respostas. |
 | [Contrabando](contrabando.md) | Leitura de arquivo, divisão de requisição HTTP, SSRF, SSTI em Jinja e escalada pelo `sudo` com Python 2. |
 | [ConvertMyVideo](convertmyvideo.md) | Injeção de comando em `yt_url`, Basic Auth e cron gravável. |
 | [Couch](couch.md) | CouchDB exposto, credenciais em JSON, SSH e API Docker local. |
@@ -57,6 +61,7 @@ Guias e referências de salas e Networks independentes sobre exploração de apl
 | [Iron Corp](iron-corp.md) | DNS, autenticação HTTP, SSRF, injeção de comando e token Windows. |
 | [IronHold](ironhold.md) | Actuator, vazamento de credencial, SQLi, alteração de papel e desserialização Java. |
 | [Jack](jack.md) | WordPress, User Role Editor, editor de plugin, chave SSH e módulo Python gravável. |
+| [Jackpot](jackpot.md) | Ponte XFS de caixa eletrônico, análise de ELF, código de supervisor e dispensador simulado. |
 | [Jurassic Park](jurassic-park.md) | SQL injection na loja, enumeração de banco, SSH, pistas locais e sudo/scp. |
 | [K2](k2.md) | XSS cego, SQLi, senhas em logs, Active Directory, Backup Operators, tarefa agendada e RBCD. |
 | [Kerberos Tickets](https://tryhackme.com/room/kerberostickets) | KDC, TGT, tickets de serviço e análise de autenticação Kerberos. |
@@ -77,6 +82,7 @@ Guias e referências de salas e Networks independentes sobre exploração de apl
 | [Nax](nax.md) | Elementos químicos, Piet, Nagios XI e execução remota autenticada. |
 | [NemesIIS - CVE-2026-142748](https://tryhackme.com/room/nemesiiscve2026142748) | IIS e ASP.NET, tratamento de caminhos, configuração web e análise da CVE. |
 | [Ninja Skills](ninja-skills.md) | Busca de arquivos, metadados, regex IPv4, SHA-1 e permissões Linux. |
+| [Node2Shell: CVE-2026-111497](https://tryhackme.com/room/brotlicve2026111497) | Compressão Brotli malformada no Node.js, execução de código, validação da CVE e leitura da flag; os procedimentos da sala bastam para as respostas. |
 | [One Piece](one-piece.md) | FTP anônimo, esteganografia, pistas web, cookies, decodificação e sudo/less. |
 | [Operation Endgame](operation-endgame.md) | Kerberoasting, BloodHound, GenericWrite, RDP e execução administrativa no AD. |
 | [Operation Reroute](operation-reroute.md) | BGP, prefixo mais específico, roteamento e captura de consultas DNS. |

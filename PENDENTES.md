@@ -64,7 +64,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [CyberLens](https://tryhackme.com/room/cyberlensp6) | Pendente |
 | [Cyborg](https://tryhackme.com/room/cyborgt8) | Pendente |
 | [Dav](https://tryhackme.com/room/bsidesgtdav) | Pendente |
-| [Day-O](https://tryhackme.com/room/dayo) | Pendente |
 | [Dear QA](https://tryhackme.com/room/dearqa) | Pendente |
 | [Debug](https://tryhackme.com/room/debug) | Pendente |
 | [Dev Diaries](https://tryhackme.com/room/devdiaries) | Pendente |
@@ -104,7 +103,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Ignite](https://tryhackme.com/room/ignite) | Pendente |
 | [Inferno](https://tryhackme.com/room/inferno) | Pendente |
 | [Jack-of-All-Trades](https://tryhackme.com/room/jackofalltrades) | Pendente |
-| [Jackpot](https://tryhackme.com/room/jackpot) | Pendente |
 | [Jacob the Boss](https://tryhackme.com/room/jacobtheboss) | Pendente |
 | [Jax sucks alot.............](https://tryhackme.com/room/jason) | Pendente |
 | [JPGChat](https://tryhackme.com/room/jpgchat) | Pendente |
@@ -147,7 +145,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Overpass 3 -  Hosting](https://tryhackme.com/room/overpass3hosting) | Pendente |
 | [PalsForLife](https://tryhackme.com/room/palsforlife) | Pendente |
 | [Peak Hill](https://tryhackme.com/room/peakhill) | Pendente |
-| [Phantom Fob](https://tryhackme.com/room/phantomfob) | Pendente |
 | [Pickle Rick](https://tryhackme.com/room/picklerick) | Pendente |
 | [Plotted-TMS](https://tryhackme.com/room/plottedtms) | Pendente |
 | [Prioritise](https://tryhackme.com/room/prioritise) | Pendente |
@@ -173,7 +170,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Spring](https://tryhackme.com/room/spring) | Pendente |
 | [SQHell](https://tryhackme.com/room/sqhell) | Pendente |
 | [Startup](https://tryhackme.com/room/startup) | Pendente |
-| [Strange & Unusual Activity](https://tryhackme.com/room/strangeunusualactivity) | Pendente |
 | [StuxCTF](https://tryhackme.com/room/stuxctf) | Pendente |
 | [Super Secret TIp](https://tryhackme.com/room/supersecrettip) | Pendente |
 | [Super-Spam](https://tryhackme.com/room/superspamr) | Pendente |
@@ -188,7 +184,6 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [The Phishing Pond](https://tryhackme.com/room/phishingpond) | Pendente |
 | [The Server From Hell](https://tryhackme.com/room/theserverfromhell) | Pendente |
 | [The Sticker Shop](https://tryhackme.com/room/thestickershop) | Pendente |
-| [The Waiting Room](https://tryhackme.com/room/thewaitingroom) | Pendente |
 | [Thompson](https://tryhackme.com/room/bsidesgtthompson) | Pendente |
 | [toc2](https://tryhackme.com/room/toc2) | Pendente |
 | [U.A. High School](https://tryhackme.com/room/yueiua) | Pendente |
@@ -314,12 +309,9 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Surfer](https://tryhackme.com/room/surfer) | Pendente |
 | [Tempest](https://tryhackme.com/room/tempestincident) | Pendente |
 | [Templates](https://tryhackme.com/room/templates) | Pendente |
-| [The Clean Exit](https://tryhackme.com/room/thecleanexit) | Pendente |
-| [The Finance Trail](https://tryhackme.com/room/thefinancetrail) | Pendente |
 | [The Game](https://tryhackme.com/room/hfb1thegame) | Pendente |
 | [The Game v2](https://tryhackme.com/room/hfb1thegamev2) | Pendente |
 | [The Greenholt Phish](https://tryhackme.com/room/phishingemails5fgjlzxc) | Pendente |
-| [The O365 Intrusion](https://tryhackme.com/room/theo365intrusion) | Pendente |
 | [The Vantara Leak](https://tryhackme.com/room/thevantaraleak) | Pendente |
 | [ToolsRus](https://tryhackme.com/room/toolsrus) | Pendente |
 | [Trusted By Default](https://tryhackme.com/room/trustedbydefault) | Pendente |
@@ -354,6 +346,5 @@ Esta lista é um controle de trabalho. Cada guia será criado após a resoluçã
 | [Privilege Escalation via Agent Chain](https://tryhackme.com/room/privilegeescalationviaagentchain) | Pendente |
 | [Sequence](https://tryhackme.com/room/sequence) | Pendente |
 | [SigHunt](https://tryhackme.com/room/sighunt) | Pendente |
-| [The Rogue Pipeline](https://tryhackme.com/room/roguepipeline) | Pendente |
 | [The Silent Transfer](https://tryhackme.com/room/operationsilenttransfer) | Pendente |
 | [Voyage](https://tryhackme.com/room/voyage) | Pendente |
